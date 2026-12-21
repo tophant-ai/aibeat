@@ -26,5 +26,5 @@ This map records the current multi-repository layout across the macro-repo submo
 ## What this map is for
 
 - It reflects the finalized multi-repository boundaries (`core/`, `promptbeat/`, `agentbeat/`, `api/`, `sdk/`, `web/`).
-- Shared contracts belong in `core/pkg/...` (`git.tophant.com/spai/aibeat-core`) and are consumed via versioned Go modules by `promptbeat` and `agentbeat`.
+- Shared contracts belong in `core/pkg/...` (`aibeat-core`) and are consumed via versioned Go modules by `promptbeat` and `agentbeat`.
 - For clone, `go.work`, and submodule update workflows, see [`REPOSITORIES.md`](../../REPOSITORIES.md).
