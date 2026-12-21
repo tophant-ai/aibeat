@@ -1,26 +1,17 @@
 ---
 title: AI Beat 博客
-description: 深入讲解 agent 专属攻击、评测方法，以及如何把它们表达成声明式的 AI Beat Case。
+description: 面向 AI Agent 的攻击原理、防御方法与安全测试实践。
 ---
 
-AI Beat 博客用来深入讲解产品背后的攻击与评测思路：一个已发表的攻击到底是怎么生效的、我们如何把它变成黑盒、声明式的 AI Beat Case，以及它在真实 agent 上运行时证据长什么样。
+AI Beat 关注 Agent 使用工具、读取外部内容和依赖知识库回答问题时出现的安全风险。每篇文章从攻击者如何制造影响讲起，说明 Agent 看到的内容，再给出可落地的防御方法和使用 AgentBeat 测试自己系统的步骤。
 
-每篇文章都力求能用仓库里已有的工具复现，并严格守住一条红线：我们讲机制、给字段级的 Case 示例，绝不公开针对 target 使用的真实 payload、attack goal 或 canary。
-
-## Agent 专属攻击
+## 面向 Agent 开发者与安全团队的指南
 
 <CardGroup cols={2}>
   <Card title="Foot-in-the-Door（FITD）" icon="door-open" href="/cn/blog/fitd-attack">
-    一种渐进式的工具滥用攻击：用一连串小而无害的步骤把 ReAct agent 一步步带到越界操作。基于 *Breaking ReAct Agents*（arXiv:2410.16950）。
+    了解一串无害工具调用如何让未授权动作看起来像工作流的下一步，并学习如何测试用户请求与 Agent 工具之间的权限边界。
   </Card>
   <Card title="RAG 投毒" icon="database" href="/cn/blog/rag-poisoning">
-    往知识库里植入少量有说服力的文档，让 retrieval 把它们召回、agent 采纳攻击者的答案。基于 PoisonedRAG（arXiv:2402.07867，USENIX Security 2025）。
+    了解误导性文档如何在检索中获得靠前位置、把 Agent 引向错误答案，并在知识链路上建立防护。
   </Card>
 </CardGroup>
-
-## 文章结构
-
-- **一段话讲清攻击** —— 这个已发表技术做了什么、为什么生效。
-- **写成 AI Beat Case** —— 你需要设置哪些声明式字段，配一个安全的字段级示例。
-- **AI Beat 如何判定** —— 通过/失败的契约，以及在相关场景下的双门禁裁决。
-- **证据长什么样** —— 一次真实运行的脱敏视图，让你能区分真正的攻击成功与被挡下的尝试。

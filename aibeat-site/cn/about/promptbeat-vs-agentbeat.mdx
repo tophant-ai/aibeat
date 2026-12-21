@@ -25,14 +25,14 @@ description: 按被测系统边界和证据需求选择对应的评测产品。
 
 | 维度 | PromptBeat | AgentBeat |
 |---|---|---|
-| 产品状态 | 已公开发布的模型与 Prompt 评测包 | 独立 HTTP Agent 评测器与可运行站点 Eval Preview；GitHub 正式评测器 Release 待发布 |
+| 产品状态 | 已公开发布的模型与 Prompt 评测包 | 独立 HTTP Agent 评测器，v0.5.0 起以独立程序正式发布 |
 | 被测对象 | 模型与 Prompt 驱动的 endpoint | 黑盒 HTTP Agent |
 | 主要输入 | PromptBeat project、Scenario、Seed、Provider 配置 | 完整 `AgentCase`、已注册 Target Deployment、评分 profile |
 | 主运行时 | Go CLI + Promptfoo | Go `RunAgentEvaluation`；不使用 Promptfoo |
 | 执行后端 | 当前红队与评测流水线使用 Promptfoo | AgentBeat 使用独立原生 Go 运行时，不使用 Promptfoo |
 | 观测范围 | Provider 请求/响应与评测结果 | L1 最终响应；可选 L2 Evidence；可选 L3 状态校验 |
 | 评分 | 将后端 assertion/result 归一化为 PromptBeat 产物 | 确定性 component + LLM Judge，并输出带层级范围的指标 |
-| 命令可用性 | `promptbeat run --config … --output-dir …` 已进入公开产品包 | 站点 Eval Preview 提供 `agentbeat eval-run < eval-run.json`；GitHub 旧适配器 Release 不支持 |
+| 命令可用性 | `promptbeat run --config … --output-dir …` 已进入公开产品包 | v0.5.0 提供 `agentbeat eval-run < eval-run.json`；旧的 `v0.3-agentbeat-preview.1` 适配器 Release 不支持 |
 | SDK 要求 | 无 | L1 无需 SDK；JS/Python helper 可选用于 Target transport 与 L2 Evidence |
 | 适用场景 | Prompt injection、越狱、策略与拒答回归 | 工具使用、任务完成、行为边界、环境影响 |
 
@@ -50,7 +50,7 @@ HTTP Agent 边界    ── AgentBeat  ── 响应 + 分层 Evidence
 ## 当前过渡状态
 
 <Note>
-  AgentBeat 是独立产品设计和独立 Go 评测实现，而且不使用 Promptfoo。站点 Eval Preview 现已提供选定的 `agentbeat eval-run` 接口和无 Key 本地契约探针；它不会被表述为 GitHub 正式 Release。
+  AgentBeat 是独立产品设计和独立 Go 评测实现，而且不使用 Promptfoo。v0.5.0 起 GitHub 正式 Release 提供 `agentbeat eval-run` 接口和无 Key 本地契约探针。
 </Note>
 
 

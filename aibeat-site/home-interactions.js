@@ -79,7 +79,7 @@
       const option=target&&panel.querySelector(`a[data-os="${target[0]}"][data-arch="${target[1]}"]`);
       if(option){
         main.setAttribute('href',option.getAttribute('href'));
-        main.querySelector('span').textContent=isZh()?`下载 ${labels[detected.key]}${product==='agentbeat'?' 预览版':' 版'}`:`Download${product==='agentbeat'?' Preview':''} for ${labels[detected.key]}`;
+        main.querySelector('span').textContent=isZh()?`下载 ${labels[detected.key]} 版`:`Download for ${labels[detected.key]}`;
       }else{
         main.querySelector('span').textContent=detected.mac?(isZh()?'选择 macOS 版本':'Choose macOS version'):(isZh()?'选择系统版本':'Choose your platform');
         main.addEventListener('click',event=>{

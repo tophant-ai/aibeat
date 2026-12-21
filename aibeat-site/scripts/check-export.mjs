@@ -34,11 +34,6 @@ const downloadableAssets = [
   "downloads/aibeat-skill.zip.sha256",
   "downloads/promptbeat-skills.zip",
   "downloads/promptbeat-skills.zip.sha256",
-  "downloads/agentbeat-0.2-eval-preview.1-linux-x64.tar.gz",
-  "downloads/agentbeat-0.2-eval-preview.1-darwin-arm64.tar.gz",
-  "downloads/agentbeat-0.2-eval-preview.1-darwin-x64.tar.gz",
-  "downloads/agentbeat-0.2-eval-preview.1-windows-x64.zip",
-  "downloads/agentbeat-eval-preview.sha256",
 ];
 for (const asset of downloadableAssets) {
   if (!entries.has(asset)) {

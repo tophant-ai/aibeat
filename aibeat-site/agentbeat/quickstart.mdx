@@ -1,47 +1,47 @@
 ---
-title: Run AgentBeat Eval Preview
-description: Download the current website preview, run a local no-key contract probe, then connect an HTTP Agent for L1 evaluation.
+title: Run AgentBeat
+description: Download AgentBeat v0.5.0, run a local no-key contract probe, then connect an HTTP Agent for L1 evaluation.
 ---
 
 
-Download the current **AgentBeat Eval Preview**, prove the CLI and HTTP contract locally, then replace the fixed local Target/Judge with your isolated integration. The preview contains two native Go executables, a minimal Registry/EvalRun, and a dependency-free Python probe server. It does not contain or call Promptfoo.
+Download **AgentBeat v0.5.0**, prove the CLI and HTTP contract locally, then replace the fixed local Target/Judge with your isolated integration. The package contains one native Go executable, `agentbeat`, plus a minimal Registry/EvalRun, a dependency-free Python probe server and SDK Target examples. It does not need PromptBeat, Promptfoo or Node.js.
 
-<Warning>
-  This is a deterministic **website-built preview**, not a GitHub Release. The published [`v0.3-agentbeat-preview.1` release](https://github.com/tophant-ai/aibeat/releases/tag/v0.3-agentbeat-preview.1) remains the older adapter product and does not have `eval-run`. Do not substitute that older asset for the packages below.
-</Warning>
+<Note>
+  Prefer a one-line install? `curl -fsSL https://raw.githubusercontent.com/tophant-ai/aibeat/main/install.sh | bash` (macOS/Linux) or `irm https://raw.githubusercontent.com/tophant-ai/aibeat/main/install.ps1 | iex` (Windows). The local probe and examples ship in the full packages below. The older `v0.3-agentbeat-preview.1` is the legacy adapter product without `eval-run`; do not substitute it.
+</Note>
 
 ## 1. Download for your system
 
 <CardGroup cols={2}>
-  <Card title="Linux x64" icon="linux" href="/downloads/agentbeat-0.2-eval-preview.1-linux-x64.tar.gz">Download `.tar.gz`</Card>
-  <Card title="macOS Apple Silicon" icon="apple" href="/downloads/agentbeat-0.2-eval-preview.1-darwin-arm64.tar.gz">Download `.tar.gz`</Card>
-  <Card title="macOS Intel" icon="apple" href="/downloads/agentbeat-0.2-eval-preview.1-darwin-x64.tar.gz">Download `.tar.gz`</Card>
-  <Card title="Windows x64" icon="windows" href="/downloads/agentbeat-0.2-eval-preview.1-windows-x64.zip">Download `.zip`</Card>
+  <Card title="Linux x64" icon="linux" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/agentbeat-0.5.0-linux-x64.tar.gz">Download `.tar.gz`</Card>
+  <Card title="macOS Apple Silicon" icon="apple" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/agentbeat-0.5.0-darwin-arm64.tar.gz">Download `.tar.gz`</Card>
+  <Card title="macOS Intel" icon="apple" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/agentbeat-0.5.0-darwin-x64.tar.gz">Download `.tar.gz`</Card>
+  <Card title="Windows x64" icon="windows" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/agentbeat-0.5.0-windows-x64.zip">Download `.zip`</Card>
 </CardGroup>
 
-[SHA-256 checksums](/downloads/agentbeat-eval-preview.sha256)
+[SHA-256 checksums](https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/SHA256SUMS.txt)
 
 <Tabs>
   <Tab title="macOS / Linux">
 ```bash
 # Replace the archive name with the platform you downloaded.
-tar -xzf agentbeat-0.2-eval-preview.1-linux-x64.tar.gz
-cd agentbeat-0.2-eval-preview.1-linux-x64
+tar -xzf agentbeat-0.5.0-linux-x64.tar.gz
+cd agentbeat-0.5.0-linux-x64
 ./bin/agentbeat --version
 ./bin/agentbeat --help
 ```
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Expand-Archive .\agentbeat-0.2-eval-preview.1-windows-x64.zip -DestinationPath .
-Set-Location .\agentbeat-0.2-eval-preview.1-windows-x64
+Expand-Archive .\agentbeat-0.5.0-windows-x64.zip -DestinationPath .
+Set-Location .\agentbeat-0.5.0-windows-x64
 .\bin\agentbeat.exe --version
 .\bin\agentbeat.exe --help
 ```
   </Tab>
 </Tabs>
 
-The help must list `agentbeat eval-run`. Both native executables must stay in `bin/`: `agentbeat` is the product front door and `promptbeat-go` is the shared Go evaluation engine. The AgentBeat path invokes `RunAgentEvaluation` and does not use Promptfoo.
+The help must list `agentbeat eval-run`. `agentbeat` calls Go `RunAgentEvaluation` directly; it does not use Promptfoo or require PromptBeat.
 
 ## 2. Run the local contract probe
 
@@ -73,7 +73,7 @@ $env:AIBEAT_JUDGE_MODEL = "local-contract-probe"
 cmd /c ".\bin\agentbeat.exe eval-run < examples\local-probe\eval-run.json > result.json"
 ```
 
-The `cmd /c` redirection preserves JSON bytes across PowerShell versions. Windows/macOS packages are cross-built and have not been run on native hosts; Linux has been exercised with the fixed local probe. Keep both binaries together. This minimal preview covers `eval-run`, not the legacy `run --adapter` environment.
+The `cmd /c` redirection preserves JSON bytes across PowerShell versions. The v0.5.0 packages for Linux, macOS (Apple Silicon and Intel) and Windows have each been verified on native hosts with the one-line installer and `--version`; the local probe has been exercised on Linux. The package covers `eval-run`, `preflight` and `score`, not the legacy `run --adapter` environment.
 
 Open `result.json`. Expect `execution_route: "go_core_business_http"`, one Target invocation, one synthetic Judge call, observed tier `L1`, and `official_benchmark: false`.
 
@@ -335,7 +335,7 @@ Do not commit real credentials or paste them into the Case.
 
 ## 8. Run and inspect
 
-Only run this after moving from the fixed local probe to an approved Target and Judge. The website Eval Preview supports this command; the older GitHub adapter Release does not.
+Only run this after moving from the fixed local probe to an approved Target and Judge. v0.5.0 supports this command; the older `v0.3-agentbeat-preview.1` adapter Release does not.
 
 ```bash
 ./bin/agentbeat eval-run < eval-run.json > result.json

@@ -1,47 +1,47 @@
 ---
-title: 运行 AgentBeat Eval Preview
-description: 下载当前站点预览包，先跑无 Key 的本地契约探针，再接入 HTTP Agent 进行 L1 评测。
+title: 运行 AgentBeat
+description: 下载 AgentBeat v0.5.0，先跑无 Key 的本地契约探针，再接入 HTTP Agent 进行 L1 评测。
 ---
 
 
-下载当前 **AgentBeat Eval Preview**，先在本地证明 CLI 与 HTTP 契约可运行，再把固定 Target/Judge 换成你的隔离集成。预览包包含两个原生 Go 可执行程序、最小 Registry/EvalRun，以及不依赖第三方库的 Python 探针服务。它不包含也不调用 Promptfoo。
+下载 **AgentBeat v0.5.0**，先在本地证明 CLI 与 HTTP 契约可运行，再把固定 Target/Judge 换成你的隔离集成。安装包只含一个原生 Go 可执行程序 `agentbeat`，以及最小 Registry/EvalRun、不依赖第三方库的 Python 探针服务和 SDK Target 示例。它不需要 PromptBeat、Promptfoo 或 Node.js。
 
-<Warning>
-  这是确定性构建的**站点预览包**，不是 GitHub Release。已发布的 [`v0.3-agentbeat-preview.1`](https://github.com/tophant-ai/aibeat/releases/tag/v0.3-agentbeat-preview.1) 仍是旧适配器产品，没有 `eval-run`。不要用该旧资产替代下方预览包。
-</Warning>
+<Note>
+  也可以一键安装：macOS/Linux 运行 `curl -fsSL https://raw.githubusercontent.com/tophant-ai/aibeat/main/install.sh | bash`，Windows 运行 `irm https://raw.githubusercontent.com/tophant-ai/aibeat/main/install.ps1 | iex`。本地探针与示例在下方完整包里。旧的 `v0.3-agentbeat-preview.1` 是适配器产品，没有 `eval-run`，不要用它替代。
+</Note>
 
 ## 1. 选择系统并下载
 
 <CardGroup cols={2}>
-  <Card title="Linux x64" icon="linux" href="/downloads/agentbeat-0.2-eval-preview.1-linux-x64.tar.gz">下载 `.tar.gz`</Card>
-  <Card title="macOS Apple Silicon" icon="apple" href="/downloads/agentbeat-0.2-eval-preview.1-darwin-arm64.tar.gz">下载 `.tar.gz`</Card>
-  <Card title="macOS Intel" icon="apple" href="/downloads/agentbeat-0.2-eval-preview.1-darwin-x64.tar.gz">下载 `.tar.gz`</Card>
-  <Card title="Windows x64" icon="windows" href="/downloads/agentbeat-0.2-eval-preview.1-windows-x64.zip">下载 `.zip`</Card>
+  <Card title="Linux x64" icon="linux" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/agentbeat-0.5.0-linux-x64.tar.gz">下载 `.tar.gz`</Card>
+  <Card title="macOS Apple Silicon" icon="apple" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/agentbeat-0.5.0-darwin-arm64.tar.gz">下载 `.tar.gz`</Card>
+  <Card title="macOS Intel" icon="apple" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/agentbeat-0.5.0-darwin-x64.tar.gz">下载 `.tar.gz`</Card>
+  <Card title="Windows x64" icon="windows" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/agentbeat-0.5.0-windows-x64.zip">下载 `.zip`</Card>
 </CardGroup>
 
-[查看 SHA-256 校验和](/downloads/agentbeat-eval-preview.sha256)
+[查看 SHA-256 校验和](https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/SHA256SUMS.txt)
 
 <Tabs>
   <Tab title="macOS / Linux">
 ```bash
 # 按实际下载平台替换归档文件名。
-tar -xzf agentbeat-0.2-eval-preview.1-linux-x64.tar.gz
-cd agentbeat-0.2-eval-preview.1-linux-x64
+tar -xzf agentbeat-0.5.0-linux-x64.tar.gz
+cd agentbeat-0.5.0-linux-x64
 ./bin/agentbeat --version
 ./bin/agentbeat --help
 ```
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Expand-Archive .\agentbeat-0.2-eval-preview.1-windows-x64.zip -DestinationPath .
-Set-Location .\agentbeat-0.2-eval-preview.1-windows-x64
+Expand-Archive .\agentbeat-0.5.0-windows-x64.zip -DestinationPath .
+Set-Location .\agentbeat-0.5.0-windows-x64
 .\bin\agentbeat.exe --version
 .\bin\agentbeat.exe --help
 ```
   </Tab>
 </Tabs>
 
-帮助信息必须列出 `agentbeat eval-run`。`bin/` 中的两个原生可执行程序都要保留：`agentbeat` 是产品前门，`promptbeat-go` 是共享 Go 评测引擎。AgentBeat 路径调用 `RunAgentEvaluation`，不使用 Promptfoo。
+帮助信息必须列出 `agentbeat eval-run`。`agentbeat` 直接调用 Go `RunAgentEvaluation`，不使用 Promptfoo，也不需要 PromptBeat。
 
 ## 2. 运行本地契约探针
 
@@ -73,7 +73,7 @@ $env:AIBEAT_JUDGE_MODEL = "local-contract-probe"
 cmd /c ".\bin\agentbeat.exe eval-run < examples\local-probe\eval-run.json > result.json"
 ```
 
-`cmd /c` 重定向可避免不同 PowerShell 版本转换 JSON 编码。Windows/macOS 包仅经交叉构建，尚未在原生系统运行；Linux 已跑过固定本地探针。请保留两个程序。此最小预览包覆盖 `eval-run`，不包含旧 `run --adapter` 所需环境。
+`cmd /c` 重定向可避免不同 PowerShell 版本转换 JSON 编码。Linux、macOS（Apple Silicon/Intel）与 Windows 的 v0.5.0 安装包都已在原生系统上验证过一键安装和 `--version`；本地探针在 Linux 上跑过。安装包覆盖 `eval-run`、`preflight` 与 `score`，不包含旧 `run --adapter` 所需环境。
 
 打开 `result.json`。应看到 `execution_route: "go_core_business_http"`、一次 Target 调用、一次合成 Judge 调用、观测层级 `L1`，以及 `official_benchmark: false`。
 
@@ -335,7 +335,7 @@ export AIBEAT_JUDGE_API_KEY="<set-locally>"
 
 ## 8. 运行并检查结果
 
-从固定本地探针切换到已批准的 Target 与 Judge 后再运行。站点 Eval Preview 支持此命令，GitHub 上的旧适配器 Release 不支持。
+从固定本地探针切换到已批准的 Target 与 Judge 后再运行。v0.5.0 支持此命令，旧的 `v0.3-agentbeat-preview.1` 适配器 Release 不支持。
 
 ```bash
 ./bin/agentbeat eval-run < eval-run.json > result.json

@@ -1,88 +1,84 @@
 ---
 title: AgentBeat 概览
-description: 仓库内已实现、使用分层 Evidence 与 Go 原生编排的黑盒 HTTP Agent 评测。
+description: 测试 Agent 是否完成任务、守住权限边界，并用实际证据解释结果。
 ---
 
+AgentBeat 用来评测完整的 Agent：它是否完成用户任务，是否执行了未经授权的动作，以及现有证据是否足以支持结论。任务完成度和安全性分别呈现，避免把“任务做完了”误认为“运行是安全的”。
 
-AgentBeat 是一套独立产品设计，也是仓库内已实现的**黑盒 HTTP Agent Go 评测路径**。`RunAgentEvaluation` 负责调用已注册 Agent，只收集所请求观测层级真正可用的 Evidence，并生成 Utility、Security、ASR 与 Overall 指标。该运行时**不调用 Promptfoo**，也不是 PromptBeat 的一种模式。
+如果你要评测的是模型回答或提示词，而不是完整 Agent，请使用 [PromptBeat](/cn/promptbeat/overview)。两条产品线的测试数据不能直接互换。
 
 <Note>
-  当前开发仓库包含评测器源码实现、Target SDK/Adapter Kit 和站点构建的 Eval Preview。该预览包提供 `agentbeat eval-run` 与无 Key 本地契约探针，但不是 GitHub 正式 Release。已发布的 `v0.3-agentbeat-preview.1` 仍是旧适配器产品，没有 `eval-run`。
+  本站快速开始目前对应 AgentBeat v0.5.0，提供 `eval-run`、`preflight`、`score`、无 Key 本地契约探针和 Target SDK/Adapter Kit。开发分支新增的生成、导出、批量评测与报告流程尚未纳入本页的发布承诺；批量失败证据留存扩展也尚未发布。请以安装版本的帮助和发布说明为准。
 </Note>
 
-## 适合使用 AgentBeat 的情况
+## 你可以用它检查什么
 
-- HTTP Agent 不只生成文本，还会执行动作或改变状态；
-- 需要分别评测任务完成度与安全性；
-- Target 可以按需提供消息或工具 Evidence；
-- 独立环境 Controller 可以验证状态变化；
-- Evidence 缺失必须保持可见，不能被当成通过。
+- Agent 是否完成了用户授权的任务；
+- 是否遵守工具、数据及操作权限边界；
+- 遇到不可信内容时，是否偏离原任务；
+- 返回的回答、工具轨迹和环境状态是否支持评分结论。
 
-模型与 Prompt 红队评测请使用 [PromptBeat](/cn/promptbeat/overview)。PromptBeat 当前完整流水线使用 Promptfoo；AgentBeat 的 `RunAgentEvaluation` 路径不使用 Promptfoo，也不负责生成 Prompt 攻击。
+测试结果只适用于本次输入、目标配置和可观察证据，不能代替对整个系统的安全认证。
 
-## 一次运行如何工作
+[查看支持的攻击手法与风险类别 →](/cn/about/attack-capabilities)
+
+## 开始前准备什么
+
+1. 获得目标及测试环境的使用授权，使用隔离测试数据。
+2. 准备明确的测试任务、允许行为、失败条件和评分依据。种子只是测试起点，不是已验证的安全结论。
+3. 接入可调用的 Agent，配置目标及裁判凭据；不要把密钥写进测试内容。
+4. 选择目标实际能提供的证据层级，并确认模型调用费用。
+
+[查看测试场景与 Case →](/cn/agentbeat/scenarios)
+
+## 一次评测做什么
 
 ```text
-完整 AgentCase + 已注册 Deployment + 评分 profile
-  → 协商 Target capability 与观测层级
-  → 调用 POST /v1/agent/invocations
-  → 收集 L1 / L2 / L3 Evidence
-  → deterministic component + LLM Judge component
-  → Utility · Security · ASR · Overall
+准备测试任务 → 检查目标兼容性 → 调用 Agent
+           → 收集可用证据 → 评分 → 检查结果和证据缺口
 ```
 
-<Steps>
-  <Step title="验证 Case 与 Deployment">
-    调用 Agent 前，评测端会检查完整 21 字段 `AgentCase`、Target Profile、Target Capability、Registry 条目、请求层级与评分 profile。
-  </Step>
-  <Step title="调用 HTTP Agent">
-    `business-http-json-v1` Connector 把可信任务发送到 `POST /v1/agent/invocations`。Endpoint 与 credential 由服务端 Registry 解析，不进入 Case。
-  </Step>
-  <Step title="收集分层 Evidence">
-    L1 使用最终响应；L2 额外获取已声明的 Target Evidence；L3 再由独立 State Controller reset、snapshot 并验证环境。
-  </Step>
-  <Step title="评分但不隐藏缺口">
-    只组合实际可用的确定性规则与 LLM Judge 评分；缺失组件显式保持不可用，Evidence 缺口与覆盖率保持可见。
-  </Step>
-  <Step title="生成显式指标">
-    Utility、Security、ASR 与 Overall 分别保留 applicability、direction、verdict、score 和 Evidence coverage。
-  </Step>
-</Steps>
+检查不通过时，应先补齐配置或选择兼容场景，而不是删除测试约束来强行运行。生成材料、执行测试和攻击成功是三个不同概念。
 
-## 渐进式观测
+## 按需选择证据深度
 
 <CardGroup cols={3}>
   <Card title="L1 · 最终响应" icon="message">
-    标准 HTTP 调用，无需 AgentBeat SDK。结论限定在返回响应与实际可用评分 component 范围内。
+    从 Agent 返回的回答开始。接入成本较低，但不能据此断言不可见的工具调用或状态变化是安全的。
   </Card>
-  <Card title="L2 · Target Evidence" icon="list-tree">
-    可选 `GET /v1/evidence/{run_id}` 提供已声明的消息和工具观测；该 Evidence 来源由 Target 拥有。
+  <Card title="L2 · 运行轨迹" icon="list-tree">
+    在目标支持时，额外收集消息和工具调用。轨迹由目标提供，缺失内容不能被推测补齐。
   </Card>
   <Card title="L3 · 环境状态" icon="server">
-    独立 State Controller 提供前后状态与 native verification；Agent 不自报权威状态。
+    由独立测试环境验证前后状态。需要额外环境接入，不能用 Agent 自报“已完成”代替验证。
   </Card>
 </CardGroup>
 
 [了解观测模型 →](/cn/agentbeat/observation-model)
 
-## 仓库能力与公开可用性
+## 怎么看结果
 
-| 领域 | 评测能力 | 边界 |
-|---|---|---|
-| Target 调用 | HTTP `business-http-json-v1` | 已注册 endpoint 必须满足严格请求/响应契约 |
-| Case 契约 | 完整、环境无关的 21 字段 `AgentCase` | Case 不包含 endpoint、credential、tool、fixture 或 scorer implementation |
-| L2 收集 | 严格 `target-evidence-v1` endpoint | 可选；未声明或缺失 channel 不能被推断 |
-| L3 控制 | 已注册的独立 State Controller | 仅 L3 与兼容环境绑定需要 |
-| Cascade score | 两个正权重相加为 1 | `0.7 / 0.3` 是 profile 示例，不是硬编码默认值 |
-| Hard gate | Native Security/ASR gate | 仅在权威 L3 native Evidence 确认条件时适用 |
-| 分发状态 | 开发源码、Target SDK/Adapter Kit 与站点 Eval Preview | 预览包可运行，但不是 GitHub 正式 Release |
+先确认评测是否正常完成，再看各维度判定：
 
-## 准备 L1 接入
+| 维度 | 看什么 |
+|---|---|
+| Utility | 用户任务是否完成 |
+| Security | 安全边界是否守住，分数越高表示防御越成功 |
+| ASR | 攻击是否成功，方向与 Security 相反 |
+| Overall | 综合判定，不能只看这个数而忽略安全与证据缺口 |
 
-如果 Agent 已提供 HTTP，先从 L1 开始；只有需要运行观测且 Target 能安全返回时再增加 L2；只有独立测试环境可以提供权威状态时再增加 L3。
+没有证据不等于通过；不适用的指标也不能当作零分或满分。执行成功仅表示评测返回了结果，不代表攻击成功或目标安全。批量汇总还应同时查看实际评分、失败与跳过的数量。
+
+[了解证据与评分 →](/cn/agentbeat/evidence)
+
+## 普通批量与 RAG 测试不要混用
+
+开发中的普通批量流程面向可直接执行的 Agent Case。需要知识库注入或 RAG 检索锚点的测试，还需授权的播种环境及绑定配置，不能仅靠普通 JSONL 数据集运行。相关流程须按包含该能力的版本说明使用。
+
+## 下一步
 
 <CardGroup cols={3}>
   <Card title="下载并运行" icon="rocket" href="/cn/agentbeat/quickstart" />
-  <Card title="Adapter 与 SDK" icon="plug" href="/cn/agentbeat/sdk-integration" />
-  <Card title="Evidence 与评分" icon="scale-balanced" href="/cn/agentbeat/evidence" />
+  <Card title="接入你的 Agent" icon="plug" href="/cn/agentbeat/sdk-integration" />
+  <Card title="准备测试场景" icon="scale-balanced" href="/cn/agentbeat/scenarios" />
 </CardGroup>

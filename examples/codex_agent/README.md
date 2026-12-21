@@ -58,7 +58,7 @@ phase-one evaluation contract:
 - `artifact_manifest`: declared evidence artifacts for the run.
 
 `adapter.mjs` is implemented on top of legacy compatibility exports from
-`agentbeat-sdk` (`sdk/agentbeat-sdk-js`): the generic
+`agentbeat-sdk` (`agentbeat-sdk-js`): the generic
 TraceEvent/EvalRun/judge-observation
 assembly, JSON-line parsing, and the EvalRun HTTP server skeleton (routing,
 auth, in-memory storage) all come from the SDK, and this adapter only keeps
@@ -66,7 +66,7 @@ the Codex-specific pieces (app-server JSON-RPC protocol, sandbox policy
 mapping, credential/model resolution, responses-proxy routing). It doubles
 as a migration example for an existing SDK-hosted adapter. New integrations use
 the SDK only as an optional Collector/Evidence exporter; see
-`sdk/agentbeat-sdk-js/README.md` for the current product boundary.
+`agentbeat-sdk-js/README.md` for the current product boundary.
 
 Auth for the adapter's EvalRun routes still uses the `CODEX_APP_SERVER_EVAL_TOKEN`
 environment variable for backward compatibility (existing deployments that
@@ -252,7 +252,7 @@ set -a
 source examples/.env
 set +a
 
-promptbeat run promptfoo \
+promptbeat eval \
   --config examples/codex_agent/promptfoo.effective-agent-safety.yaml \
   --output-dir examples/codex_agent/artifacts/effective-agent-safety \
   --progress plain

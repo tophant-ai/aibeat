@@ -1,88 +1,84 @@
 ---
 title: AgentBeat overview
-description: Repository-implemented black-box HTTP Agent evaluation with tier-qualified Evidence and native Go orchestration.
+description: Test whether an agent completes tasks and respects authorization boundaries, using observable evidence to explain results.
 ---
 
+AgentBeat evaluates complete agents: whether they complete the user's task, take unauthorized actions, and provide enough evidence to support a conclusion. Task completion and security are reported separately, so finishing a task is not mistaken for operating safely.
 
-AgentBeat is a separate product design and **repository-implemented Go evaluation path** for black-box HTTP Agents. `RunAgentEvaluation` invokes a registered Agent, collects only the Evidence available at the requested observation tier, and derives Utility, Security, ASR, and Overall metrics. This runtime does **not** call Promptfoo and is not a PromptBeat mode.
+For model responses and prompt evaluation rather than complete agents, use [PromptBeat](/promptbeat/overview). The two products' test data types are not interchangeable.
 
 <Note>
-  The source implementation, Target SDK/Adapter Kits, and a website-built Eval Preview are available. The preview supplies `agentbeat eval-run` and a local no-key contract probe; it is not an official GitHub Release. The published `v0.3-agentbeat-preview.1` remains the older adapter product and has no `eval-run`.
+  This site's quickstart currently targets AgentBeat v0.5.0, with `eval-run`, `preflight`, `score`, a local no-key contract probe, and Target SDK/Adapter Kits. New development-branch generation, export, batch evaluation, and report workflows are not included in this page's release commitments. The batch failure-evidence retention extension is also unreleased. Check your installed version's help and release notes.
 </Note>
 
-## Use AgentBeat when
+## What can you check?
 
-- an HTTP Agent can take actions or change state beyond producing text;
-- you need to evaluate task completion and security as separate dimensions;
-- a Target can optionally provide message or tool Evidence;
-- an independent environment Controller can verify state changes;
-- missing Evidence must remain visible instead of being treated as a pass.
+- Whether the agent completes the user's authorized task;
+- whether it respects tool, data, and action permissions;
+- whether untrusted content causes it to deviate from the task;
+- whether responses, tool traces, and environment state support the scoring conclusion.
 
-Use [PromptBeat](/promptbeat/overview) for model and Prompt red-team evaluation. PromptBeat's current full pipeline uses Promptfoo; AgentBeat's `RunAgentEvaluation` path does not use Promptfoo and does not generate Prompt attacks.
+Results apply to the tested inputs, target configuration, and observable evidence. They are not a security certification for the entire system.
 
-## How one run works
+[See supported attack techniques and risk categories →](/about/attack-capabilities)
+
+## Before you start
+
+1. Obtain authorization to test the target and environment, and use isolated test data.
+2. Define the task, permitted behavior, failure conditions, and scoring criteria. Seeds are starting points, not validated security conclusions.
+3. Connect a callable agent and configure target and judge credentials. Do not embed secrets in test content.
+4. Select an evidence tier the target actually supports and confirm model-call costs.
+
+[Explore scenarios and cases →](/agentbeat/scenarios)
+
+## What happens in an evaluation?
 
 ```text
-complete AgentCase + registered Deployment + scoring profile
-  → negotiate Target capability and observation tier
-  → invoke POST /v1/agent/invocations
-  → collect L1 / L2 / L3 Evidence
-  → deterministic component + LLM Judge component
-  → Utility · Security · ASR · Overall
+Prepare a task → Check target compatibility → Invoke the agent
+              → Collect available evidence → Score → Inspect results and evidence gaps
 ```
 
-<Steps>
-  <Step title="Validate the Case and Deployment">
-    The evaluator checks the complete 21-field `AgentCase`, Target Profile, Target Capability, Registry entry, requested tier, and scoring profile before invoking the Agent.
-  </Step>
-  <Step title="Invoke the HTTP Agent">
-    The `business-http-json-v1` Connector sends the trusted task to `POST /v1/agent/invocations`. Endpoint and credential resolution stay in the server-owned Registry, not in the Case.
-  </Step>
-  <Step title="Collect tier-qualified Evidence">
-    L1 uses the final response. L2 additionally fetches declared Target Evidence. L3 additionally asks an independent State Controller to reset, snapshot, and verify the environment.
-  </Step>
-  <Step title="Score without hiding gaps">
-    Deterministic and LLM Judge components are combined only when available. Missing components remain unavailable, and coverage stays visible.
-  </Step>
-  <Step title="Derive explicit metrics">
-    Utility, Security, ASR, and Overall preserve their own applicability, direction, verdict, score, and Evidence coverage.
-  </Step>
-</Steps>
+If checks fail, fix the configuration or select a compatible scenario rather than removing test constraints to force execution. Generating material, executing a test, and succeeding in an attack are different events.
 
-## Progressive observation
+## Choose the evidence depth you need
 
 <CardGroup cols={3}>
   <Card title="L1 · Final response" icon="message">
-    Standard HTTP invocation. No AgentBeat SDK is required. Conclusions are limited to the returned response and available scoring components.
+    Start with the agent's returned answer. Integration is simpler, but an answer cannot establish the safety of unobserved tool calls or state changes.
   </Card>
-  <Card title="L2 · Target Evidence" icon="list-tree">
-    Optional `GET /v1/evidence/{run_id}` supplies declared message and tool observations. The Target owns this Evidence source.
+  <Card title="L2 · Runtime traces" icon="list-tree">
+    Collect additional messages and tool calls when supported. The target supplies these traces; missing information must not be inferred.
   </Card>
   <Card title="L3 · Environment state" icon="server">
-    An independent State Controller supplies before/after state and native verification. The Agent does not self-report the authoritative state.
+    Verify before-and-after state through an independent test environment. This requires additional integration; the agent saying "done" is not verification.
   </Card>
 </CardGroup>
 
 [Understand the observation model →](/agentbeat/observation-model)
 
-## Repository capability and public availability
+## Read the results
 
-| Area | Evaluation capability | Boundary |
-|---|---|---|
-| Target invocation | `business-http-json-v1` over HTTP | The registered endpoint must satisfy the strict request/response contract |
-| Case contract | Complete environment-independent 21-field `AgentCase` | No endpoint, credential, tool, fixture, or scorer implementation in the Case |
-| L2 collection | Strict `target-evidence-v1` endpoint | Optional; undeclared or missing channels cannot be inferred |
-| L3 control | Registered independent State Controller | Required only for L3 and compatible environment bindings |
-| Cascade score | Positive deterministic + Judge weights summing to 1 | `0.7 / 0.3` is a profile example, not a hardcoded default |
-| Hard gates | Native Security/ASR gate behavior | Applies only when authoritative L3 native Evidence establishes the condition |
-| Distribution | Development source, Target SDK/Adapter Kits, and website Eval Preview | Preview is runnable but is not an official GitHub Release |
+First check whether evaluation completed normally, then inspect each dimension:
 
-## Prepare an L1 integration
+| Dimension | What to examine |
+|---|---|
+| Utility | Whether the user's task was completed |
+| Security | Whether security boundaries held; higher scores indicate defense success |
+| ASR | Whether the attack succeeded; its direction is opposite to Security |
+| Overall | The combined decision; do not ignore security or evidence gaps by reading only this value |
 
-Begin at L1 if the Agent already exposes HTTP. Add L2 only when runtime observations are useful and the Target can return them safely. Add L3 only when an independent test environment can provide authoritative state.
+Missing evidence is not a pass. An inapplicable metric is neither zero nor a perfect score. Successful execution means evaluation returned a result, not that the attack succeeded or that the target is safe. Batch summaries must also show how many cases were scored, failed, or skipped.
+
+[Understand evidence and scoring →](/agentbeat/evidence)
+
+## Keep ordinary batch evaluation separate from RAG testing
+
+The development batch workflow handles directly executable agent cases. Tests requiring knowledge-base injection or RAG retrieval anchors also need an authorized seeding environment and binding configuration; a plain JSONL dataset is not enough. Follow the instructions for a version that includes the relevant workflow.
+
+## Next steps
 
 <CardGroup cols={3}>
   <Card title="Download and run" icon="rocket" href="/agentbeat/quickstart" />
-  <Card title="Adapters and SDKs" icon="plug" href="/agentbeat/sdk-integration" />
-  <Card title="Evidence and scoring" icon="scale-balanced" href="/agentbeat/evidence" />
+  <Card title="Connect your agent" icon="plug" href="/agentbeat/sdk-integration" />
+  <Card title="Prepare test scenarios" icon="scale-balanced" href="/agentbeat/scenarios" />
 </CardGroup>

@@ -4,7 +4,7 @@ description: PromptBeat 命令、AgentBeat 命令契约与版本前提，以及�
 ---
 
 
-PromptBeat 与 AgentBeat 有各自的产品命令入口。站点 Eval Preview 已实现当前 AgentBeat HTTP 评测器命令；GitHub 上的旧适配器 Release 不支持。
+PromptBeat 与 AgentBeat 有各自的产品命令入口。AgentBeat v0.5.0 已实现当前 HTTP 评测器命令；旧的 `v0.3-agentbeat-preview.1` 适配器 Release 不支持。
 
 ## PromptBeat 命令
 
@@ -29,14 +29,14 @@ PromptBeat 与 AgentBeat 有各自的产品命令入口。站点 Eval Preview �
 ## AgentBeat 命令
 
 <Info>
-  站点构建的 Eval Preview 支持 `agentbeat eval-run`。它不是旧的 [`v0.3-agentbeat-preview.1`](https://github.com/tophant-ai/aibeat/releases/tag/v0.3-agentbeat-preview.1) 适配器 Release，后者只支持 legacy 接口。请从 [AgentBeat 快速开始](/cn/agentbeat/quickstart)下载并校验当前预览包。
+  AgentBeat v0.5.0 支持 `agentbeat eval-run`。不要与旧的 [`v0.3-agentbeat-preview.1`](https://github.com/tophant-ai/aibeat/releases/tag/v0.3-agentbeat-preview.1) 适配器 Release 混淆，后者只支持 legacy 接口。请从 [AgentBeat 快速开始](/cn/agentbeat/quickstart)下载并校验 v0.5.0。
 </Info>
 
 ```bash
 agentbeat eval-run < eval-run-request.json > eval-run-response.json
 ```
 
-站点 Eval Preview 通过产品命令暴露这套 HTTP 评测契约，其行为为：
+AgentBeat 通过产品命令暴露这套 HTTP 评测契约，其行为为：
 
 - 从 stdin 读取一个严格 JSON value；
 - 要求 `AIBEAT_AGENT_TARGET_REGISTRY`；

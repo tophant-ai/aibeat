@@ -4,9 +4,12 @@
 
 ## Read first
 
-1. [AgentBeat overview](agentbeat/overview.md)
-2. [PromptBeat overview](promptbeat/overview.md)
-3. [AgentBeat code map](agentbeat/code-map.md)
+1. [Multi-repository layout & guide](../REPOSITORIES.md)
+2. [**红队技术路线（f/g/x）**](design/red-team-technical-route.md) —— 攻击端代数：f=攻击算法/策略、g=攻击变换、x=攻击种子；火力分配与里程碑
+3. [**红队攻击准则**](design/red-team-attack-principles.md) —— 新增/淘汰攻击手法的准入与淘汰规则，动手前必读
+4. [AgentBeat overview](agentbeat/overview.md)
+5. [PromptBeat overview](promptbeat/overview.md)
+6. [AgentBeat code map](agentbeat/code-map.md)
 
 ## Current product boundaries
 
@@ -27,7 +30,6 @@ AgentBeat consumes an existing `AgentCase`; it does not generate attack cases in
 | [design/](design/) | 设计稿、接口方案、能力对齐（含历史种子设计） |
 | [ops/](ops/) | 部署、发布、用法、运维与密钥生命周期说明 |
 | [eval-integration/](eval-integration/) | 评测接入、真实 agent onboarding / 靶场集成 |
-| [_archive/](_archive/) | 已退役提案与草稿（只作历史） |
 
 ## How to route a question
 
@@ -36,10 +38,10 @@ AgentBeat consumes an existing `AgentCase`; it does not generate attack cases in
 - Mixed code layout / migration boundaries: [agentbeat/code-map.md](agentbeat/code-map.md)
 - Real agent target integration: [eval-integration/real-agent-target-integration.md](eval-integration/real-agent-target-integration.md)
 - Deploy / release / usage: [ops/](ops/)
-- Historical notes: [_archive/](_archive/)
 
 ## Notes
 
-- `promptbeat api eval-run` is the current command path for Agent evaluation in this tree.
-- `core/go/cmd/agentbeat` is a legacy adapter shell.
+- Multi-repository layout: shared Go packages live in `core/` (`spai/aibeat-core`), PromptBeat CLI/engine in `promptbeat/` (`spai/promptbeat`), AgentBeat CLI/engine in `agentbeat/` (`spai/agentbeat`), API service in `api/` (`spai/aibeat-api`), SDKs in `sdk/` (`spai/aibeat-sdk`), and frontend/docs site in `web/` (`spai/aibeat-web`). See [`REPOSITORIES.md`](../REPOSITORIES.md).
+- Native Agent evaluation CLI lives in `agentbeat/cmd/agentbeat` (`agentbeat eval-run`, `preflight`, `score`); legacy `promptbeat api eval-run` remains available for API compatibility.
 - Benchmark dataset plan: [datasets/benchmark-datasets-plan-v1.9.md](datasets/benchmark-datasets-plan-v1.9.md).
+- Benchmark datasets v2.0 (current): [datasets/benchmark-datasets-v2.0.md](datasets/benchmark-datasets-v2.0.md).

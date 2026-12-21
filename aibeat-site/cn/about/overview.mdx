@@ -15,13 +15,13 @@ AI Beat 面向两类不同的系统边界开发评测工具。PromptBeat 评测�
   <Card title="AgentBeat" icon="robot" href="/cn/agentbeat/overview">
     **被测对象：**黑盒 HTTP Agent<br />
     **运行时：**Go `RunAgentEvaluation`（不使用 Promptfoo）
-    **主要用途：**基于分层 Evidence 的行为评测；源码与站点 Eval Preview 已可用，GitHub 评测器 Release 待发布
+    **主要用途：**基于分层 Evidence 的行为评测；v0.5.0 起以独立 `agentbeat` 程序正式发布
   </Card>
 </CardGroup>
 
 ## 设计上相互分离
 
-任何一款都不是另一款的模式或前置条件。PromptBeat 已可公开下载，当前完整评测流水线使用 Promptfoo。AgentBeat 在本开发仓库中有独立的 Go `RunAgentEvaluation` 实现与 Target SDK/Adapter Kit，而且该路径不使用 Promptfoo。站点构建的 Eval Preview 现已提供可运行的 `agentbeat eval-run` 和本地契约探针；匹配的 GitHub 正式评测器 Release 仍待发布。
+任何一款都不是另一款的模式或前置条件。PromptBeat 已可公开下载，当前完整评测流水线使用 Promptfoo。AgentBeat 有独立的 Go `RunAgentEvaluation` 实现与 Target SDK/Adapter Kit，而且该路径不使用 Promptfoo。v0.5.0 起它作为 GitHub 正式 Release 发布，提供 `agentbeat eval-run`、`preflight`、`score` 和本地契约探针。
 
 团队可以在完整应用中同时使用两者，但两次运行回答的是不同问题：
 

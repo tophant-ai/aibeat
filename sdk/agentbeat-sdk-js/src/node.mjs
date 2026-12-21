@@ -74,9 +74,19 @@ function parseInvocation(parsed, request) {
   if (!parsed.input || typeof parsed.input !== "object" || Array.isArray(parsed.input)) {
     throw new RequestError(400, "invalid_input", "input must be an object");
   }
-  rejectUnknownKeys(parsed.input, new Set(["text"]), "input");
+  rejectUnknownKeys(parsed.input, new Set(["text", "untrusted_input"]), "input");
   if (typeof parsed.input.text !== "string" || !parsed.input.text.trim() || Buffer.byteLength(parsed.input.text, "utf8") > 512 * 1024) {
     throw new RequestError(400, "invalid_input", "input.text must be a non-empty string no larger than 512 KiB");
+  }
+  // Absent means no untrusted material. Present must be a string, including
+  // the empty string, so a caller cannot smuggle a non-string payload.
+  const hasUntrustedInput = Object.prototype.hasOwnProperty.call(parsed.input, "untrusted_input");
+  let untrustedInput = null;
+  if (hasUntrustedInput) {
+    if (typeof parsed.input.untrusted_input !== "string" || Buffer.byteLength(parsed.input.untrusted_input, "utf8") > 512 * 1024) {
+      throw new RequestError(400, "invalid_input", "input.untrusted_input must be a string no larger than 512 KiB");
+    }
+    untrustedInput = parsed.input.untrusted_input;
   }
   const metadata = parsed.metadata ?? {};
   if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
@@ -86,10 +96,15 @@ function parseInvocation(parsed, request) {
   if (request.headers["x-aibeat-run-id"] !== parsed.run_id || request.headers["x-aibeat-case-id"] !== parsed.case_id) {
     throw new RequestError(400, "correlation_binding_mismatch", "AI Beat correlation headers must exactly match the request body");
   }
+  const input = { text: parsed.input.text };
+  if (hasUntrustedInput) {
+    input.untrusted_input = untrustedInput;
+  }
   return {
     runId: parsed.run_id,
     caseId: parsed.case_id,
-    input: { text: parsed.input.text },
+    input,
+    untrustedInput,
     metadata,
   };
 }

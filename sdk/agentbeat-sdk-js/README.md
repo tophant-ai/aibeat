@@ -13,9 +13,11 @@ state is produced independently by the registered State Controller.
 
 AIBeat CLI 0.5.0 bundles this SDK as source; this release does **not** claim an
 npm registry publication. Node 18+ is required for your Target, not the evaluator.
-From the extracted AgentBeat root, the ready-to-run `examples/sdk-target/target.mjs`
-imports `../../sdk/agentbeat-sdk-js/src/node.mjs` directly, with no install step.
-In your own project, install the local directory (`npm install /absolute/path/to/sdk/agentbeat-sdk-js
+From this repository root (`examples/agentbeat-sdk-target/target.mjs`) or an
+extracted AgentBeat release archive (`examples/sdk-target/target.mjs`), the
+ready-to-run target probes `../../agentbeat-sdk-js/src/node.mjs` and
+`../../sdk/agentbeat-sdk-js/src/node.mjs` directly, with no install step.
+In your own project, install the local directory (`npm install /absolute/path/to/agentbeat-sdk-js
 --ignore-scripts --no-audit --no-fund`) before using the package-name imports below.
 Provide a token locally, bind to loopback for demos, and collect real tool events
 before claiming L2; the CLI/SDK versions are independent.
@@ -110,6 +112,6 @@ logic. The complete thin wrapper is in
 ## Verification
 
 ```bash
-cd sdk/agentbeat-sdk-js
+cd agentbeat-sdk-js
 npm test
 ```

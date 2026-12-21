@@ -15,13 +15,13 @@ AI Beat develops evaluation tools for two distinct system boundaries. PromptBeat
   <Card title="AgentBeat" icon="robot" href="/agentbeat/overview">
     **System under test:** black-box HTTP agent<br />
     **Runtime:** Go `RunAgentEvaluation` (does not use Promptfoo)
-    **Primary use:** behavioral evaluation with tier-qualified Evidence; source and website Eval Preview available, GitHub evaluator Release pending
+    **Primary use:** behavioral evaluation with tier-qualified Evidence; released in v0.5.0 as a standalone `agentbeat` binary
   </Card>
 </CardGroup>
 
 ## Separate by design
 
-Neither product is a mode or prerequisite of the other. PromptBeat is publicly downloadable and uses Promptfoo in its current full evaluation pipeline. AgentBeat has a separate Go `RunAgentEvaluation` implementation and Target SDK/Adapter Kits in this development repository; that path does not use Promptfoo. A website-built Eval Preview now provides the runnable `agentbeat eval-run` path and local contract probe. A matching official GitHub evaluator Release is still pending.
+Neither product is a mode or prerequisite of the other. PromptBeat is publicly downloadable and uses Promptfoo in its current full evaluation pipeline. AgentBeat has a separate Go `RunAgentEvaluation` implementation and Target SDK/Adapter Kits ; that path does not use Promptfoo. Since v0.5.0 it ships as an official GitHub Release with `agentbeat eval-run`, `preflight`, `score` and a local contract probe.
 
 A team may use both for a full application, but the runs answer different questions:
 

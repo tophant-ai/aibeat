@@ -25,14 +25,14 @@ Start with the system under test, not the product name.
 
 | Dimension | PromptBeat | AgentBeat |
 |---|---|---|
-| Product status | Public model/Prompt evaluation package | Separate HTTP Agent evaluator plus runnable website Eval Preview; official GitHub evaluator Release pending |
+| Product status | Public model/Prompt evaluation package | Separate HTTP Agent evaluator, released as a standalone binary in v0.5.0 |
 | System under test | Models and Prompt-driven endpoints | Black-box HTTP Agents |
 | Primary input | PromptBeat project, scenarios, seeds, provider config | Complete `AgentCase`, registered Target deployment, scoring profile |
 | Main runtime | Go CLI with Promptfoo | Go `RunAgentEvaluation`; does not use Promptfoo |
 | Execution backend | Promptfoo for the current red-team/evaluation pipeline | Independent native Go AgentBeat runtime; no Promptfoo |
 | Observation | Provider request/response and evaluation result | L1 final response; optional L2 Evidence; optional L3 state verification |
 | Scoring | Backend assertions/results normalized into PromptBeat artifacts | Deterministic component + LLM Judge, with tier-qualified metrics |
-| Command availability | `promptbeat run --config … --output-dir …` is publicly packaged | Website Eval Preview provides `agentbeat eval-run < eval-run.json`; older GitHub adapter Release does not |
+| Command availability | `promptbeat run --config … --output-dir …` is publicly packaged | v0.5.0 provides `agentbeat eval-run < eval-run.json`; the older `v0.3-agentbeat-preview.1` adapter Release does not |
 | SDK requirement | None | None for L1; optional JS/Python helpers for Target transport and L2 Evidence |
 | Best fit | Prompt injection, jailbreak, policy and refusal regression | Tool use, task completion, behavioral boundaries, environment impact |
 
@@ -50,7 +50,7 @@ Using both is an architectural choice, not a required sequence. PromptBeat does 
 ## Current transition
 
 <Note>
-  AgentBeat is a separate product design and Go evaluation implementation that does not use Promptfoo. The website Eval Preview now supplies the selected `agentbeat eval-run` interface and a no-key local contract probe; it is not represented as an official GitHub Release.
+  AgentBeat is a separate product design and Go evaluation implementation that does not use Promptfoo. Since v0.5.0 the official GitHub Release supplies the `agentbeat eval-run` interface and a no-key local contract probe.
 </Note>
 
 

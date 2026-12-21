@@ -4,7 +4,7 @@ description: PromptBeat commands, the AgentBeat command contract and release pre
 ---
 
 
-PromptBeat and AgentBeat have separate product command interfaces. The website Eval Preview implements the current AgentBeat HTTP evaluator command; the older GitHub adapter Release does not.
+PromptBeat and AgentBeat have separate product command interfaces. AgentBeat v0.5.0 implements the current HTTP evaluator command; the older `v0.3-agentbeat-preview.1` adapter Release does not.
 
 ## PromptBeat commands
 
@@ -29,14 +29,14 @@ See [PromptBeat quickstart](/promptbeat/quickstart) for a complete example.
 ## AgentBeat command
 
 <Info>
-  The website-built Eval Preview supports `agentbeat eval-run`. It is not the older [`v0.3-agentbeat-preview.1`](https://github.com/tophant-ai/aibeat/releases/tag/v0.3-agentbeat-preview.1) adapter Release, which only supports the legacy interface. Download and verify the current preview from the [AgentBeat quickstart](/agentbeat/quickstart).
+  AgentBeat v0.5.0 supports `agentbeat eval-run`. Do not confuse it with the older [`v0.3-agentbeat-preview.1`](https://github.com/tophant-ai/aibeat/releases/tag/v0.3-agentbeat-preview.1) adapter Release, which only supports the legacy interface. Download and verify v0.5.0 from the [AgentBeat quickstart](/agentbeat/quickstart).
 </Info>
 
 ```bash
 agentbeat eval-run < eval-run-request.json > eval-run-response.json
 ```
 
-The website Eval Preview exposes this HTTP evaluation contract through the product command. It:
+AgentBeat exposes this HTTP evaluation contract through the product command. It:
 
 - reads one strict JSON value from stdin;
 - requires `AIBEAT_AGENT_TARGET_REGISTRY`;

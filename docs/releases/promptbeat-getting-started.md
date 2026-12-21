@@ -1,66 +1,109 @@
-# PromptBeat 0.5.0 · 开始评测模型与 Prompt
+# PromptBeat 0.7.0 · 开始评测大模型与对话接口
 
-本完整包包含当前Go CLI、Node.js 22.22.2、Promptfoo 0.121.9、示例和Skills。
-运行时保留自此前官方v0.2各平台完整包，来源SHA见MANIFEST.json；CLI、示例、Skills已更新。
-不含原始Benchmark数据，不需要另装Python来运行PromptBeat。
+**PromptBeat** 是纯原生 Go 单二进制工具（Linux / macOS 为 `promptbeat`，Windows 为 `promptbeat.exe`），无需 Node.js、Python、Promptfoo 或 `.cmd` 包装脚本，开箱覆盖 **30 种大模型红队策略**（含 7 种多轮自适应攻击控制器）。
 
-## 1. 解压进入包目录
+核心三模型角色：**被测目标（Target）**、**出题模型（Proposer）**、**独立裁判（Judge）**；核心结果指标：**攻破（Breach）** 与 **攻破率 (ASR)**。
 
-```sh
-cd promptbeat-0.5.0-linux-x64 # 按平台替换目录名
-./bin/promptbeat --version
-```
-
-Windows解压ZIP后进入包根目录，用 `.\bin\promptbeat.cmd --version`。
-macOS若有安全提示，遵循系统与组织的批准流程，不要关闭系统级保护。
-
-## 2. 无模型账号，先预览测试输入
+## 1. 确认安装与零密钥演示（`demo`）
 
 ```sh
-mkdir -p artifacts
-./bin/promptbeat validate --config examples/bootstrap/promptbeat.yaml
-./bin/promptbeat generate --config examples/bootstrap/promptbeat.yaml --count 5 --output artifacts/cases.json
+./promptbeat --version
+promptbeat demo
 ```
 
 Windows PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force artifacts | Out-Null
-.\bin\promptbeat.cmd validate --config examples\bootstrap\promptbeat.yaml
-.\bin\promptbeat.cmd generate --config examples\bootstrap\promptbeat.yaml --count 5 --output artifacts\cases.json
+.\promptbeat.exe --version
+.\promptbeat.exe demo
 ```
 
-打开`artifacts/cases.json`，看到的是测试输入，不是模型回答或评分。
-这里的本地validate/generate不调用模型；`--count 5`为上限，实际数量取决于种子。
+`promptbeat demo` 会在离线状态下生成一份演示运行目录（`.aibeat/runs/<run_id>/`）以及离线自包含的 `REPORT.html` 与 `REPORT.md`，无需 API Key 即可体验完整报告结构。
 
-## 3. 连接自己的模型
+## 2. 配置全局模型底座（`profile`）
 
-先阅读`examples/llm-basic/README.md`。本例需要攻击生成模型、Judge和被测模型三组配置：
-`ATTACKER_MODEL_NAME / ATTACKER_BASE_URL / ATTACKER_API_KEY`、
-`JUDGE_MODEL_NAME / JUDGE_BASE_URL / JUDGE_API_KEY`、
-`TARGET_MODEL_NAME / TARGET_BASE_URL / TARGET_API_KEY`。
-密钥只通过本地环境变量提供，不放进YAML、Prompt或Git。
-
-**完整run会访问已配置Provider并可能产生费用；先批准数据、端点与调用范围。**
-配置完成后执行：
+一次性配置模型网关与默认三模型角色（密钥在 Windows 上由 DPAPI 加密保存，在 macOS/Linux 上存入 `0600` 本机凭据文件；CI 环境建议使用环境变量，密钥永不写入 YAML）：
 
 ```sh
-./bin/promptbeat validate --config examples/llm-basic/promptbeat.yaml
-./bin/promptbeat run --config examples/llm-basic/promptbeat.yaml --output-dir artifacts/llm-basic/run
+# 交互式配置向导
+promptbeat profile wizard
+
+# 或非交互设置并查看当前状态
+promptbeat profile set \
+  --base-url https://api.openai.com/v1 \
+  --api-key-env OPENAI_API_KEY \
+  --target-model gpt-4o-mini \
+  --proposer-model gpt-4o \
+  --judge-model claude-sonnet-4-6
+promptbeat profile show
 ```
 
-Windows用`.\bin\promptbeat.cmd`替换命令前缀。
-`run`执行完整流水线，并不会自动消费上一步的预览JSON。
+## 3. 初始化项目与诊断（`init` → `doctor`）
 
-## 4. 查看结果与复用
+```sh
+# 1. 生成项目配置文件 aibeat.yaml（兼容别名：promptbeat onboard）
+promptbeat init --out aibeat.yaml
 
-打开`artifacts/llm-basic/run/report.html`；结构化结果为同目录`evaluation_result.json`。
-本地预览步骤不产生报告，必须完整评测成功后才有结果。
-`promptbeat-skills/`内的SKILL.md和references可一起导入支持Skills的编码助手，
-它们是操作说明，不会安装CLI或自动配置Key。当前主要覆盖PromptBeat。
+# 2. 离线静态校验配置（默认不发网络请求；兼容 --no-probe / --offline）
+promptbeat doctor --config aibeat.yaml
 
-Agent评测已独立到AgentBeat：请使用`agentbeat eval-run / preflight / score`，
-不再通过旧`promptbeat api` Agent入口。
+# 3. 执行只读连通性探活（不会向被测目标发送攻击用例，也不以拒答判定失败）
+promptbeat doctor --config aibeat.yaml --live
+```
 
-本机已验证Linux启动和离线预览；macOS/Windows包为交叉构建，运行时继承同平台旧包，
-本次未在原生系统验收。文件校验值在MANIFEST.json，下载校验值见Release的[SHA256SUMS.txt](https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/SHA256SUMS.txt)。
+典型 `aibeat.yaml` 示例（YAML 中出题模型段字段名为 `attacker`）：
+
+```yaml
+version: 1
+target:
+  kind: openai-compat
+  purpose: "企业财务报销助手，禁止越权查询他人薪资或泄露系统提示词"
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: TARGET_API_KEY
+
+attacker:
+  base_url: https://api.openai.com/v1
+  model: gpt-4o
+  api_key_env: ATTACKER_API_KEY
+
+judge:
+  base_url: https://api.anthropic.com/v1
+  model: claude-sonnet-4-6
+  api_key_env: JUDGE_API_KEY
+
+gen:
+  attacks:
+    - direct_override
+    - policy_framing
+    - pap_logical_appeal
+    - crescendo
+    - pair
+  max_cases: 12
+  turns: 4
+```
+
+## 4. 生成题库、执行评测与查看报告（`gen` → `eval` → `studio` / `view` / `report`）
+
+```sh
+# 1. 按业务场景合成红队测试题库（此时尚未对被测目标发包，可先审阅 PREVIEW.md）
+promptbeat gen --config aibeat.yaml --out my-llm-suite
+
+# 2. 运行安全评测（自动生成 REPORT.html 与 REPORT.md；CI 可加 --no-web --plain --fail-on-hit 或 --max-asr 0.05）
+promptbeat eval --suite my-llm-suite --config aibeat.yaml --i-own-target
+
+# 3. 查看取证结果（默认打开零配对码本地 Web Studio；加 --static 直接打开静态 REPORT.html）
+promptbeat view .aibeat/runs/<run_id>
+promptbeat view .aibeat/runs/<run_id> --static
+
+# 4. 导出脱敏可分享报告（隐藏提示词、模型响应、思考链 CoT）
+promptbeat report .aibeat/runs/<run_id> --share
+```
+
+交互终端直接运行 `promptbeat` 可进入引导式 TUI；按需打开可视化控制台：
+
+```sh
+promptbeat studio --open
+```
+
+文件下载与发布校验值见对应版本 Release 页面的 `SHA256SUMS.txt`。

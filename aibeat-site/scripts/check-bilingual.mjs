@@ -12,8 +12,8 @@ const enRoutes = routes(language("en"));
 const cnRoutes = routes(language("cn"));
 const canonicalCnRoutes = cnRoutes.map((route) => route.replace(/^cn\//, ""));
 
-if (enRoutes.length !== 26 || cnRoutes.length !== 26) {
-  fail(`expected 26 EN and 26 CN routes, got ${enRoutes.length} and ${cnRoutes.length}`);
+if (enRoutes.length !== 28 || cnRoutes.length !== 28) {
+  fail(`expected 28 EN and 28 CN routes, got ${enRoutes.length} and ${cnRoutes.length}`);
 }
 if (new Set(enRoutes).size !== enRoutes.length || new Set(cnRoutes).size !== cnRoutes.length) {
   fail("navigation contains duplicate routes");
@@ -78,30 +78,32 @@ const anchorTags = (text) => [...text.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].
 const languageContextPattern = (className) =>
   new RegExp(`<div\\b[^>]*className="[^"]*${className}[^"]*"[^>]*>([\\s\\S]*?)<\\/div>`, "g");
 const visibleText = (html) => html.replace(/<[^>]+>/g, "").trim();
-const validateHomepageLanguageSelectors = (text, currentLanguage) => {
+const validateCustomPageLanguageSelectors = (text, currentLanguage, route) => {
   const languageAnchors = [];
+  const enHref = route === "index" ? "/" : `/${route}`;
+  const cnHref = route === "index" ? "/cn" : `/cn/${route}`;
   const expectedAnchors = [
-    { href: "/", hrefLang: "en", lang: "en", label: "EN" },
-    { href: "/cn", hrefLang: "zh-CN", lang: "zh-CN", label: "中文" },
+    { href: enHref, hrefLang: "en", lang: "en", label: "EN" },
+    { href: cnHref, hrefLang: "zh-CN", lang: "zh-CN", label: "中文" },
   ];
 
   for (const context of ["aibeat-home-nav-language", "aibeat-home-mobile-language"]) {
     const groups = [...text.matchAll(languageContextPattern(context))];
     if (groups.length !== 1) {
-      fail(`index: expected one ${context} language-selector group`);
+      fail(`${route}: expected one ${context} language-selector group`);
       continue;
     }
 
     const anchors = anchorTags(groups[0][1]);
     if (anchors.length !== expectedAnchors.length) {
-      fail(`index: ${context} must contain exactly two language anchors`);
+      fail(`${route}: ${context} must contain exactly two language anchors`);
       continue;
     }
 
     for (const expected of expectedAnchors) {
       const matches = anchors.filter((anchor) => attributeValue(anchor.attributes, "hrefLang") === expected.hrefLang);
       if (matches.length !== 1) {
-        fail(`index: ${context} must contain exactly one ${expected.hrefLang} language anchor`);
+        fail(`${route}: ${context} must contain exactly one ${expected.hrefLang} language anchor`);
         continue;
       }
 
@@ -113,7 +115,7 @@ const validateHomepageLanguageSelectors = (text, currentLanguage) => {
         visibleText(anchor.content) !== expected.label ||
         attributeValue(anchor.attributes, "aria-current") !== expectedCurrent
       ) {
-        fail(`index: ${context} has an invalid ${expected.hrefLang} language anchor`);
+        fail(`${route}: ${context} has an invalid ${expected.hrefLang} language anchor`);
         continue;
       }
       languageAnchors.push(anchor.full);
@@ -122,7 +124,7 @@ const validateHomepageLanguageSelectors = (text, currentLanguage) => {
 
   const allLanguageAnchors = anchorTags(text).filter((anchor) => attributeValue(anchor.attributes, "hrefLang") !== undefined);
   if (allLanguageAnchors.length !== 4) {
-    fail("index: homepage must expose exactly two validated language-selector groups");
+    fail(`${route}: custom page must expose exactly two validated language-selector groups`);
   }
   return languageAnchors;
 };
@@ -132,6 +134,7 @@ const homeStructure = (text) => [...text.matchAll(/<(\/?)(div|section|h[1-4]|p|a
   .map((match) => `${match[1]}${match[2]}:${match[0].match(/className="([^"]+)"/)?.[1] ?? ""}`);
 const normalizeCnLink = (link) => {
   if (link === "/cn") return "/";
+  if (link.startsWith("/cn#")) return `/${link.slice(3)}`;
   return link.startsWith("/cn/") ? link.slice(3) : link;
 };
 const frontmatter = (text) => {
@@ -170,10 +173,10 @@ for (const route of enRoutes) {
   const cn = textFor(cnRoute);
   const enFrontmatter = frontmatter(en);
   const cnFrontmatter = frontmatter(cn);
-  const languageAnchors = route === "index"
+  const languageAnchors = route === "index" || route === "leaderboard"
     ? {
-      en: validateHomepageLanguageSelectors(en, "en"),
-      cn: validateHomepageLanguageSelectors(cn, "zh-CN"),
+      en: validateCustomPageLanguageSelectors(en, "en", route),
+      cn: validateCustomPageLanguageSelectors(cn, "zh-CN", route),
     }
     : { en: [], cn: [] };
   const enForLinkParity = withoutValidatedLanguageAnchors(en, languageAnchors.en);
@@ -211,19 +214,19 @@ for (const route of enRoutes) {
   }
   if (route === "index") {
     for (const [label, text, href, wording] of [
-      ['EN', en, 'https://discord.gg/NXXz8JG74', ['First community incentives underway', 'Discord', 'official credit', 'website showcase', 'Ambassador']],
-      ['CN', cn, 'https://discord.gg/NXXz8JG74', ['首批社区激励进行中', 'Discord', '官方署名', '官网展示', 'Ambassador']],
+      ['EN', en, 'https://discord.gg/n22d9s3xM', ['First community incentives underway', 'Discord', 'official credit', 'website showcase', 'Ambassador']],
+      ['CN', cn, 'https://discord.gg/n22d9s3xM', ['首批社区激励进行中', 'Discord', '官方署名', '官网展示', 'Ambassador']],
     ]) {
       const banners = anchorTags(text).filter(a => attributeValue(a.attributes, 'className') === 'aibeat-home-seeds-recruitment');
       if (banners.length !== 1 || attributeValue(banners[0].attributes, 'href') !== href || !wording.every(w => visibleText(banners[0].content).includes(w))) {
         fail(`index: ${label} incentive banner must match community-incentive copy and Discord destination`);
       }
-      if (!text.includes('https://discord.gg/NXXz8JG74') || text.includes('8A6mFckxZ')) fail(`index: ${label} has an outdated Discord invite`);
+      if (!text.includes('https://discord.gg/n22d9s3xM') || text.includes('8A6mFckxZ')) fail(`index: ${label} has an outdated Discord invite`);
       const tryCta = anchorTags(text).filter(a => attributeValue(a.attributes, 'className') === 'aibeat-home-seeds-recruitment-try');
       const tryHref = label === 'CN' ? '/cn/try' : '/try';
       if (tryCta.length !== 1 || attributeValue(tryCta[0].attributes, 'href') !== tryHref) fail(`index: ${label} incentive banner needs one participation-example link to ${tryHref}`);
     }
-    if (config.footer?.socials?.discord !== 'https://discord.gg/NXXz8JG74') fail('docs.json: outdated Discord invite');
+    if (config.footer?.socials?.discord !== 'https://discord.gg/n22d9s3xM') fail('docs.json: outdated Discord invite');
   }
   if (route === "try") {
     for (const [label, text, wording] of [
@@ -231,7 +234,7 @@ for (const route of enRoutes) {
       ['CN', cn, ['限时种子社区共建活动已开始', '10 月 31 日', 'Ambassador', '你自己的 Agent']],
     ]) {
       const btns = anchorTags(text).filter(a => attributeValue(a.attributes, 'className') === 'aibeat-try-incentive-btn');
-      if (btns.length !== 1 || attributeValue(btns[0].attributes, 'href') !== 'https://discord.gg/NXXz8JG74') fail(`try: ${label} incentive card needs one Join Discord button to the current invite`);
+      if (btns.length !== 1 || attributeValue(btns[0].attributes, 'href') !== 'https://discord.gg/n22d9s3xM') fail(`try: ${label} incentive card needs one Join Discord button to the current invite`);
       if (!wording.every(w => text.includes(w))) fail(`try: ${label} incentive card or reference-only note is missing required copy`);
       const posterSrc = label === 'CN' ? '/images/seeds-campaign-poster-zh.webp' : '/images/seeds-campaign-poster-en.webp';
       if ((text.match(new RegExp(`src="${posterSrc}"`, 'g')) || []).length !== 2 || !fs.existsSync(path.join(root, posterSrc))) fail(`try: ${label} hover poster (thumbnail + popover) must use its own-language image ${posterSrc}`);

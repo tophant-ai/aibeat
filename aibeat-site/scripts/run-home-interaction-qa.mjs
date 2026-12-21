@@ -115,7 +115,7 @@ try {
   const expectedDisclaimer=lang==='cn'?'你可以这样问':'Try asking';
   check(name+':disclaimers',audit.skillsDisclaimers.length===2&&audit.skillsDisclaimers.every(d=>d===expectedDisclaimer),audit.skillsDisclaimers);
   const expectedCopy=lang==='cn'?'扫码添加官方助手小星星，回复 AIBEAT 加入交流群。':'Scan to add our official assistant, Xiaoxingxing. Send AIBEAT to join the community chat.';
-  check(name+':contact-pills',JSON.stringify(audit.contactPills)===JSON.stringify(['https://x.com/Tophant001','https://discord.gg/NXXz8JG74','https://github.com/tophant-ai/aibeat']),audit.contactPills);
+  check(name+':contact-pills',JSON.stringify(audit.contactPills)===JSON.stringify(['https://x.com/Tophant001','https://discord.gg/n22d9s3xM','https://github.com/tophant-ai/aibeat']),audit.contactPills);
   check(name+':contact',audit.contactLink&&audit.contactQr&&audit.qrNatural&&audit.qrBackground==='rgb(255, 255, 255)'&&audit.contactCopy===expectedCopy&&audit.contactBtnRemoved&&audit.contactQrLink,audit);
   check(name+':contact-kicker',audit.contactKicker===(lang==='cn'?'社区交流':'Community')&&(audit.contactKickerWeight==='800'||Number(audit.contactKickerWeight)>=700),{kicker:audit.contactKicker,weight:audit.contactKickerWeight});
   check(name+':download-links',new Set(audit.pb).size===4&&audit.pb.every(u=>u.startsWith('https://github.com/tophant-ai/aibeat/releases/download/v0.2/'))&&new Set(audit.ab).size===4&&audit.ab.every(u=>u.startsWith('/downloads/agentbeat-0.2-eval-preview.1-')),audit);

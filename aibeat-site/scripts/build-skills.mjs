@@ -93,7 +93,7 @@ export function buildArchive(sourceRoot, archiveRoot = "aibeat-skill") {
     const data = fs.readFileSync(current);
     if (relative.endsWith("/SKILL.md")) {
       const name = relative.split("/")[0];
-      const text = data.toString("utf8");
+      const text = data.toString("utf8").replace(/\r\n/g, "\n");
       if (!text.startsWith(`---\nname: ${name}\ndescription: Use when `)) throw new Error(`Invalid Skill metadata: ${relative}`);
     }
     return { name: `${archiveRoot}/${relative}`, data };
@@ -108,9 +108,17 @@ export function buildArchive(sourceRoot, archiveRoot = "aibeat-skill") {
   return makeZip([...sourceFiles, { name: `${archiveRoot}/MANIFEST.json`, data: JSON.stringify(manifest, null, 2) + "\n" }]);
 }
 
+export function resolveSkillsSourceDir(websiteRoot) {
+  const candidates = [
+    path.join(websiteRoot, "..", "promptbeat", "promptbeat-skills"),
+    path.join(websiteRoot, "..", "promptbeat-skills"),
+  ];
+  return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const websiteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const sourceDir = path.join(websiteRoot, "..", "promptbeat-skills");
+  const sourceDir = resolveSkillsSourceDir(websiteRoot);
   const downloadsDir = path.join(websiteRoot, "downloads");
   const isCheck = process.argv.includes("--check");
 

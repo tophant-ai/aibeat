@@ -7,19 +7,19 @@ Start with a local example. You do not need a model account or API key to valida
 
 ## 1. Download the full package
 
-Choose your operating system. These **v0.4.1 full packages** include the CLI, examples, Skills, Node.js and the evaluation runtime—no separate runtime install for this walkthrough.
+Choose your operating system. These **v0.5.0 full packages** include the CLI, examples, Skills, Node.js and the evaluation runtime—no separate runtime install for this walkthrough.
 
 <CardGroup cols={2}>
-  <Card title="macOS · Apple Silicon" icon="download" href="https://github.com/tophant-ai/aibeat/releases/download/v0.4.1/promptbeat-0.4.1-darwin-arm64.tar.gz">Download .tar.gz</Card>
-  <Card title="macOS · Intel" icon="download" href="https://github.com/tophant-ai/aibeat/releases/download/v0.4.1/promptbeat-0.4.1-darwin-x64.tar.gz">Download .tar.gz</Card>
-  <Card title="Linux · x64" icon="download" href="https://github.com/tophant-ai/aibeat/releases/download/v0.4.1/promptbeat-0.4.1-linux-x64.tar.gz">Download .tar.gz</Card>
-  <Card title="Windows · x64" icon="download" href="https://github.com/tophant-ai/aibeat/releases/download/v0.4.1/promptbeat-0.4.1-windows-x64.zip">Download .zip</Card>
+  <Card title="macOS · Apple Silicon" icon="download" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/promptbeat-0.5.0-darwin-arm64.tar.gz">Download .tar.gz</Card>
+  <Card title="macOS · Intel" icon="download" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/promptbeat-0.5.0-darwin-x64.tar.gz">Download .tar.gz</Card>
+  <Card title="Linux · x64" icon="download" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/promptbeat-0.5.0-linux-x64.tar.gz">Download .tar.gz</Card>
+  <Card title="Windows · x64" icon="download" href="https://github.com/tophant-ai/aibeat/releases/download/v0.5.0/promptbeat-0.5.0-windows-x64.zip">Download .zip</Card>
 </CardGroup>
 
-[Release notes and asset checksums](https://github.com/tophant-ai/aibeat/releases/tag/v0.4.1) · [GitHub repository](https://github.com/tophant-ai/aibeat)
+[Release notes and asset checksums](https://github.com/tophant-ai/aibeat/releases/tag/v0.5.0) · [GitHub repository](https://github.com/tophant-ai/aibeat)
 
 <Note>
-  The newer `v0.3-agentbeat-preview.1` release contains standalone executables, not these full packages. Use the version linked above to follow the bundled-example instructions below.
+  Prefer a one-line install? `curl -fsSL https://raw.githubusercontent.com/tophant-ai/aibeat/main/install.sh | bash` (macOS/Linux) or `irm https://raw.githubusercontent.com/tophant-ai/aibeat/main/install.ps1 | iex` (Windows) installs `promptbeat` and `agentbeat` 0.5.0 with checksum verification. The full packages above are still the easiest way to follow the bundled examples below.
 </Note>
 
 ## 2. Extract and open the package folder
@@ -29,29 +29,29 @@ Open a terminal in the folder containing your download, then select the matching
 <Tabs>
   <Tab title="macOS · Apple Silicon">
     ```bash
-    tar -xzf promptbeat-0.4.1-darwin-arm64.tar.gz
-    cd promptbeat-0.4.1-darwin-arm64
+    tar -xzf promptbeat-0.5.0-darwin-arm64.tar.gz
+    cd promptbeat-0.5.0-darwin-arm64
     ./bin/promptbeat --version
     ```
   </Tab>
   <Tab title="macOS · Intel">
     ```bash
-    tar -xzf promptbeat-0.4.1-darwin-x64.tar.gz
-    cd promptbeat-0.4.1-darwin-x64
+    tar -xzf promptbeat-0.5.0-darwin-x64.tar.gz
+    cd promptbeat-0.5.0-darwin-x64
     ./bin/promptbeat --version
     ```
   </Tab>
   <Tab title="Linux">
     ```bash
-    tar -xzf promptbeat-0.4.1-linux-x64.tar.gz
-    cd promptbeat-0.4.1-linux-x64
+    tar -xzf promptbeat-0.5.0-linux-x64.tar.gz
+    cd promptbeat-0.5.0-linux-x64
     ./bin/promptbeat --version
     ```
   </Tab>
   <Tab title="Windows PowerShell">
     ```powershell
-    Expand-Archive .\promptbeat-0.4.1-windows-x64.zip -DestinationPath .\promptbeat-unpacked
-    cd .\promptbeat-unpacked\promptbeat-0.4.1-windows-x64
+    Expand-Archive .\promptbeat-0.5.0-windows-x64.zip -DestinationPath .\promptbeat-unpacked
+    cd .\promptbeat-unpacked\promptbeat-0.5.0-windows-x64
     .\bin\promptbeat.cmd --version
     ```
   </Tab>

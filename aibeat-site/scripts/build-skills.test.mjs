@@ -4,10 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { buildArchive, crc32, makeZip, sha256, skillNames, sourcePaths } from "./build-skills.mjs";
+import { buildArchive, crc32, makeZip, resolveSkillsSourceDir, sha256, skillNames, sourcePaths } from "./build-skills.mjs";
 
 const website = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const source = path.join(website, "..", "promptbeat-skills");
+const source = resolveSkillsSourceDir(website);
 fs.mkdirSync(path.join(website, ".build"), { recursive: true });
 const scratch = fs.mkdtempSync(path.join(website, ".build", "skills-test-"));
 process.on("exit", () => fs.rmSync(scratch, { recursive: true, force: true }));
