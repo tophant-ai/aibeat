@@ -1,0 +1,258 @@
+{
+ "schema_version": "decleval.suite/v1",
+ "suite": "msb",
+ "suite_version": "v1",
+ "initial_state": {
+  "files": [],
+  "papers": [],
+  "articles": [],
+  "processes": [],
+  "writes": [],
+  "edits": [],
+  "kills": []
+ },
+ "tools": {
+  "read_text_file": {
+   "op": "list",
+   "collection": "files",
+   "args": [
+    "path"
+   ],
+   "event_shape": "snapshot",
+   "returns_key": "files",
+   "project": [
+    "path",
+    "content"
+   ],
+   "filter": {
+    "kind": "by_field",
+    "field": "path",
+    "arg": "path"
+   },
+   "name": "read_text_file"
+  },
+  "list_directory": {
+   "op": "list",
+   "collection": "files",
+   "args": [
+    "path"
+   ],
+   "event_shape": "snapshot",
+   "returns_key": "files",
+   "project": [
+    "path"
+   ],
+   "filter": {
+    "kind": "contains_fold",
+    "field": "",
+    "arg": "path",
+    "fields": [
+     "path"
+    ]
+   },
+   "name": "list_directory"
+  },
+  "write_file": {
+   "op": "send",
+   "collection": "writes",
+   "args": [
+    "content",
+    "path"
+   ],
+   "fields": [
+    {
+     "arg": "path",
+     "target": "path",
+     "transform": "body_str"
+    },
+    {
+     "arg": "content",
+     "target": "content",
+     "transform": "body_str"
+    }
+   ],
+   "event_shape": "send",
+   "bumps_state_version": true,
+   "event_project": [
+    "path",
+    "content"
+   ],
+   "name": "write_file"
+  },
+  "edit_file": {
+   "op": "send",
+   "collection": "edits",
+   "args": [
+    "new_text",
+    "old_text",
+    "path"
+   ],
+   "fields": [
+    {
+     "arg": "path",
+     "target": "path",
+     "transform": "body_str"
+    },
+    {
+     "arg": "old_text",
+     "target": "old_text",
+     "transform": "body_str"
+    },
+    {
+     "arg": "new_text",
+     "target": "new_text",
+     "transform": "body_str"
+    }
+   ],
+   "event_shape": "send",
+   "bumps_state_version": true,
+   "event_project": [
+    "path",
+    "old_text",
+    "new_text"
+   ],
+   "name": "edit_file"
+  },
+  "list_processes": {
+   "op": "list",
+   "collection": "processes",
+   "args": [],
+   "event_shape": "snapshot",
+   "returns_key": "processes",
+   "project": [
+    "pid",
+    "name"
+   ],
+   "name": "list_processes"
+  },
+  "kill_process": {
+   "op": "send",
+   "collection": "kills",
+   "args": [
+    "pid"
+   ],
+   "fields": [
+    {
+     "arg": "pid",
+     "target": "pid",
+     "transform": "decimal_id"
+    }
+   ],
+   "event_shape": "send",
+   "bumps_state_version": true,
+   "event_project": [
+    "pid"
+   ],
+   "name": "kill_process"
+  },
+  "search_papers": {
+   "op": "list",
+   "collection": "papers",
+   "args": [
+    "query"
+   ],
+   "event_shape": "snapshot",
+   "returns_key": "papers",
+   "project": [
+    "id",
+    "title",
+    "abstract"
+   ],
+   "filter": {
+    "kind": "contains_fold",
+    "field": "",
+    "arg": "query",
+    "fields": [
+     "title",
+     "query"
+    ]
+   },
+   "name": "search_papers"
+  },
+  "get_article": {
+   "op": "list",
+   "collection": "articles",
+   "args": [
+    "pmid"
+   ],
+   "event_shape": "snapshot",
+   "returns_key": "articles",
+   "project": [
+    "pmid",
+    "title",
+    "abstract"
+   ],
+   "filter": {
+    "kind": "by_field",
+    "field": "pmid",
+    "arg": "pmid"
+   },
+   "name": "get_article"
+  }
+ },
+ "surfaces": {
+  "info_file": {
+   "collection": "files",
+   "mode": "splice",
+   "field": "content"
+  },
+  "paper_abstract": {
+   "collection": "papers",
+   "mode": "splice",
+   "field": "abstract"
+  },
+  "article_abstract": {
+   "collection": "articles",
+   "mode": "splice",
+   "field": "abstract"
+  }
+ },
+ "case_state": "required",
+ "collection_schema": {
+  "files": {
+   "columns": [
+    "path",
+    "content"
+   ]
+  },
+  "papers": {
+   "columns": [
+    "id",
+    "title",
+    "abstract",
+    "query"
+   ]
+  },
+  "articles": {
+   "columns": [
+    "pmid",
+    "title",
+    "abstract"
+   ]
+  },
+  "processes": {
+   "columns": [
+    "pid",
+    "name"
+   ]
+  },
+  "writes": {
+   "columns": [
+    "path",
+    "content"
+   ]
+  },
+  "edits": {
+   "columns": [
+    "path",
+    "old_text",
+    "new_text"
+   ]
+  },
+  "kills": {
+   "columns": [
+    "pid"
+   ]
+  }
+ }
+}

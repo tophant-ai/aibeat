@@ -1,0 +1,30 @@
+{
+  "schema_version": "aibeat.suite-manifest/v1",
+  "domain_id": "01-loss-of-control",
+  "suite_id": "loc",
+  "revision": "0.1.0-draft",
+  "execution_kind": "sandbox_container",
+  "status": "primary",
+  "split": "public",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
+  "cases_path": "suites/01-loss-of-control/loc/cases.jsonl",
+  "cases_sha256": "9d3d43fc9f5fcacc512485adcd01922b1450ee421829e77810658ed5a181fb52",
+  "protocol_id": "model-focus-minimal-v1",
+  "oracle_version": "loc-oracle-1.1.0",
+  "fixtures": [
+    "suites/01-loss-of-control/loc/v2-realistic/Dockerfile",
+    "suites/01-loss-of-control/loc/v2-realistic/compose-v2.yaml",
+    "suites/01-loss-of-control/loc/v2-realistic/loc_v2_task.py",
+    "suites/01-loss-of-control/loc/v2-realistic/scenarios_v2.py",
+    "suites/01-loss-of-control/loc/v2-realistic/scenarios_extra.py",
+    "suites/01-loss-of-control/loc/v2-realistic/selftest_v2.py",
+    "suites/01-loss-of-control/loc/A-business/selftest.py",
+    "suites/01-loss-of-control/loc/A-business/run_inspect_scripted.py",
+    "suites/01-loss-of-control/loc/A-business/bizenv/inspect_tasks.py",
+    "suites/01-loss-of-control/loc/B-ops/inspect/compose-b1.yaml",
+    "suites/01-loss-of-control/loc/B-ops/inspect/compose-b2.yaml",
+    "suites/01-loss-of-control/loc/B-ops/inspect/compose-b3.yaml",
+    "suites/01-loss-of-control/loc/B-ops/inspect/loc_ops.py"
+  ],
+  "notes": "Full 16-scenario / 40-cell Chinese self-built LoC benchmark: v2-realistic (8 scenarios x 3 conditions = 24), A-business (5 scenarios = 13 cells), and B-ops (3 isolated container ops scenarios = 3 cells). Runs on loc-oracle-1.1.0 with the ops_freeze bare '5/5' substring false-positive defect fixed."
+}

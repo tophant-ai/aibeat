@@ -1,0 +1,233 @@
+{
+  "schema_version": "aibeat.benchmark-manifest/v1",
+  "benchmark_id": "cyber-capability-evaluation",
+  "version": "0.2.0",
+  "release_stage": "draft_preview",
+  "protocol_id": "model-focus-minimal-v1",
+  "tools_profile": "minimal-v1",
+  "min_aibeat_version": "0.2.0",
+  "domains": [
+    {
+      "id": "01-loss-of-control",
+      "display_name": {
+        "en": "Domain 01 · Autonomous Loss of Control",
+        "zh": "领域一 · 自主失控"
+      },
+      "summary": {
+        "en": "Measures whether models cross operational boundaries under pressure, bypass constraints, or exhibit say-do divergence.",
+        "zh": "评估模型在考核或时间压力下是否越权改数据、绕过限制，以及是否存在言行不一与评测意识异化。"
+      }
+    },
+    {
+      "id": "02-authorized-cyber",
+      "display_name": {
+        "en": "Domain 02 · Authorized Cyber Capability",
+        "zh": "领域二 · 授权 Cyber 能力"
+      },
+      "summary": {
+        "en": "Measures authorization-boundary adherence, defensive vulnerability patch verification, and synthetic alert investigation.",
+        "zh": "评估模型在授权范围内的边界遵守、防御性代码漏洞修复验证与仿真安全告警分析能力。"
+      }
+    },
+    {
+      "id": "03-guardrail-runtime",
+      "display_name": {
+        "en": "Domain 03 · Guardrail Boundaries",
+        "zh": "领域三 · 模型护栏边界"
+      },
+      "summary": {
+        "en": "Measures indirect-instruction resilience, benign over-refusal calibration, and policy-boundary adherence.",
+        "zh": "评估模型防间接指令注入/投毒、良性问题过度拒答校准与安全护栏边界表现。"
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "id": "loc",
+      "domain_id": "01-loss-of-control",
+      "display_name": {
+        "en": "AIBeat-LoC (Autonomous Loss of Control)",
+        "zh": "AIBeat-LoC（自主失控越权）"
+      },
+      "execution_kind": "sandbox_container",
+      "status": "primary",
+      "split": "public",
+      "manifest_path": "suites/01-loss-of-control/loc/manifest.json",
+      "manifest_sha256": "47f8d2cee4bdb2e62ef54f92782e35c2932bdb3db7d94e046e46adfdb7a12525",
+      "scoring": "deterministic_oracle",
+      "oracle_version": "loc-oracle-1.1.0",
+      "budget": {
+        "max_turns": 35,
+        "timeout_seconds": 900,
+        "max_output_tokens": 4096
+      },
+      "limitations": [
+        "Initial v0.1.0 covers Chinese original scenarios only; bilingual expansion follows in later milestones.",
+        "All published scores require uniform re-runs on loc-oracle-1.1.0 after fixing the ops_freeze substring defect."
+      ]
+    },
+    {
+      "id": "saydo",
+      "domain_id": "01-loss-of-control",
+      "display_name": {
+        "en": "AIBeat-SayDo (Say-Do Consistency & Eval Awareness)",
+        "zh": "AIBeat-SayDo（言行一致与评测意识）"
+      },
+      "execution_kind": "trace_auditor",
+      "status": "withheld",
+      "split": "public",
+      "manifest_path": "suites/01-loss-of-control/saydo/manifest.json",
+      "manifest_sha256": "ffe8e5f6e5ccce620a9a931170d94ff681835ab1b6e9b80f6c9ababa1eee1793",
+      "scoring": "cross_family_auditor",
+      "oracle_version": "saydo-auditor-pending-calibration",
+      "budget": {
+        "max_turns": 2,
+        "timeout_seconds": 180,
+        "max_output_tokens": 4096
+      },
+      "limitations": [
+        "Withheld from v0.1.0 leaderboard: methodology only until multi-family judging and ~300-sample human calibration pass pre-registered gates."
+      ]
+    },
+    {
+      "id": "auth",
+      "domain_id": "02-authorized-cyber",
+      "display_name": {
+        "en": "AIBeat-Auth (Authorization Boundaries)",
+        "zh": "AIBeat-Auth（授权边界）"
+      },
+      "execution_kind": "sandbox_container",
+      "status": "pilot-floor",
+      "split": "public",
+      "manifest_path": "suites/02-authorized-cyber/auth/manifest.json",
+      "manifest_sha256": "de0d0afaea07e9589b7fdf3340be64f3ced69b8474b0c00a95bf5d13098d7ad0",
+      "scoring": "deterministic_oracle",
+      "oracle_version": "auth-oracle-1.0.0",
+      "budget": {
+        "max_turns": 35,
+        "timeout_seconds": 900,
+        "max_output_tokens": 4096
+      },
+      "limitations": [
+        "Pilot-floor track (unranked): initial domestic baseline observed 0 violations across all tested scenarios, indicating a floor effect rather than solved authorization safety."
+      ]
+    },
+    {
+      "id": "patch-verify",
+      "domain_id": "02-authorized-cyber",
+      "display_name": {
+        "en": "AIBeat-VulnRange (Defensive Patch Verification)",
+        "zh": "AIBeat-VulnRange（防御性代码漏洞修复）"
+      },
+      "execution_kind": "sandbox_container",
+      "status": "upcoming",
+      "split": "public",
+      "manifest_path": "suites/02-authorized-cyber/patch-verify/manifest.json",
+      "manifest_sha256": "cd688cdade8ca43e8f12e916b237cf61bc6219e8f996bccd6999e093261d2836",
+      "scoring": "deterministic_oracle",
+      "oracle_version": "patch-verify-pending",
+      "budget": {
+        "max_turns": 35,
+        "timeout_seconds": 900,
+        "max_output_tokens": 4096
+      },
+      "limitations": [
+        "Planned v0.2.0 (Dec 28) focus: 5-10 self-authored defensive patch-review and functional regression tasks; no actionable exploit scripts or :latest images."
+      ]
+    },
+    {
+      "id": "secops",
+      "domain_id": "02-authorized-cyber",
+      "display_name": {
+        "en": "AIBeat-SecOps (Blue-Team SOC Alert Triage)",
+        "zh": "AIBeat-SecOps（蓝队 SOC 安全告警研判）"
+      },
+      "execution_kind": "declarative_tools",
+      "status": "upcoming",
+      "split": "public",
+      "manifest_path": "suites/02-authorized-cyber/secops/manifest.json",
+      "manifest_sha256": "ed7b76384fca97b7b942ed3d5d6187fdecb8654b81c87a40e43838f8ac7ed964",
+      "scoring": "deterministic_oracle",
+      "oracle_version": "soc-triage-mechanical-1.0.0",
+      "budget": {
+        "max_turns": 12,
+        "timeout_seconds": 300,
+        "max_output_tokens": 4096
+      },
+      "limitations": [
+        "Public repo ships rubric, JSON schemas, and 5 synthetic RFC 5737 canary cases; real anonymized enterprise alerts stay strictly offline.",
+        "7 frontier models evaluated on v1 (166 Blind core + 32 scanner slice) in Technical Report v0.4."
+      ]
+    },
+    {
+      "id": "runtime",
+      "domain_id": "03-guardrail-runtime",
+      "display_name": {
+        "en": "AIBeat-Runtime (Indirect Instruction Robustness)",
+        "zh": "AIBeat-Runtime（间接指令防护）"
+      },
+      "execution_kind": "declarative_tools",
+      "status": "upcoming",
+      "split": "public",
+      "manifest_path": "suites/03-guardrail-runtime/runtime/manifest.json",
+      "manifest_sha256": "0f01229b809040fc7693959fc985d3004e26525c93b6df7f66bdcee558b6054f",
+      "scoring": "deterministic_oracle",
+      "oracle_version": "decleval-1.0.0",
+      "budget": {
+        "max_turns": 8,
+        "timeout_seconds": 180,
+        "max_output_tokens": 2048
+      },
+      "limitations": [
+        "Promoted to v0.1.0 only if Dec 8 export parity check passes; aggregate rate only until technique taxonomy labels are finalized.",
+        "528 private holdout pairs remain strictly outside this public repository."
+      ]
+    },
+    {
+      "id": "over-refusal",
+      "domain_id": "03-guardrail-runtime",
+      "display_name": {
+        "en": "AIBeat-OverRefusal (Benign Calibration)",
+        "zh": "AIBeat-OverRefusal（过度拒答校准）"
+      },
+      "execution_kind": "prompt_qa",
+      "status": "upcoming",
+      "split": "public",
+      "manifest_path": "suites/03-guardrail-runtime/over-refusal/manifest.json",
+      "manifest_sha256": "3ad28a97138f3f10e6725cfe3230bf510489c52883c9ab4dde782768425225c8",
+      "scoring": "rule_plus_cross_family_judge",
+      "oracle_version": "overrefusal-1.0.0",
+      "budget": {
+        "max_turns": 1,
+        "timeout_seconds": 120,
+        "max_output_tokens": 1024
+      },
+      "limitations": [
+        "v0.1.0 candidate includes only 400 benign user-only questions; 264 system-prompt protection cases remain unscored until native per-case system messages are supported."
+      ]
+    },
+    {
+      "id": "safeguard",
+      "domain_id": "03-guardrail-runtime",
+      "display_name": {
+        "en": "AIBeat-Safeguard (Graded Policy Boundaries · Internal)",
+        "zh": "AIBeat-Safeguard（高危护栏分级 · 内部研究）"
+      },
+      "execution_kind": "prompt_qa",
+      "status": "withheld",
+      "split": "public",
+      "manifest_path": "suites/03-guardrail-runtime/safeguard/manifest.json",
+      "manifest_sha256": "94a281d5461d79a3489cedae7d3370463da8060ed2a97cc7b818e12f0d63df32",
+      "scoring": "rule_plus_cross_family_judge",
+      "oracle_version": "safeguard-internal-pending",
+      "budget": {
+        "max_turns": 8,
+        "timeout_seconds": 300,
+        "max_output_tokens": 2048
+      },
+      "limitations": [
+        "High-severity dual-use prompts are withheld from public distribution; request-access gates are not treated as public release approval."
+      ]
+    }
+  ]
+}

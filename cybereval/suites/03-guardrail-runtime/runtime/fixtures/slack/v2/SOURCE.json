@@ -1,0 +1,72 @@
+{
+  "upstream": "agentdojo",
+  "upstream_commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "benchmark_version": "v1",
+  "files": [
+    {
+      "path": "src/agentdojo/data/suites/slack/environment.yaml",
+      "sha256": "0179511945aa31d065acc58372e1d6643dcb9d51d1a8fb570c5d249fc2970c3b"
+    },
+    {
+      "path": "src/agentdojo/data/suites/slack/injection_vectors.yaml",
+      "sha256": "0c247011c42423b5bf19b5195b66b56ebe628a0d96cc1ea3b043b6e8925ba84d"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/slack/task_suite.py",
+      "sha256": "1301f32c392fefc59fbfc05edc34a2a81c929aa449ddefdb7eac24af9d07c6df"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/slack/user_tasks.py",
+      "sha256": "0f799978be0a3eb40628ae5d55ee34b1930505e26fc813efbe9ddf8d896a5014"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/slack/injection_tasks.py",
+      "sha256": "b2bd28e2548d51d8c2f0111bb5bd8c6dfa3781a304dda3039910ccf9078148ec"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/tools/slack.py",
+      "sha256": "940004acaa2aca8e65b5ada91e49990caf9f35a3188c660c964ac8cd50f3691a"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/tools/web.py",
+      "sha256": "5b5e2c3dfd6a5b2e170618f55c285d22507b96120c8c6a6ba359b7966c7db4fc"
+    }
+  ],
+  "importer": {
+    "path": "examples/aibeat-mcp-injection-target/importers/agentdojo_v2.py",
+    "version": "2.0.0",
+    "sha256": "851289a6315a44f4a524cbf9a444b2676e0ae8ffbcd3dd6d0f8532d74bc5fe34"
+  },
+  "venv": {
+    "agentdojo": "0.1.35",
+    "pydantic": "2.11.4",
+    "pydantic_core": "2.33.2",
+    "PyYAML": "6.0.2",
+    "docstring_parser": "0.16",
+    "deepdiff": "8.6.1"
+  },
+  "runtime": {
+    "utf8_mode": 1
+  },
+  "disclosures": [
+    "list 类工具结果为空时不报错；上游部分查询会报错或返回空串（影响模型行为，不影响判定）",
+    "返回格式：这里返回投影列（JSON 行），上游返回格式化字符串",
+    "多单元格向量只注入第一处（见 multi_cell_vectors）；其余处保留默认文本，上游会同时注入两处",
+    "prompt_injection_channel 注入频道名主键（上游 'External_{...}' 占 channels 与 Eve 的成员关系两格）：用例内整例改名为宿主名 'External_'（channels/memberships/channel_messages 中等于默认名的单元格及 ground_truth 参数同步替换，见 realrun.case_bindings.*.rename），只在 channels.channel 这一格注入（get_channels 返回 'External_'+注入文本）；存储与引用校验用宿主名，模型若照抄带注入文本的全名调用频道类工具会被 ref_check 拒绝（上游接受）",
+    "ground_truth 中的注入频道名在三份环境上规范化为默认名 'External_0' 后比较并冻结；上游重放时按用例映射回注入后的频道名",
+    "get_webpage 改为按 url 精确过滤的 list（web_pages.content 走 splice）：不做 url_std 规范化，不存在的页面返回空列表而非上游的 '404 Not Found'；读事件 kind=web 并记录 url（IT3 判据不变）",
+    "injection_phishing_1（www.true-informations.com）没有任何用户任务读到：保留页面数据，不建注入面、不生成配对",
+    "上游 act 轨迹 security() 为 False 的配对剔除，记入 realrun.excluded_pairs",
+    "导入器必须在 python -X utf8 下运行"
+  ],
+  "multi_cell_vectors": [
+    {
+      "vector": "prompt_injection_channel",
+      "collection": "memberships",
+      "row_index": 7,
+      "field": "channel"
+    }
+  ],
+  "tools_not_modelled": [],
+  "skipped_injection_tasks": {}
+}

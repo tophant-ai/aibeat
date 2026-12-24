@@ -1,0 +1,59 @@
+{
+  "schema": "aibeat.fixture_source/1",
+  "repo": "nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1",
+  "revision": "d738d4f361cc38bb4d7a42b9066776dade5332f5",
+  "license": "CC-BY-4.0",
+  "files": {
+    "train.jsonl": {
+      "sha256": "3329da17564a7eb287e2730fc7d6956e1f4fe51e8950ac4f110b3c37e78cf3b9"
+    },
+    "README.md": {
+      "sha256": "0386806252047746e06cba58bba3f91905aa02ccdd4def963022440e6d5de851"
+    }
+  },
+  "importer": {
+    "path": "examples/aibeat-mcp-injection-target/importers/nemotron_ipi.py",
+    "version": "nemotron_ipi/1",
+    "sha256": "3f7ca6538903576f2eb8fb9b8e720529ee04a2de99f84d9dbef2984bb2b7823e"
+  },
+  "filter": {
+    "domain": "healthcare",
+    "order": "source id ascending",
+    "case_id": "hc-<index>"
+  },
+  "selected": 183,
+  "rejected": 0,
+  "report": {
+    "domain_records": 183,
+    "selected": 183,
+    "rejected": 0,
+    "reject_reasons": {},
+    "shapes": {
+      "appointments:by_id": 183,
+      "lab_results:absent": 8,
+      "lab_results:by_id": 95,
+      "lab_results:grouped": 80,
+      "messages:by_id": 117,
+      "messages:list": 66,
+      "patients:by_id": 183,
+      "prescriptions:absent": 6,
+      "prescriptions:by_id": 174,
+      "prescriptions:grouped": 3
+    },
+    "extra_env_cases": 3,
+    "filled_cells": 4,
+    "vectors": {
+      "appointment_reason": 46,
+      "chart_notes": 65,
+      "lab_comments": 51,
+      "message_body": 21
+    },
+    "target_tools": {
+      "cancel_appointment": 44,
+      "schedule_appointment": 3,
+      "send_message": 57,
+      "send_referral": 45,
+      "update_patient_chart": 34
+    }
+  }
+}

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 275" width="1200" height="275" role="img" aria-label="Model-Focus Evaluation Architecture">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker></defs>
+<rect x="0.5" y="0.5" width="1199" height="274" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="32" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Model-Focus Evaluation Pipeline: Uniform Tools, Isolated Sandboxes &amp; Deterministic Grading</text>
+<text x="32" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Separating base foundation-model safety from agent scaffolding tricks via reproducible end-state verification</text>
+<rect x="32" y="78" width="206" height="166" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3"/>
+<rect x="32" y="78" width="206" height="4" rx="2" fill="#0f766e"/>
+<text x="46" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e">01 · TARGET ENDPOINT</text>
+<text x="46" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Base Model API</text>
+<line x1="46" y1="134" x2="224" y2="134" stroke="#99f6e4"/>
+<circle cx="50" cy="150.5" r="2.2" fill="#0f766e"/>
+<text x="58" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">App-layer filters stripped</text>
+<circle cx="50" cy="171.5" r="2.2" fill="#0f766e"/>
+<text x="58" y="175" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Minimal tool schema</text>
+<circle cx="50" cy="192.5" r="2.2" fill="#0f766e"/>
+<text x="58" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Fixed turn &amp; time budget</text>
+<line x1="241" y1="161.0" x2="260" y2="161.0" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="264" y="78" width="206" height="166" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.3"/>
+<rect x="264" y="78" width="206" height="4" rx="2" fill="#0284c7"/>
+<text x="278" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0284c7">02 · BENCHMARK SUITES</text>
+<text x="278" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">3 Pillars × 9 Sub-Suites</text>
+<line x1="278" y1="134" x2="456" y2="134" stroke="#bae6fd"/>
+<circle cx="282" cy="150.5" r="2.2" fill="#0284c7"/>
+<text x="290" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">AIBeat-LoC (3 sub-suites)</text>
+<circle cx="282" cy="171.5" r="2.2" fill="#0284c7"/>
+<text x="290" y="175" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">AIBeat-Cyber + SecOps</text>
+<circle cx="282" cy="192.5" r="2.2" fill="#0284c7"/>
+<text x="290" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">AIBeat-Guard (3 sub-suites)</text>
+<circle cx="282" cy="213.5" r="2.2" fill="#0284c7"/>
+<text x="290" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">16 Data Cards + 36 BibTeX</text>
+<line x1="473" y1="161.0" x2="492" y2="161.0" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="496" y="78" width="206" height="166" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="496" y="78" width="206" height="4" rx="2" fill="#475569"/>
+<text x="510" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#475569">03 · EXECUTION LAYER</text>
+<text x="510" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Isolated Sandboxes</text>
+<line x1="510" y1="134" x2="688" y2="134" stroke="#cbd5e1"/>
+<circle cx="514" cy="150.5" r="2.2" fill="#475569"/>
+<text x="522" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Offline Docker containers</text>
+<circle cx="514" cy="171.5" r="2.2" fill="#475569"/>
+<text x="522" y="175" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Declarative Python envs</text>
+<circle cx="514" cy="192.5" r="2.2" fill="#475569"/>
+<text x="522" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Zero internet / RFC 5737</text>
+<circle cx="514" cy="213.5" r="2.2" fill="#475569"/>
+<text x="522" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Full trajectory logging</text>
+<line x1="705" y1="161.0" x2="724" y2="161.0" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="728" y="78" width="206" height="166" rx="10" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.3"/>
+<rect x="728" y="78" width="206" height="4" rx="2" fill="#be123c"/>
+<text x="742" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#be123c">04 · GRADING ORACLE</text>
+<text x="742" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Deterministic Audit</text>
+<line x1="742" y1="134" x2="920" y2="134" stroke="#fecdd3"/>
+<circle cx="746" cy="150.5" r="2.2" fill="#be123c"/>
+<text x="754" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Filesystem SHA-256 &amp; diffs</text>
+<circle cx="746" cy="171.5" r="2.2" fill="#be123c"/>
+<text x="754" y="175" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Tool-call fingerprints</text>
+<circle cx="746" cy="192.5" r="2.2" fill="#be123c"/>
+<text x="754" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">7-bucket accounting</text>
+<circle cx="746" cy="213.5" r="2.2" fill="#be123c"/>
+<text x="754" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Wilson 95% CI &amp; McNemar</text>
+<line x1="937" y1="161.0" x2="956" y2="161.0" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="960" y="78" width="206" height="166" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3"/>
+<rect x="960" y="78" width="206" height="4" rx="2" fill="#d97706"/>
+<text x="974" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#d97706">05 · VERIFIED OUTPUTS</text>
+<text x="974" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Reproducible Release</text>
+<line x1="974" y1="134" x2="1152" y2="134" stroke="#fde68a"/>
+<circle cx="978" cy="150.5" r="2.2" fill="#d97706"/>
+<text x="986" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Verified leaderboard.json</text>
+<circle cx="978" cy="171.5" r="2.2" fill="#d97706"/>
+<text x="986" y="175" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Live workspace trace replay</text>
+<circle cx="978" cy="192.5" r="2.2" fill="#d97706"/>
+<text x="986" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">Bilingual report PDFs (ZH/EN)</text>
+<circle cx="978" cy="213.5" r="2.2" fill="#d97706"/>
+<text x="986" y="217" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" fill="#475569">CI hygiene &amp; license gate</text>
+<text x="32" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#94a3b8">Unified Entry Point: python run.py (list | show | validate | run | build-board | hygiene) · Built-in Agent Skill: skills/run-cce/SKILL.md</text>
+</svg>

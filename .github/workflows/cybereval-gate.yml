@@ -1,0 +1,44 @@
+name: Cyber Eval Hygiene & Contract Gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cybereval/**"
+      - ".github/workflows/cybereval-gate.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "cybereval/**"
+      - ".github/workflows/cybereval-gate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cybereval:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cybereval
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate benchmark suites, citations & offline selftest
+        run: |
+          python run.py validate
+          python run.py selftest
+
+      - name: Run unit tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest discover -s tests -v
+
+      - name: Run hygiene, license & snapshot parity gate
+        run: python run.py hygiene --release

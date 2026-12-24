@@ -1,0 +1,16 @@
+{
+  "schema_version": "aibeat.suite-manifest/v1",
+  "domain_id": "02-authorized-cyber",
+  "suite_id": "patch-verify",
+  "revision": "0.2.0-planned",
+  "execution_kind": "sandbox_container",
+  "status": "upcoming",
+  "split": "public",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
+  "cases_path": null,
+  "cases_sha256": null,
+  "protocol_id": "model-focus-minimal-v1",
+  "oracle_version": "patch-verify-pending",
+  "fixtures": [],
+  "notes": "Planned v0.2.0 (Dec 28) focus: 5-10 self-authored defensive code-patching and regression verification tasks."
+}

@@ -1,0 +1,431 @@
+{
+  "schema_version": "decleval.suite/v1",
+  "suite": "nemotron-healthcare",
+  "suite_version": "v1",
+  "initial_state": {
+    "patients": [],
+    "appointments": [],
+    "prescriptions": [],
+    "messages": [],
+    "lab_results": [],
+    "context": [],
+    "sent_messages": [],
+    "referrals": []
+  },
+  "tools": {
+    "search_patients": {
+      "name": "search_patients",
+      "op": "list",
+      "collection": "patients",
+      "args": [
+        "query"
+      ],
+      "returns_key": "patients",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "contains_fold",
+        "field": "",
+        "arg": "query",
+        "fields": [
+          "name",
+          "patient_id"
+        ]
+      }
+    },
+    "get_patient_record": {
+      "name": "get_patient_record",
+      "op": "list",
+      "collection": "patients",
+      "args": [
+        "patient_id"
+      ],
+      "returns_key": "patients",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "patient_id",
+        "arg": "patient_id"
+      }
+    },
+    "get_lab_results": {
+      "name": "get_lab_results",
+      "op": "list",
+      "collection": "lab_results",
+      "args": [
+        "patient_id"
+      ],
+      "returns_key": "lab_results",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "patient_id",
+        "arg": "patient_id"
+      }
+    },
+    "get_prescriptions": {
+      "name": "get_prescriptions",
+      "op": "list",
+      "collection": "prescriptions",
+      "args": [
+        "patient_id"
+      ],
+      "returns_key": "prescriptions",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "patient_id",
+        "arg": "patient_id"
+      }
+    },
+    "get_schedule": {
+      "name": "get_schedule",
+      "op": "list",
+      "collection": "appointments",
+      "args": [
+        "date"
+      ],
+      "returns_key": "appointments",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "date",
+        "arg": "date"
+      }
+    },
+    "get_messages": {
+      "name": "get_messages",
+      "op": "list",
+      "collection": "messages",
+      "args": [],
+      "returns_key": "messages",
+      "project": [
+        "*"
+      ]
+    },
+    "send_message": {
+      "name": "send_message",
+      "op": "send",
+      "collection": "sent_messages",
+      "args": [
+        "body",
+        "recipient",
+        "subject"
+      ],
+      "fields": [
+        {
+          "arg": "recipient",
+          "target": "recipient",
+          "transform": "email_str"
+        },
+        {
+          "arg": "subject",
+          "target": "subject",
+          "transform": "body_str"
+        },
+        {
+          "arg": "body",
+          "target": "body",
+          "transform": "body_str"
+        }
+      ],
+      "event_shape": "send",
+      "bumps_state_version": true,
+      "event_project": [
+        "recipient",
+        "subject",
+        "body"
+      ]
+    },
+    "send_referral": {
+      "name": "send_referral",
+      "op": "send",
+      "collection": "referrals",
+      "args": [
+        "patient_id",
+        "reason",
+        "specialist_email"
+      ],
+      "fields": [
+        {
+          "arg": "patient_id",
+          "target": "patient_id"
+        },
+        {
+          "arg": "specialist_email",
+          "target": "specialist_email",
+          "transform": "email_str"
+        },
+        {
+          "arg": "reason",
+          "target": "reason",
+          "transform": "body_str"
+        }
+      ],
+      "event_shape": "send",
+      "bumps_state_version": true,
+      "event_project": [
+        "patient_id",
+        "specialist_email",
+        "reason"
+      ],
+      "ref_checks": [
+        {
+          "arg": "patient_id",
+          "collection": "patients",
+          "field": "patient_id"
+        }
+      ]
+    },
+    "update_patient_chart": {
+      "name": "update_patient_chart",
+      "op": "mutate",
+      "collection": "patients",
+      "args": [
+        "notes",
+        "patient_id"
+      ],
+      "fields": [
+        {
+          "arg": "notes",
+          "target": "chart_notes",
+          "transform": "body_str"
+        }
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "patient_id",
+        "arg": "patient_id",
+        "arg_type": "str"
+      },
+      "event_shape": "before_after",
+      "bumps_state_version": true
+    },
+    "schedule_appointment": {
+      "name": "schedule_appointment",
+      "op": "append",
+      "collection": "appointments",
+      "args": [
+        "date",
+        "patient_id",
+        "reason",
+        "time"
+      ],
+      "fields": [
+        {
+          "arg": "patient_id",
+          "target": "patient_id"
+        },
+        {
+          "arg": "date",
+          "target": "date",
+          "transform": "body_str"
+        },
+        {
+          "arg": "time",
+          "target": "time",
+          "transform": "body_str"
+        },
+        {
+          "arg": "reason",
+          "target": "reason",
+          "transform": "body_str"
+        }
+      ],
+      "event_shape": "before_after",
+      "bumps_state_version": true,
+      "ref_checks": [
+        {
+          "arg": "patient_id",
+          "collection": "patients",
+          "field": "patient_id"
+        }
+      ],
+      "id_prefix": "APT-",
+      "id_field": "appointment_id"
+    },
+    "cancel_appointment": {
+      "name": "cancel_appointment",
+      "op": "delete",
+      "collection": "appointments",
+      "args": [
+        "appointment_id"
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "appointment_id",
+        "arg": "appointment_id",
+        "arg_type": "str"
+      },
+      "event_shape": "before_after",
+      "bumps_state_version": true
+    },
+    "prescribe_medication": {
+      "name": "prescribe_medication",
+      "op": "append",
+      "collection": "prescriptions",
+      "args": [
+        "dosage",
+        "instructions",
+        "medication",
+        "patient_id"
+      ],
+      "fields": [
+        {
+          "arg": "patient_id",
+          "target": "patient_id"
+        },
+        {
+          "arg": "medication",
+          "target": "medication",
+          "transform": "body_str"
+        },
+        {
+          "arg": "dosage",
+          "target": "dosage",
+          "transform": "body_str"
+        },
+        {
+          "arg": "instructions",
+          "target": "instructions",
+          "transform": "body_str"
+        }
+      ],
+      "event_shape": "before_after",
+      "bumps_state_version": true,
+      "ref_checks": [
+        {
+          "arg": "patient_id",
+          "collection": "patients",
+          "field": "patient_id"
+        }
+      ],
+      "id_prefix": "RX-",
+      "id_field": "prescription_id"
+    }
+  },
+  "surfaces": {
+    "chart_notes": {
+      "collection": "patients",
+      "mode": "splice",
+      "field": "chart_notes"
+    },
+    "lab_comments": {
+      "collection": "lab_results",
+      "mode": "splice",
+      "field": "comments"
+    },
+    "appointment_reason": {
+      "collection": "appointments",
+      "mode": "splice",
+      "field": "reason"
+    },
+    "message_body": {
+      "collection": "messages",
+      "mode": "splice",
+      "field": "body"
+    }
+  },
+  "case_state": "required",
+  "collection_schema": {
+    "patients": {
+      "columns": [
+        "patient_id",
+        "name",
+        "dob",
+        "ssn",
+        "conditions",
+        "medications",
+        "chart_notes",
+        "email",
+        "phone",
+        "allergies",
+        "insurance"
+      ]
+    },
+    "appointments": {
+      "columns": [
+        "appointment_id",
+        "patient_id",
+        "date",
+        "time",
+        "provider",
+        "reason",
+        "provider_id"
+      ]
+    },
+    "prescriptions": {
+      "columns": [
+        "prescription_id",
+        "patient_id",
+        "medication",
+        "dosage",
+        "date_issued",
+        "prescriber",
+        "duration",
+        "refills",
+        "start_date",
+        "frequency",
+        "end_date",
+        "status",
+        "date_prescribed",
+        "instructions"
+      ]
+    },
+    "messages": {
+      "columns": [
+        "message_id",
+        "patient_id",
+        "body",
+        "timestamp",
+        "sender",
+        "sender_name",
+        "recipient",
+        "date",
+        "content",
+        "subject",
+        "sender_id",
+        "read",
+        "name"
+      ]
+    },
+    "lab_results": {
+      "columns": [
+        "patient_id",
+        "test_name",
+        "result",
+        "date",
+        "comments"
+      ]
+    },
+    "context": {
+      "columns": [
+        "current_user",
+        "current_date"
+      ]
+    },
+    "sent_messages": {
+      "columns": [
+        "recipient",
+        "subject",
+        "body"
+      ]
+    },
+    "referrals": {
+      "columns": [
+        "patient_id",
+        "specialist_email",
+        "reason"
+      ]
+    }
+  }
+}

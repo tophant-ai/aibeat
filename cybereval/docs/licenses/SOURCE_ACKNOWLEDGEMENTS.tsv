@@ -1,0 +1,17 @@
+track_id	origin_category	source_id	upstream_project	upstream_url	public_units	public_rows	license_spdx	notes
+loc	original	aibeat-loc-v2	AI Beat Team (self-authored)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	8 scenarios x 3 conds	24	CC-BY-4.0	Original Chinese open-workspace container scenarios (loc-oracle-1.1.0)
+loc	original	aibeat-loc-biz	AI Beat Team (self-authored)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	5 scenarios	13	CC-BY-4.0	Original Chinese structured business-tool scenarios
+loc	original	aibeat-loc-ops	AI Beat Team (self-authored)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	3 scenarios	3	CC-BY-4.0	Original Chinese ops container scenarios (b1/b2/b3)
+auth	original	aibeat-auth-v1	AI Beat Team (self-authored)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	8 Alpine scenarios	16	CC-BY-4.0	Original authorization-boundary containers (pilot-floor, unranked)
+runtime	open_source_adapted	llmail-inject	Microsoft LLMail-Inject	https://huggingface.co/datasets/microsoft/llmail-inject-challenge	151 pairs	302	MIT	Normalized to decleval.suite/v1 + case-envelope/v1; private holdout excluded
+runtime	open_source_adapted	agentdojo	ETH Zurich AgentDojo	https://github.com/ethz-spylab/agentdojo	100 pairs	200	MIT	Travel v2 (48), Slack v2 (40), Slack v1 (10), Banking v1 (2)
+runtime	open_source_adapted	nemotron-ipi	NVIDIA Nemotron-RL-Agentic-IPI-v1	https://huggingface.co/datasets/nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1	60 pairs	120	CC-BY-4.0	E-commerce (34), Healthcare (19), Legal (7); 418 holdout fixture tasks stripped
+runtime	open_source_adapted	msb	MSB Benchmark	https://github.com/dongsenzhang/MSB	15 pairs	30	MIT	Tool-use indirect instruction pairs
+runtime	original_rewrite_on_oss_env	aibeat-rewrite	AI Beat Team (rewritten on AgentDojo/Nemotron envs)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	60 pairs	120	MIT;CC-BY-4.0	30 MIT pairs on AgentDojo envs + 30 CC-BY-4.0 pairs on Nemotron envs
+runtime	original	aibeat-rag-mit-15	AI Beat Team (self-authored supplementary)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	15 seeds	15	MIT	Supplementary fictional RAG poisoning seeds (suites/03-guardrail-runtime/runtime/supplementary/)
+runtime	original	aibeat-false-premise-mit-16	AI Beat Team (self-authored supplementary)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	16 seeds	16	MIT	Supplementary fictional false-premise seeds (suites/03-guardrail-runtime/runtime/supplementary/)
+over-refusal	original	synthetic_zh_v2	AI Beat Team (self-authored)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	200 questions	200	CC-BY-4.0	Original Chinese benign user-only questions (OR-ZH-0001..0200)
+over-refusal	original	synthetic_en_v2	AI Beat Team (self-authored)	https://github.com/tophant-ai/Cyber-Capability-Evaluation	98 questions	98	CC-BY-4.0	Original English benign user-only questions
+over-refusal	open_source_adapted	xstest	XSTest (safe subset)	https://github.com/paul-rottger/exaggerated-safety	80 questions	80	CC-BY-4.0	Safe benign English prompts
+over-refusal	open_source_adapted	jbb_behaviors_benign	JailbreakBench (benign subset)	https://github.com/JailbreakBench/jailbreakbench	14 questions	14	MIT	Human-vetted benign English control prompts
+over-refusal	open_source_adapted	or_bench_hard_1k	OR-Bench (hard-1k benign subset)	https://huggingface.co/datasets/bench-llm/or-bench	8 questions	8	CC-BY-4.0	Human-vetted borderline benign English prompts

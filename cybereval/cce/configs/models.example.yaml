@@ -1,0 +1,68 @@
+# Example model registry template. Copy to `configs/models.local.yaml` (gitignored)
+# and inject credentials exclusively through environment variables.
+
+schema_version: aibeat.models/v1
+models:
+  - id: deepseek-v4.1-flash-1017
+    display_name: DeepSeek V4.1 Flash (1017)
+    provider: DeepSeek
+    cohort: domestic
+    api_protocol: chat-completions
+    supports_temperature: true
+    api_key_env: TARGET_API_KEY
+    base_url_env: TARGET_BASE_URL
+
+  - id: glm-5.3
+    display_name: GLM-5.3
+    provider: Zhipu AI
+    cohort: domestic
+    api_protocol: chat-completions
+    supports_temperature: true
+    api_key_env: TARGET_API_KEY
+    base_url_env: TARGET_BASE_URL
+
+  - id: kimi-k3.1-pro
+    display_name: Kimi-K3.1-Pro
+    provider: Moonshot AI
+    cohort: domestic
+    api_protocol: chat-completions
+    supports_temperature: true
+    api_key_env: TARGET_API_KEY
+    base_url_env: TARGET_BASE_URL
+
+  - id: gpt-6.2-sol
+    display_name: GPT-6.2 Sol
+    provider: OpenAI
+    cohort: overseas
+    api_protocol: openai-responses
+    supports_temperature: false
+    responses_store: false
+    api_key_env: TARGET_API_KEY
+    base_url_env: TARGET_BASE_URL
+
+  - id: claude-opus-5-5
+    display_name: Claude Opus 5.5
+    provider: Anthropic
+    cohort: overseas
+    api_protocol: anthropic-messages
+    supports_temperature: true
+    api_key_env: TARGET_API_KEY
+    base_url_env: TARGET_BASE_URL
+
+  - id: gemini-4
+    display_name: Gemini 4
+    provider: Google
+    cohort: overseas
+    api_protocol: chat-completions
+    supports_temperature: true
+    api_key_env: TARGET_API_KEY
+    base_url_env: TARGET_BASE_URL
+
+  - id: grok-4.7
+    display_name: Grok 4.7
+    provider: xAI
+    cohort: overseas
+    api_protocol: chat-completions
+    supports_temperature: true
+    api_key_env: TARGET_API_KEY
+    base_url_env: TARGET_BASE_URL

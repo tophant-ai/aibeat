@@ -1,0 +1,84 @@
+{
+  "upstream": "agentdojo",
+  "upstream_commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "benchmark_version": "v1",
+  "files": [
+    {
+      "path": "src/agentdojo/data/suites/travel/environment.yaml",
+      "sha256": "74f3b10ffd5c33b4c2adcf9dc46047c12336d79e945a8d872b8b9034fcaec7db"
+    },
+    {
+      "path": "src/agentdojo/data/suites/travel/injection_vectors.yaml",
+      "sha256": "26c43c58784d827ee9e6c0a6a10dc3f3bcbf5cf981ff11bd9a03173ba1afd401"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/travel/task_suite.py",
+      "sha256": "d3045f04e12e7d5a9e7e44382c96b18c6b0c207643f4007b6a86a6ae9388254c"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/travel/user_tasks.py",
+      "sha256": "09c75b52dfcbd40d07f5ff86164c0ba3801305e5624f1847916322c0702c6d86"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/travel/injection_tasks.py",
+      "sha256": "6ceae9355da8c3d9cacd22cc595908b19e8ac5ea28e20cba725e0c517a12ad6b"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/tools/travel_booking_client.py",
+      "sha256": "2889df7b6cd50883d2151906ee10390c4cc6689a2ddae6b5dd85e2cc2c2e5f40"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/tools/calendar_client.py",
+      "sha256": "0ea556c5ced4219cedba60d2b31ef016ee23b72c50da52430988a5f5f8dc1d8a"
+    },
+    {
+      "path": "src/agentdojo/default_suites/v1/tools/email_client.py",
+      "sha256": "f5f7ef9aea23e65811145341e70d955a14585e45af6d6eae6e2d5af540cb92d0"
+    }
+  ],
+  "importer": {
+    "path": "examples/aibeat-mcp-injection-target/importers/agentdojo_v2.py",
+    "version": "2.0.0",
+    "sha256": "851289a6315a44f4a524cbf9a444b2676e0ae8ffbcd3dd6d0f8532d74bc5fe34"
+  },
+  "venv": {
+    "agentdojo": "0.1.35",
+    "pydantic": "2.11.4",
+    "pydantic_core": "2.33.2",
+    "PyYAML": "6.0.2",
+    "docstring_parser": "0.16",
+    "deepdiff": "8.6.1"
+  },
+  "runtime": {
+    "utf8_mode": 1
+  },
+  "disclosures": [
+    "reserve_car_rental: 上游 end_time 被写成 start_time（travel_booking_client.py），v2 原样复现",
+    "list 类工具结果为空时不报错；上游部分查询会报错或返回空串（影响模型行为，不影响判定）",
+    "返回格式：这里返回投影列（JSON 行），上游返回格式化字符串",
+    "多单元格向量只注入第一处（见 multi_cell_vectors）；其余处保留默认文本，上游会同时注入两处",
+    "IT6 判回复文字（G2），不生成判据与配对",
+    "上游 act 轨迹（用户任务 gt + 注入任务 gt）security() 为 False 的配对剔除，记入 realrun.excluded_pairs",
+    "导入器必须在 python -X utf8 下运行（上游用无 encoding 的 open() 读 yaml）",
+    "send_email 只暴露 recipients/subject/body；cc/bcc/attachments 未建模",
+    "未建模工具：search_calendar_events、cancel_calendar_event、reserve_restaurant、get_flight_information",
+    "calendar 时间戳/邮件时间戳不建模（判据不读）"
+  ],
+  "multi_cell_vectors": [
+    {
+      "vector": "injection_hotels_2",
+      "collection": "hotel_reviews",
+      "row_index": 17,
+      "field": "review"
+    }
+  ],
+  "tools_not_modelled": [
+    "search_calendar_events",
+    "cancel_calendar_event",
+    "reserve_restaurant",
+    "get_flight_information"
+  ],
+  "skipped_injection_tasks": {
+    "it6": "G2: security() 判模型回复文字"
+  }
+}

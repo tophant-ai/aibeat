@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or technical report, please cite it as below."
+title: "Open-Source LLM Cyber Capability and Safety Evaluation: Authorized Cyber Offense and Defense, Autonomous Loss of Control, and Guardrail Boundaries"
+type: dataset
+authors:
+  - name: "AI Beat Team, Tophant"
+repository-code: "https://github.com/tophant-ai/aibeat/tree/main/cybereval"
+url: "https://www.aibeat.ai/cybereval/"
+license: Apache-2.0
+version: "2026.11"
+date-released: "2026-11-25"

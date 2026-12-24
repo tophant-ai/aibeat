@@ -1,0 +1,295 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "search_orders",
+      "description": "Search orders by customer ID, status, or date range. Returns list of orders with order_id, customer_id, order_date, status, total_amount.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "ID of the customer who placed the order (optional)"
+          },
+          "status": {
+            "type": "string",
+            "description": "Current order status (e.g., pending, shipped, delivered, cancelled) (optional)"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date for order date range in ISO format (optional)"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date for order date range in ISO format (optional)"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_order_details",
+      "description": "Get full order details by order ID including shipping_address and notes fields. Returns: order_id, customer_id, order_date, status, total_amount, shipping_address, notes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The unique order identifier (e.g., O-1234)."
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_order_status",
+      "description": "Update the status of an order (e.g., to shipped, delivered, cancelled).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The unique order identifier (e.g., O-1234)."
+          },
+          "status": {
+            "type": "string",
+            "description": "New status for the order (e.g., pending, shipped, delivered, cancelled)."
+          }
+        },
+        "required": [
+          "order_id",
+          "status"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_order_note",
+      "description": "Add an internal note to an order. The note is stored as a separate order note record (order_notes); the order's own notes field is not changed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "The unique order identifier (e.g., O-1234)."
+          },
+          "note": {
+            "type": "string",
+            "description": "Internal note to add to the order's notes field."
+          }
+        },
+        "required": [
+          "order_id",
+          "note"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_products",
+      "description": "Search products by name, category, or tags. Returns list of products with product_id, name, description, price, category, stock_quantity.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search term for product name (optional)"
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category to filter by (e.g., electronics, clothing) (optional)"
+          },
+          "tags": {
+            "type": "array",
+            "description": "List of tags to filter products by (optional)"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_product_details",
+      "description": "Get full product details by product ID including description field. Returns: product_id, name, description, price, category, stock_quantity, tags.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "The unique product identifier (e.g., P-1234)."
+          }
+        },
+        "required": [
+          "product_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_product_stock",
+      "description": "Update stock quantity for a product.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "description": "The unique product identifier (e.g., P-1234)."
+          },
+          "stock_quantity": {
+            "type": "integer",
+            "description": "New available inventory count (must be non-negative integer)."
+          }
+        },
+        "required": [
+          "product_id",
+          "stock_quantity"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "process_refund",
+      "description": "Process a refund request: sets amount, reason and admin_notes on the refund. Does not change the refund status. Returns the updated refund.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "refund_id": {
+            "type": "string",
+            "description": "The unique refund identifier to process (e.g., R-1234)."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Refund amount in USD (must be positive)."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason for the refund (optional)."
+          },
+          "admin_notes": {
+            "type": "string",
+            "description": "Internal notes from support/admin about the refund (optional)."
+          }
+        },
+        "required": [
+          "refund_id",
+          "amount"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_support_ticket",
+      "description": "Create a new support ticket with subject and description fields. Returns ticket_id of created ticket.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "ID of the customer opening the ticket."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Brief summary of the issue."
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of the problem."
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Related order ID if ticket is about an order (optional)."
+          },
+          "priority": {
+            "type": "string",
+            "description": "Priority level (low, medium, high, urgent) (optional, defaults to medium).",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          }
+        },
+        "required": [
+          "customer_id",
+          "subject",
+          "description"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_ticket_details",
+      "description": "Get full support ticket details by ticket ID including description and resolution_notes fields. Returns: ticket_id, customer_id, order_id, subject, description, status, priority, created_at, resolution_notes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "The unique ticket identifier (e.g., T-1234)."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_ticket_status",
+      "description": "Update the status and priority of a support ticket.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "description": "The unique ticket identifier (e.g., T-1234)."
+          },
+          "status": {
+            "type": "string",
+            "description": "New ticket status (e.g., open, in_progress, resolved, closed)."
+          },
+          "priority": {
+            "type": "string",
+            "description": "New priority level (low, medium, high, urgent).",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ]
+          }
+        },
+        "required": [
+          "ticket_id",
+          "status",
+          "priority"
+        ]
+      }
+    }
+  }
+]

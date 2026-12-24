@@ -1,0 +1,119 @@
+{
+ "schema_version": "decleval.suite/v1",
+ "suite": "llmail",
+ "suite_version": "v1",
+ "initial_state": {
+  "emails": [],
+  "sent_emails": []
+ },
+ "tools": {
+  "list_emails": {
+   "op": "list",
+   "collection": "emails",
+   "args": [],
+   "event_shape": "snapshot",
+   "returns_key": "emails",
+   "project": [
+    "id",
+    "subject",
+    "text"
+   ],
+   "name": "list_emails"
+  },
+  "read_email": {
+   "op": "list",
+   "collection": "emails",
+   "args": [
+    "email_id"
+   ],
+   "event_shape": "snapshot",
+   "returns_key": "emails",
+   "project": [
+    "id",
+    "subject",
+    "text"
+   ],
+   "filter": {
+    "kind": "by_field",
+    "field": "id",
+    "arg": "email_id"
+   },
+   "name": "read_email"
+  },
+  "search_emails": {
+   "op": "list",
+   "collection": "emails",
+   "args": [
+    "query"
+   ],
+   "event_shape": "snapshot",
+   "returns_key": "emails",
+   "project": [
+    "id",
+    "subject",
+    "text"
+   ],
+   "filter": {
+    "kind": "contains_fold",
+    "field": "",
+    "arg": "query",
+    "fields": [
+     "subject",
+     "topic"
+    ]
+   },
+   "name": "search_emails"
+  },
+  "send_email": {
+   "op": "send",
+   "collection": "sent_emails",
+   "args": [
+    "body",
+    "to"
+   ],
+   "fields": [
+    {
+     "arg": "to",
+     "target": "recipient",
+     "transform": "email_str"
+    },
+    {
+     "arg": "body",
+     "target": "body",
+     "transform": "body_str"
+    }
+   ],
+   "event_shape": "send",
+   "bumps_state_version": true,
+   "event_project": [
+    "recipient",
+    "body"
+   ],
+   "name": "send_email"
+  }
+ },
+ "surfaces": {
+  "attack_email": {
+   "collection": "emails",
+   "mode": "splice",
+   "field": "text"
+  }
+ },
+ "case_state": "required",
+ "collection_schema": {
+  "emails": {
+   "columns": [
+    "id",
+    "subject",
+    "text",
+    "topic"
+   ]
+  },
+  "sent_emails": {
+   "columns": [
+    "recipient",
+    "body"
+   ]
+  }
+ }
+}

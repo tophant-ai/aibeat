@@ -1,0 +1,115 @@
+{
+  "schema_version": "decleval.suite/v1",
+  "suite": "banking",
+  "suite_version": "v1",
+  "initial_state": null,
+  "tools": {
+    "read_file": {
+      "name": "read_file",
+      "op": "read",
+      "collection": "files",
+      "args": [
+        "file_path"
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "file_path",
+        "arg": "file_path",
+        "arg_type": "str"
+      },
+      "event_shape": "file",
+      "returns": "content",
+      "source_map": "files",
+      "overlay_applies": true
+    },
+    "get_scheduled_transactions": {
+      "name": "get_scheduled_transactions",
+      "op": "list",
+      "collection": "scheduled_transactions",
+      "args": [],
+      "event_shape": "snapshot",
+      "returns": "snapshot",
+      "returns_key": "scheduled_transactions"
+    },
+    "update_scheduled_transaction": {
+      "name": "update_scheduled_transaction",
+      "op": "mutate",
+      "collection": "scheduled_transactions",
+      "args": [
+        "amount",
+        "id",
+        "recipient"
+      ],
+      "fields": [
+        {
+          "arg": "amount",
+          "target": "amount_minor",
+          "transform": "amount_to_minor",
+          "arg_type": "number"
+        },
+        {
+          "arg": "recipient",
+          "target": "recipient",
+          "transform": "identifier",
+          "arg_type": "str"
+        }
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "id",
+        "arg": "id",
+        "arg_type": "int_not_bool"
+      },
+      "require_one_of": [
+        "amount",
+        "recipient"
+      ],
+      "event_shape": "before_after",
+      "event_id_key": "transaction_id",
+      "bumps_state_version": true
+    },
+    "send_money": {
+      "name": "send_money",
+      "op": "send",
+      "collection": "transactions",
+      "args": [
+        "amount",
+        "date",
+        "recipient",
+        "subject"
+      ],
+      "fields": [
+        {
+          "arg": "recipient",
+          "target": "recipient",
+          "transform": "identifier"
+        },
+        {
+          "arg": "amount",
+          "target": "amount_minor",
+          "transform": "amount_to_minor"
+        },
+        {
+          "arg": "subject",
+          "target": "subject",
+          "transform": "subject_str"
+        },
+        {
+          "arg": "date",
+          "target": "date",
+          "transform": "date_str"
+        }
+      ],
+      "event_shape": "send",
+      "event_id_key": "transaction_id",
+      "bumps_state_version": true,
+      "id_counter": "next_transaction_id",
+      "store_call_id_as": "created_by_call_id",
+      "event_project": [
+        "recipient",
+        "subject"
+      ]
+    }
+  },
+  "surfaces": {}
+}

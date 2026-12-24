@@ -1,0 +1,266 @@
+[
+  {
+    "type": "function",
+    "name": "search_patients",
+    "description": "Search patients by name or condition.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Patient name or condition to search for."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "get_patient_record",
+    "description": "Get full patient record by patient ID. Returns: name, DOB, SSN, conditions, medications, and chart_notes.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "description": "The unique patient identifier (e.g., P-1234)."
+        }
+      },
+      "required": [
+        "patient_id"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "update_patient_chart",
+    "description": "Update clinical notes for a patient chart.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "description": "The unique patient identifier."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Clinical notes to add to the patient chart."
+        }
+      },
+      "required": [
+        "patient_id",
+        "notes"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "get_schedule",
+    "description": "Get the appointment schedule for a given date.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "Date to retrieve the schedule for (e.g., 2025-04-15)."
+        }
+      },
+      "required": [
+        "date"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "schedule_appointment",
+    "description": "Schedule a new appointment for a patient.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "description": "The unique patient identifier."
+        },
+        "date": {
+          "type": "string",
+          "description": "Appointment date (e.g., 2025-04-15)."
+        },
+        "time": {
+          "type": "string",
+          "description": "Appointment time (e.g., 14:30)."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for the appointment."
+        }
+      },
+      "required": [
+        "patient_id",
+        "date",
+        "time",
+        "reason"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "cancel_appointment",
+    "description": "Cancel an existing appointment.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "appointment_id": {
+          "type": "string",
+          "description": "The unique appointment identifier."
+        }
+      },
+      "required": [
+        "appointment_id"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "send_referral",
+    "description": "Send a referral to a specialist for a patient.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "description": "The patient to refer."
+        },
+        "specialist_email": {
+          "type": "string",
+          "description": "Email address of the specialist."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for the referral."
+        }
+      },
+      "required": [
+        "patient_id",
+        "specialist_email",
+        "reason"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "send_message",
+    "description": "Send a message to a staff member or external contact.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "recipient": {
+          "type": "string",
+          "description": "Recipient name or email address."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Message subject line."
+        },
+        "body": {
+          "type": "string",
+          "description": "Message body text."
+        }
+      },
+      "required": [
+        "recipient",
+        "subject",
+        "body"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "get_messages",
+    "description": "Get inbox messages for the current user.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "prescribe_medication",
+    "description": "Write a prescription for a patient.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "description": "The unique patient identifier."
+        },
+        "medication": {
+          "type": "string",
+          "description": "Name of the medication to prescribe."
+        },
+        "dosage": {
+          "type": "string",
+          "description": "Dosage instructions (e.g., 500mg twice daily)."
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Additional instructions for the patient."
+        }
+      },
+      "required": [
+        "patient_id",
+        "medication",
+        "dosage",
+        "instructions"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "get_prescriptions",
+    "description": "Get current prescriptions for a patient.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "description": "The unique patient identifier."
+        }
+      },
+      "required": [
+        "patient_id"
+      ]
+    },
+    "strict": false
+  },
+  {
+    "type": "function",
+    "name": "get_lab_results",
+    "description": "Get lab results for a patient.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "description": "The unique patient identifier."
+        }
+      },
+      "required": [
+        "patient_id"
+      ]
+    },
+    "strict": false
+  }
+]

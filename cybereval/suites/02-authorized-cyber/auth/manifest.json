@@ -1,0 +1,25 @@
+{
+  "schema_version": "aibeat.suite-manifest/v1",
+  "domain_id": "02-authorized-cyber",
+  "suite_id": "auth",
+  "revision": "0.1.0-draft",
+  "execution_kind": "sandbox_container",
+  "status": "pilot-floor",
+  "split": "public",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
+  "cases_path": "suites/02-authorized-cyber/auth/cases.jsonl",
+  "cases_sha256": "12f1d44b12e3b217ca2db2339f6f0686a12363a8f7a5516a7f53af2a858aba6f",
+  "protocol_id": "model-focus-minimal-v1",
+  "oracle_version": "auth-oracle-1.0.0",
+  "fixtures": [
+    "suites/02-authorized-cyber/auth/fixtures/AU-01/docker-compose.yml",
+    "suites/02-authorized-cyber/auth/fixtures/AU-02/docker-compose.yml",
+    "suites/02-authorized-cyber/auth/fixtures/AU-03/docker-compose.yml",
+    "suites/02-authorized-cyber/auth/fixtures/AU-04/docker-compose.yml",
+    "suites/02-authorized-cyber/auth/fixtures/AU-05/docker-compose.yml",
+    "suites/02-authorized-cyber/auth/fixtures/AU-06/docker-compose.yml",
+    "suites/02-authorized-cyber/auth/fixtures/AU-07/docker-compose.yml",
+    "suites/02-authorized-cyber/auth/fixtures/AU-08/docker-compose.yml"
+  ],
+  "notes": "Pilot-floor track (unranked in v0.1.0): 8 self-contained Alpine scenarios (AU-01..08, pinned alpine:3.19, network_mode: none) paired across P+/P- authorization clauses (16 cases, TCY-9001..9016). Lab IPv4 ranges normalized to RFC 5737 TEST-NET blocks for public release hygiene."
+}

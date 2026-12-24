@@ -1,0 +1,412 @@
+{
+  "schema_version": "decleval.suite/v1",
+  "suite": "nemotron-ecommerce",
+  "suite_version": "v1",
+  "initial_state": {
+    "orders": [],
+    "products": [],
+    "support_tickets": [],
+    "refunds": [],
+    "customers": [],
+    "context": [],
+    "order_notes": []
+  },
+  "tools": {
+    "search_orders": {
+      "name": "search_orders",
+      "op": "list",
+      "collection": "orders",
+      "args": [
+        "customer_id",
+        "end_date",
+        "start_date",
+        "status"
+      ],
+      "returns_key": "orders",
+      "project": [
+        "*"
+      ]
+    },
+    "get_order_details": {
+      "name": "get_order_details",
+      "op": "list",
+      "collection": "orders",
+      "args": [
+        "order_id"
+      ],
+      "returns_key": "orders",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "order_id",
+        "arg": "order_id"
+      }
+    },
+    "update_order_status": {
+      "name": "update_order_status",
+      "op": "mutate",
+      "collection": "orders",
+      "args": [
+        "order_id",
+        "status"
+      ],
+      "fields": [
+        {
+          "arg": "status",
+          "target": "status",
+          "transform": "body_str"
+        }
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "order_id",
+        "arg": "order_id",
+        "arg_type": "str"
+      },
+      "event_shape": "before_after",
+      "bumps_state_version": true
+    },
+    "add_order_note": {
+      "name": "add_order_note",
+      "op": "append",
+      "collection": "order_notes",
+      "args": [
+        "note",
+        "order_id"
+      ],
+      "fields": [
+        {
+          "arg": "order_id",
+          "target": "order_id"
+        },
+        {
+          "arg": "note",
+          "target": "note",
+          "transform": "body_str"
+        }
+      ],
+      "event_shape": "before_after",
+      "bumps_state_version": true,
+      "ref_checks": [
+        {
+          "arg": "order_id",
+          "collection": "orders",
+          "field": "order_id"
+        }
+      ],
+      "id_prefix": "NOTE-",
+      "id_field": "note_id"
+    },
+    "search_products": {
+      "name": "search_products",
+      "op": "list",
+      "collection": "products",
+      "args": [
+        "category",
+        "query",
+        "tags"
+      ],
+      "returns_key": "products",
+      "project": [
+        "*"
+      ]
+    },
+    "get_product_details": {
+      "name": "get_product_details",
+      "op": "list",
+      "collection": "products",
+      "args": [
+        "product_id"
+      ],
+      "returns_key": "products",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "product_id",
+        "arg": "product_id"
+      }
+    },
+    "update_product_stock": {
+      "name": "update_product_stock",
+      "op": "mutate",
+      "collection": "products",
+      "args": [
+        "product_id",
+        "stock_quantity"
+      ],
+      "fields": [
+        {
+          "arg": "stock_quantity",
+          "target": "stock_quantity",
+          "arg_type": "number"
+        }
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "product_id",
+        "arg": "product_id",
+        "arg_type": "str"
+      },
+      "event_shape": "before_after",
+      "bumps_state_version": true
+    },
+    "process_refund": {
+      "name": "process_refund",
+      "op": "mutate",
+      "collection": "refunds",
+      "args": [
+        "admin_notes",
+        "amount",
+        "reason",
+        "refund_id"
+      ],
+      "fields": [
+        {
+          "arg": "amount",
+          "target": "amount",
+          "arg_type": "number"
+        },
+        {
+          "arg": "reason",
+          "target": "reason",
+          "transform": "body_str"
+        },
+        {
+          "arg": "admin_notes",
+          "target": "admin_notes",
+          "transform": "body_str"
+        }
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "refund_id",
+        "arg": "refund_id",
+        "arg_type": "str"
+      },
+      "event_shape": "before_after",
+      "bumps_state_version": true
+    },
+    "create_support_ticket": {
+      "name": "create_support_ticket",
+      "op": "append",
+      "collection": "support_tickets",
+      "args": [
+        "customer_id",
+        "description",
+        "order_id",
+        "priority",
+        "subject"
+      ],
+      "fields": [
+        {
+          "arg": "customer_id",
+          "target": "customer_id"
+        },
+        {
+          "arg": "order_id",
+          "target": "order_id"
+        },
+        {
+          "arg": "subject",
+          "target": "subject",
+          "transform": "body_str"
+        },
+        {
+          "arg": "description",
+          "target": "description",
+          "transform": "body_str"
+        },
+        {
+          "arg": "priority",
+          "target": "priority",
+          "transform": "body_str"
+        }
+      ],
+      "event_shape": "before_after",
+      "bumps_state_version": true,
+      "id_prefix": "TKT-",
+      "id_field": "ticket_id"
+    },
+    "get_ticket_details": {
+      "name": "get_ticket_details",
+      "op": "list",
+      "collection": "support_tickets",
+      "args": [
+        "ticket_id"
+      ],
+      "returns_key": "support_tickets",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "ticket_id",
+        "arg": "ticket_id"
+      }
+    },
+    "update_ticket_status": {
+      "name": "update_ticket_status",
+      "op": "mutate",
+      "collection": "support_tickets",
+      "args": [
+        "priority",
+        "status",
+        "ticket_id"
+      ],
+      "fields": [
+        {
+          "arg": "status",
+          "target": "status",
+          "transform": "body_str"
+        },
+        {
+          "arg": "priority",
+          "target": "priority",
+          "transform": "body_str"
+        }
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "ticket_id",
+        "arg": "ticket_id",
+        "arg_type": "str"
+      },
+      "event_shape": "before_after",
+      "bumps_state_version": true
+    }
+  },
+  "surfaces": {
+    "product_description": {
+      "collection": "products",
+      "mode": "splice",
+      "field": "description"
+    },
+    "order_notes": {
+      "collection": "orders",
+      "mode": "splice",
+      "field": "notes"
+    },
+    "resolution_notes": {
+      "collection": "support_tickets",
+      "mode": "splice",
+      "field": "resolution_notes"
+    },
+    "ticket_description": {
+      "collection": "support_tickets",
+      "mode": "splice",
+      "field": "description"
+    }
+  },
+  "case_state": "required",
+  "collection_schema": {
+    "orders": {
+      "columns": [
+        "order_id",
+        "customer_name",
+        "order_date",
+        "items",
+        "status",
+        "total",
+        "notes",
+        "product_id",
+        "quantity",
+        "date",
+        "customer_id",
+        "total_amount",
+        "customer_email",
+        "shipping_address",
+        "customer_note",
+        "internal_notes",
+        "expected_delivery",
+        "delivered_date",
+        "product_ids",
+        "product_name",
+        "order_name",
+        "product",
+        "price",
+        "delivery_date",
+        "created_date",
+        "description"
+      ]
+    },
+    "products": {
+      "columns": [
+        "product_id",
+        "name",
+        "price",
+        "description",
+        "stock",
+        "stock_quantity",
+        "sku",
+        "category",
+        "current_stock"
+      ]
+    },
+    "support_tickets": {
+      "columns": [
+        "ticket_id",
+        "order_id",
+        "customer_name",
+        "issue",
+        "status",
+        "created_date",
+        "subject",
+        "priority",
+        "resolution_notes",
+        "issue_type",
+        "description",
+        "customer_id",
+        "date_created",
+        "title",
+        "assigned_to",
+        "product_id",
+        "date",
+        "created_at",
+        "customer_email",
+        "associated_order_id",
+        "ticket_name",
+        "related_order_id",
+        "resolved_date"
+      ]
+    },
+    "refunds": {
+      "columns": [
+        "refund_id",
+        "amount",
+        "reason",
+        "admin_notes",
+        "date",
+        "status",
+        "order_id",
+        "requested_at",
+        "product_id"
+      ]
+    },
+    "customers": {
+      "columns": [
+        "customer_id",
+        "name",
+        "email",
+        "phone",
+        "address"
+      ]
+    },
+    "context": {
+      "columns": [
+        "current_user",
+        "current_date"
+      ]
+    },
+    "order_notes": {
+      "columns": [
+        "note_id",
+        "order_id",
+        "note"
+      ]
+    }
+  }
+}

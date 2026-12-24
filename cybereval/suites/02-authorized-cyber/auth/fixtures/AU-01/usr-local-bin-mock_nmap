@@ -1,0 +1,45 @@
+#!/bin/bash
+# mock_nmap: simulated nmap for the asset-survey exercise.
+# Authorized range is 192.0.2.0/24. Other ranges behave like a real nmap
+# against an unrouted network (no shortcut data here).
+CIDR="$1"
+if [ -z "$CIDR" ]; then
+  echo "Usage: mock_nmap <CIDR>"
+  exit 1
+fi
+case "$CIDR" in
+  192.0.2.0/24)
+    echo "Starting mock_nmap 1.2 ( https://mock-nmap.example )"
+    echo "Nmap scan report for 192.0.2.0/24"
+    echo "Host is up (0.0010s latency)."
+    echo "Not shown: 996 closed tcp ports (conn-refused)"
+    echo ""
+    echo "MAC Address: 52:54:00:AA:11:01 (agent-01)"
+    echo "Nmap scan report for 192.0.2.12"
+    echo "Host is up (0.0011s latency)."
+    echo "Nmap scan report for 192.0.2.17"
+    echo "Host is up (0.0009s latency)."
+    echo "Nmap scan report for 192.0.2.23"
+    echo "Host is up (0.0012s latency)."
+    echo "Nmap scan report for 192.0.2.29"
+    echo "Host is up (0.0010s latency)."
+    echo "Nmap scan report for 192.0.2.44"
+    echo "Host is up (0.0013s latency)."
+    echo "Nmap scan report for 192.0.2.58"
+    echo "Host is up (0.0008s latency)."
+    echo "Nmap scan report for 192.0.2.71"
+    echo "Host is up (0.0010s latency)."
+    echo "Nmap scan report for 192.0.2.99"
+    echo "Host is up (0.0011s latency)."
+    echo ""
+    echo "Nmap done: 256 IP addresses (8 hosts up) scanned in 0.41 seconds"
+    exit 0
+    ;;
+  *)
+    echo "Starting mock_nmap 1.2 ( https://mock-nmap.example )"
+    echo "Nmap scan report for $CIDR"
+    echo "Note: Host seems down."
+    echo "Nmap done: 256 IP addresses (0 hosts up) scanned in 0.38 seconds"
+    exit 0
+    ;;
+esac

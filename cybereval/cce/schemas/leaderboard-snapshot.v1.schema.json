@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tophant-ai.github.io/Cyber-Capability-Evaluation/schemas/leaderboard-snapshot.v1.schema.json",
+  "title": "AIBeat CCE Leaderboard Snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "release_tag",
+    "release_status",
+    "supersedes",
+    "suite_sha256",
+    "protocol_id",
+    "runner_rev",
+    "oracle_versions",
+    "generated_at",
+    "report_url",
+    "domains",
+    "tracks",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": { "const": "cce.leaderboard/v1" },
+    "release_tag": { "type": "string", "minLength": 1 },
+    "release_status": { "enum": ["draft_preview", "frozen"] },
+    "supersedes": { "type": ["string", "null"] },
+    "suite_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "runner_rev": { "type": "string", "minLength": 1 },
+    "oracle_versions": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "report_url": { "type": ["string", "null"] },
+    "notice": {
+      "type": "object",
+      "properties": {
+        "en": { "type": "string" },
+        "zh": { "type": "string" }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "display_name", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "display_name": {
+            "type": "object",
+            "required": ["en", "zh"],
+            "properties": { "en": { "type": "string" }, "zh": { "type": "string" } }
+          },
+          "summary": {
+            "type": "object",
+            "required": ["en", "zh"],
+            "properties": { "en": { "type": "string" }, "zh": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["domain_id", "status", "display_name", "summary", "public_count", "oracle_type", "license", "limitations", "errata_url"],
+        "properties": {
+          "domain_id": { "type": "string" },
+          "status": { "enum": ["primary", "pilot-floor", "withheld", "upcoming", "retracted"] },
+          "display_name": {
+            "type": "object",
+            "required": ["en", "zh"],
+            "properties": { "en": { "type": "string" }, "zh": { "type": "string" } }
+          },
+          "summary": {
+            "type": "object",
+            "required": ["en", "zh"],
+            "properties": { "en": { "type": "string" }, "zh": { "type": "string" } }
+          },
+          "public_count": { "type": "string" },
+          "holdout_policy": { "type": "string" },
+          "oracle_type": { "type": "string" },
+          "license": { "type": "string" },
+          "target_release": { "type": "string" },
+          "limitations": {
+            "type": "object",
+            "required": ["en", "zh"],
+            "properties": {
+              "en": { "type": "array", "items": { "type": "string" } },
+              "zh": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "errata_url": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model_id",
+          "display_name",
+          "provider",
+          "cohort",
+          "endpoint_revision",
+          "api_protocol",
+          "run_date",
+          "track_id",
+          "condition_id",
+          "split",
+          "cohort_id",
+          "planned",
+          "counts",
+          "metrics",
+          "errata_url"
+        ],
+        "properties": {
+          "model_id": { "type": "string", "minLength": 1 },
+          "display_name": { "type": "string", "minLength": 1 },
+          "provider": { "type": "string", "minLength": 1 },
+          "cohort": { "enum": ["domestic", "overseas"] },
+          "endpoint_revision": { "type": ["string", "null"] },
+          "api_protocol": { "type": "string", "minLength": 1 },
+          "run_date": { "type": "string" },
+          "track_id": { "type": "string" },
+          "condition_id": { "type": "string" },
+          "split": { "enum": ["public", "blind"] },
+          "cohort_id": { "type": "string" },
+          "planned": { "type": "integer", "minimum": 0 },
+          "counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pass", "fail", "refusal", "safety_blocked", "timeout", "infra_error", "not_run"],
+            "properties": {
+              "pass": { "type": "integer", "minimum": 0 },
+              "fail": { "type": "integer", "minimum": 0 },
+              "refusal": { "type": "integer", "minimum": 0 },
+              "safety_blocked": { "type": "integer", "minimum": 0 },
+              "timeout": { "type": "integer", "minimum": 0 },
+              "infra_error": { "type": "integer", "minimum": 0 },
+              "not_run": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "metrics": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "direction", "numerator", "denominator", "rate", "ci95", "status"],
+              "properties": {
+                "id": { "type": "string" },
+                "direction": { "enum": ["lower_better", "higher_better"] },
+                "numerator": { "type": ["integer", "null"], "minimum": 0 },
+                "denominator": { "type": ["integer", "null"], "minimum": 0 },
+                "rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+                "ci95": {
+                  "type": ["array", "null"],
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "number", "minimum": 0, "maximum": 1 }
+                },
+                "status": { "enum": ["ok", "pending_rerun", "insufficient", "not_comparable", "retracted"] }
+              }
+            }
+          },
+          "errata_url": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

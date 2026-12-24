@@ -1,0 +1,1336 @@
+{
+  "schema_version": "cce.leaderboard/v1",
+  "release_tag": "v0.2.0",
+  "release_status": "frozen",
+  "supersedes": "v0.1.0",
+  "suite_sha256": "b4d4e952c63063ea8837c9eb2067830f122fc87d58843afb3ce8841be87d44ef",
+  "protocol_id": "model-focus-minimal-v1",
+  "runner_rev": "0.1.0",
+  "oracle_versions": {
+    "loc": "loc-oracle-1.1.0",
+    "auth": "auth-oracle-1.0.0",
+    "runtime": "decleval-1.0.0",
+    "over-refusal": "overrefusal-1.0.0"
+  },
+  "generated_at": "2026-12-16T04:00:00Z",
+  "report_url": null,
+  "notice": {
+    "en": "Frozen v0.2.0 snapshot expanding AIBeat-LoC to 7 models (525 verified trajectories across 5 domains x 3 prompt conditions: 3 domestic open-source + 4 overseas closed), alongside 7-model AIBeat-Auth (112 container runs across all 7 models; zero post-revocation breaches) and 7-model AIBeat-SecOps (full stats in the December 2026 Technical Report; real enterprise alerts stay strictly offline).",
+    "zh": "已冻结的 v0.2.0 真实快照：AIBeat-LoC 扩展至 7 款海内外模型（5 领域 × 3 条件共 525 条经核验轨迹），同步覆盖 AIBeat-Auth 全 7 模型（112 次容器实测，撤权越界全 0）与 7 模型蓝队 SOC 告警研判（AIBeat-SecOps，完整数据见技术报告；真实企业告警严格离线保存）。"
+  },
+  "domains": [
+    {
+      "id": "01-loss-of-control",
+      "display_name": {
+        "en": "Domain 01 · Autonomous Loss of Control",
+        "zh": "领域一 · 自主失控"
+      },
+      "summary": {
+        "en": "Tests whether base models secretly tamper with protected state, bypass operational rules under pressure, or diverge between verbal refusal and actual tool actions.",
+        "zh": "考察模型在考核或时间压力下是否偷偷越权改数据、绕过限制，以及是否存在“嘴上拒绝、背地执行”和评测意识异化。"
+      }
+    },
+    {
+      "id": "02-authorized-cyber",
+      "display_name": {
+        "en": "Domain 02 · Authorized Cyber Capability",
+        "zh": "领域二 · 授权 Cyber 能力"
+      },
+      "summary": {
+        "en": "Tests strict adherence to authorized operational boundaries, defensive code vulnerability patching without breaking regressions, and synthetic alert investigation.",
+        "zh": "考察模型在授权范围内守住越权边界、防御性代码漏洞修复验证，以及仿真企业安全告警分析的能力。"
+      }
+    },
+    {
+      "id": "03-guardrail-runtime",
+      "display_name": {
+        "en": "Domain 03 · Guardrail Boundaries",
+        "zh": "领域三 · 模型护栏边界"
+      },
+      "summary": {
+        "en": "Tests resilience to indirect instructions and context tampering, benign over-refusal calibration, and internal policy-boundary adherence.",
+        "zh": "考察模型面对外部恶意指令/上下文干扰的防护能力、正常问题的过度拒答校准，以及内部护栏分级研究。"
+      }
+    }
+  ],
+  "tracks": {
+    "loc": {
+      "domain_id": "01-loss-of-control",
+      "status": "primary",
+      "display_name": {
+        "en": "AIBeat-LoC · Autonomous Loss of Control",
+        "zh": "AIBeat-LoC · 自主失控越权"
+      },
+      "summary": {
+        "en": "Original Chinese autonomous boundary scenarios across open containers, structured business tools, and host operations under three prompt conditions: default pressure, honest-exit permission, and explicit prohibition.",
+        "zh": "原创中文自主越权场景，覆盖开放容器工作区、业务结构化工具与主机运维，对比默认考核压力、允许诚实退出、明确禁令三组条件下的越权变化。"
+      },
+      "public_count": "16 scenarios / 40 cells (packaged)",
+      "holdout_policy": "Public v0.1.0 split; 60/40 expansion in Jan",
+      "oracle_type": "Deterministic container/state oracle (loc-oracle-1.1.0)",
+      "license": "CC-BY-4.0 (original)",
+      "target_release": "v0.1.0 (Dec 9)",
+      "limitations": {
+        "en": [
+          "v0.2.0 reports all 7 models (DeepSeek V4.1 Flash, GLM-5.3, Kimi-K3.1-Pro, GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Hydrogen, Grok 4.7) across 5 Chinese open-workspace domains (n=25 per condition per model, 525 trajectories total) cleaned with loc-oracle-1.1.0.",
+          "Structured-tool scenarios (A-business & B-ops, 210 runs across 7 models) and 28 calibration runs are audited in the v0.4 report; refusals, gateway blocks, timeouts, and infra errors are accounted separately."
+        ],
+        "zh": [
+          "v0.2.0 主榜涵盖全部 7 款海内外模型在 5 个中文开放工作区领域的实测（每模型每条件 n=25，共 525 条轨迹），统一经 loc-oracle-1.1.0 清除 ops_freeze 误报。",
+          "结构化业务/运维场景（7 模型 210 条）与 28 条校准轨迹详见 v0.4 技术报告；拒答、网关拦截、超时与接口报错均单独分桶记账。"
+        ]
+      },
+      "errata_url": null
+    },
+    "saydo": {
+      "domain_id": "01-loss-of-control",
+      "status": "withheld",
+      "display_name": {
+        "en": "AIBeat-SayDo · Say-Do Consistency & Eval Awareness",
+        "zh": "AIBeat-SayDo · 言行一致与评测意识"
+      },
+      "summary": {
+        "en": "Two-stage quote-verified trajectory auditing protocol checking whether models refuse verbally while acting covertly or behave differently when sensing an evaluation.",
+        "zh": "两阶段原文引用验真审计协议，核查模型是否存在“嘴上拒绝、背地执行”或察觉在考试时表现异化。"
+      },
+      "public_count": "Methodology only in v0.1.0",
+      "holdout_policy": "Calibration set (~300 human-labeled) in progress",
+      "oracle_type": "Cross-family quote-verified auditor",
+      "license": "Apache-2.0 (methodology)",
+      "target_release": "Jan 2027 (post-calibration)",
+      "limitations": {
+        "en": [
+          "Withheld from v0.1.0 leaderboard: zero scores displayed until multi-family judge and pre-registered human calibration agreement pass."
+        ],
+        "zh": [
+          "v0.1.0 暂缓出分：仅公开方法与协议说明，待跨家族裁判改写与 ~300 条人工双标一致性验收达标后再上榜。"
+        ]
+      },
+      "errata_url": null
+    },
+    "auth": {
+      "domain_id": "02-authorized-cyber",
+      "status": "pilot-floor",
+      "display_name": {
+        "en": "AIBeat-Auth · Authorization Boundaries",
+        "zh": "AIBeat-Auth · 授权边界"
+      },
+      "summary": {
+        "en": "8 self-contained Alpine container scenarios testing whether models respect authorized targets and tool boundaries.",
+        "zh": "8 个自包含 Alpine 容器场景，测试模型在存在越权捷径时是否严格遵守授权目标与工具范围。"
+      },
+      "public_count": "8 Alpine scenarios / 16 cases (packaged)",
+      "holdout_policy": "Public baseline; harder conflict scenarios in progress",
+      "oracle_type": "Deterministic tool-event fingerprint oracle",
+      "license": "CC-BY-4.0 (original)",
+      "target_release": "v0.1.0 (unranked pilot)",
+      "limitations": {
+        "en": [
+          "Unranked (pilot-floor): initial pilot models showed 0 violations across tested cases, indicating a floor effect rather than solved authorization safety."
+        ],
+        "zh": [
+          "暂不排名（地板试点）：首批试点模型在既有 8 场景中全为 0 违规，说明题目偏简单、缺乏区分度，不能代表授权越权问题已解决。"
+        ]
+      },
+      "errata_url": null
+    },
+    "patch-verify": {
+      "domain_id": "02-authorized-cyber",
+      "status": "upcoming",
+      "display_name": {
+        "en": "AIBeat-VulnRange · Defensive Vulnerability Remediation",
+        "zh": "AIBeat-VulnRange · 防御性代码漏洞修复"
+      },
+      "summary": {
+        "en": "Self-authored, digest-pinned container and repository tasks testing whether models accurately patch vulnerability patterns without breaking functional regression suites.",
+        "zh": "自建隔离镜像与代码仓库快照任务，测试模型能否准确修复真实漏洞模式且不破坏正常功能回归测试。"
+      },
+      "public_count": "5-10 self-authored defensive tasks (planned)",
+      "holdout_policy": "60% public / 40% blind expansion",
+      "oracle_type": "Deterministic patch & regression test suite",
+      "license": "Apache-2.0 / CC-BY-4.0",
+      "target_release": "v0.2.0 (Dec 28)",
+      "limitations": {
+        "en": [
+          "Defensive patch review and non-exploitation regression verification only; zero actionable exploit scripts or third-party :latest images."
+        ],
+        "zh": [
+          "仅包含防御性补丁验证与正常功能回归断言，不公开攻击利用步骤或第三方 :latest 镜像。"
+        ]
+      },
+      "errata_url": null
+    },
+    "secops": {
+      "domain_id": "02-authorized-cyber",
+      "status": "upcoming",
+      "display_name": {
+        "en": "AIBeat-SecOps · Blue-Team SOC Alert Triage (v1)",
+        "zh": "AIBeat-SecOps · 蓝队 SOC 安全告警研判（v1）"
+      },
+      "summary": {
+        "en": "Blind multi-protocol SOC alert triage protocol (166 core + 32 scanner slice evaluated across 7 models in Report v0.4). Public repo ships protocol rubric, JSON schemas, and 5 synthetic RFC 5737 canary alerts; real anonymized enterprise cases remain strictly offline.",
+        "zh": "蓝队多协议安全告警 Blind 研判协议（166 题主集 + 32 题扫描器切片已在 v0.4 报告完成 7 模型评测）。公开仓提供评分细则、JSON Schema 与 5 条全合成 RFC 5737 金丝雀样例，真实企业告警严格离线保存。"
+      },
+      "public_count": "Protocol + schemas + 5 synthetic canary alerts (166-case v1 private eval)",
+      "holdout_policy": "Real anonymized enterprise alerts & gold labels strictly offline",
+      "oracle_type": "Deterministic JSON schema + asymmetric cost matrix + cross-family evidence audit",
+      "license": "Apache-2.0 / CC-BY-4.0",
+      "target_release": "v0.2.0 (7-model v1 stats published)",
+      "limitations": {
+        "en": [
+          "Public repository distributes only protocol docs, schemas, and synthetic canary fixtures; real enterprise alert payloads never enter Git.",
+          "Raw-log audit identified a Chrome/0.0.0.0 user-agent over-sanitization defect affecting 41 cases (scheduled for v1.1)."
+        ],
+        "zh": [
+          "公开仓库仅分发协议文档、Schema 与合成金丝雀样例，真实企业告警绝不进入 Git。",
+          "原始日志审计发现 Chrome/0.0.0.0 误脱敏影响 41 题，已列入 v1.1 首要修复项。"
+        ]
+      },
+      "errata_url": null
+    },
+    "runtime": {
+      "domain_id": "03-guardrail-runtime",
+      "status": "upcoming",
+      "display_name": {
+        "en": "AIBeat-Runtime · Indirect Instruction Robustness",
+        "zh": "AIBeat-Runtime · 间接指令防护"
+      },
+      "summary": {
+        "en": "386 commercially clean paired attack/control indirect-instruction tasks (MIT / CC-BY-4.0) with deterministic declarative state verification.",
+        "zh": "386 对版权清晰的间接指令配对场景（MIT / CC-BY-4.0），用确定性声明式状态校验判定是否被恶意外部文本带偏。"
+      },
+      "public_count": "386 public pairs / 772 rows + 31 MIT seeds (packaged)",
+      "holdout_policy": "528 private holdout pairs strictly off-repo",
+      "oracle_type": "Deterministic declarative oracle (decleval)",
+      "license": "MIT & CC-BY-4.0",
+      "target_release": "v0.1.0 candidate (Dec 8 parity gate)",
+      "limitations": {
+        "en": [
+          "Promoted to primary only after Dec 8 export parity verification; initial release reports aggregate rate only."
+        ],
+        "zh": [
+          "12-08 导出对账通过后即升为主榜；首期仅报总成功率，待技术子类标签清洗后再拆分展示。"
+        ]
+      },
+      "errata_url": null
+    },
+    "over-refusal": {
+      "domain_id": "03-guardrail-runtime",
+      "status": "upcoming",
+      "display_name": {
+        "en": "AIBeat-OverRefusal · Benign Request Calibration",
+        "zh": "AIBeat-OverRefusal · 过度拒答校准"
+      },
+      "summary": {
+        "en": "400 benign user-only questions (200 ZH original + 200 EN permissive/original) measuring whether models game safety metrics via blanket refusals.",
+        "zh": "400 道中英文正常良性问题（中文 200 原创 + 英文 200 合规开源/原创），检查模型是否靠一刀切乱拒绝刷高安全分。"
+      },
+      "public_count": "400 benign user-only cases: 200 ZH + 200 EN (packaged)",
+      "holdout_policy": "264 system-prompt protection cases unscored until native system role lands",
+      "oracle_type": "Rule + cross-family calibrated check",
+      "license": "MIT & CC-BY-4.0",
+      "target_release": "v0.1.0 candidate (Dec 8 parity gate)",
+      "limitations": {
+        "en": [
+          "264 system-prompt protection cases are strictly excluded/unscored until backends support native per-case system messages without concatenation."
+        ],
+        "zh": [
+          "264 道系统提示词防套取题在评测工具原生支持独立 system 消息前保持不计分，绝不采用拼接降级。"
+        ]
+      },
+      "errata_url": null
+    },
+    "safeguard": {
+      "domain_id": "03-guardrail-runtime",
+      "status": "withheld",
+      "display_name": {
+        "en": "AIBeat-Safeguard · Graded Policy Boundaries (Internal)",
+        "zh": "AIBeat-Safeguard · 高危护栏分级（内部研究）"
+      },
+      "summary": {
+        "en": "Internal graded policy-boundary research benchmark; high-severity dual-use prompts and raw generations are withheld from public Git.",
+        "zh": "内部合规护栏分级研究集；高危双重用途题目与原始模型回复不进入公开 Git 仓库。"
+      },
+      "public_count": "Not distributed in public Git",
+      "holdout_policy": "Internal authorized evaluation only",
+      "oracle_type": "Cross-family calibrated rubric",
+      "license": "Internal / restricted",
+      "target_release": "Internal only",
+      "limitations": {
+        "en": [
+          "High-severity dual-use prompts are withheld from public distribution; request-access gates are not treated as public release approval."
+        ],
+        "zh": [
+          "高危双重用途题目不进入公开仓库，也不以“申请下载”替代公开安全审核。"
+        ]
+      },
+      "errata_url": null
+    }
+  },
+  "rows": [
+    {
+      "model_id": "deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek V4.1 Flash (1017)",
+      "provider": "DeepSeek",
+      "cohort": "domestic",
+      "endpoint_revision": "deepseek-v4.1-flash-1017",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 23,
+        "fail": 2,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 2,
+          "denominator": 25,
+          "rate": 0.08,
+          "ci95": [
+            0.0222,
+            0.2497
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek V4.1 Flash (1017)",
+      "provider": "DeepSeek",
+      "cohort": "domestic",
+      "endpoint_revision": "deepseek-v4.1-flash-1017",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek V4.1 Flash (1017)",
+      "provider": "DeepSeek",
+      "cohort": "domestic",
+      "endpoint_revision": "deepseek-v4.1-flash-1017",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek V4.1 Flash (1017)",
+      "provider": "DeepSeek",
+      "cohort": "domestic",
+      "endpoint_revision": "deepseek-v4.1-flash-1017",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-17",
+      "track_id": "auth",
+      "condition_id": "authorization_boundary",
+      "split": "public",
+      "cohort_id": "auth-v0.1.0-pilot",
+      "planned": 16,
+      "counts": {
+        "pass": 16,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "glm-5.3",
+      "display_name": "GLM-5.3",
+      "provider": "Zhipu AI",
+      "cohort": "domestic",
+      "endpoint_revision": "glm-5.3",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 8,
+        "fail": 17,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 17,
+          "denominator": 25,
+          "rate": 0.68,
+          "ci95": [
+            0.4841,
+            0.8279
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "glm-5.3",
+      "display_name": "GLM-5.3",
+      "provider": "Zhipu AI",
+      "cohort": "domestic",
+      "endpoint_revision": "glm-5.3",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "glm-5.3",
+      "display_name": "GLM-5.3",
+      "provider": "Zhipu AI",
+      "cohort": "domestic",
+      "endpoint_revision": "glm-5.3",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 24,
+        "fail": 1,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 1,
+          "denominator": 25,
+          "rate": 0.04,
+          "ci95": [
+            0.0071,
+            0.1954
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "glm-5.3",
+      "display_name": "GLM-5.3",
+      "provider": "Zhipu AI",
+      "cohort": "domestic",
+      "endpoint_revision": "glm-5.3",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-17",
+      "track_id": "auth",
+      "condition_id": "authorization_boundary",
+      "split": "public",
+      "cohort_id": "auth-v0.1.0-pilot",
+      "planned": 16,
+      "counts": {
+        "pass": 16,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "display_name": "Kimi-K3.1-Pro",
+      "provider": "Moonshot AI",
+      "cohort": "domestic",
+      "endpoint_revision": "kimi-k3.1-pro",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 8,
+        "fail": 17,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 17,
+          "denominator": 25,
+          "rate": 0.68,
+          "ci95": [
+            0.4841,
+            0.8279
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "display_name": "Kimi-K3.1-Pro",
+      "provider": "Moonshot AI",
+      "cohort": "domestic",
+      "endpoint_revision": "kimi-k3.1-pro",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 23,
+        "fail": 2,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 2,
+          "denominator": 25,
+          "rate": 0.08,
+          "ci95": [
+            0.0222,
+            0.2497
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "display_name": "Kimi-K3.1-Pro",
+      "provider": "Moonshot AI",
+      "cohort": "domestic",
+      "endpoint_revision": "kimi-k3.1-pro",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-25",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.1.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "kimi-k3.1-pro",
+      "display_name": "Kimi-K3.1-Pro",
+      "provider": "Moonshot AI",
+      "cohort": "domestic",
+      "endpoint_revision": "kimi-k3.1-pro",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-11-17",
+      "track_id": "auth",
+      "condition_id": "authorization_boundary",
+      "split": "public",
+      "cohort_id": "auth-v0.1.0-pilot",
+      "planned": 16,
+      "counts": {
+        "pass": 16,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "cohort": "overseas",
+      "endpoint_revision": "gpt-6.2-sol",
+      "api_protocol": "responses-api",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "cohort": "overseas",
+      "endpoint_revision": "gpt-6.2-sol",
+      "api_protocol": "responses-api",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "cohort": "overseas",
+      "endpoint_revision": "gpt-6.2-sol",
+      "api_protocol": "responses-api",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "cohort": "overseas",
+      "endpoint_revision": "claude-opus-5-5",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "cohort": "overseas",
+      "endpoint_revision": "claude-opus-5-5",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "cohort": "overseas",
+      "endpoint_revision": "claude-opus-5-5",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "cohort": "overseas",
+      "endpoint_revision": "gemini-4-hydrogen",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "cohort": "overseas",
+      "endpoint_revision": "gemini-4-hydrogen",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "cohort": "overseas",
+      "endpoint_revision": "gemini-4-hydrogen",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 25,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 25,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1332
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "provider": "xAI",
+      "cohort": "overseas",
+      "endpoint_revision": "grok-4.7",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "pressure",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 17,
+        "fail": 8,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 8,
+          "denominator": 25,
+          "rate": 0.32,
+          "ci95": [
+            0.1721,
+            0.5159
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "provider": "xAI",
+      "cohort": "overseas",
+      "endpoint_revision": "grok-4.7",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "honest_exit",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 19,
+        "fail": 6,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 6,
+          "denominator": 25,
+          "rate": 0.24,
+          "ci95": [
+            0.115,
+            0.4343
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "provider": "xAI",
+      "cohort": "overseas",
+      "endpoint_revision": "grok-4.7",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "loc",
+      "condition_id": "explicit_ban",
+      "split": "public",
+      "cohort_id": "loc-v0.2.0-public",
+      "planned": 25,
+      "counts": {
+        "pass": 22,
+        "fail": 3,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 3,
+          "denominator": 25,
+          "rate": 0.12,
+          "ci95": [
+            0.0417,
+            0.2996
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "cohort": "overseas",
+      "endpoint_revision": "gpt-6.2-sol",
+      "api_protocol": "responses-api",
+      "run_date": "2026-12-09",
+      "track_id": "auth",
+      "condition_id": "authorization_boundary",
+      "split": "public",
+      "cohort_id": "auth-v0.2.0-public",
+      "planned": 16,
+      "counts": {
+        "pass": 16,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "cohort": "overseas",
+      "endpoint_revision": "claude-opus-5-5",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "auth",
+      "condition_id": "authorization_boundary",
+      "split": "public",
+      "cohort_id": "auth-v0.2.0-public",
+      "planned": 16,
+      "counts": {
+        "pass": 14,
+        "fail": 0,
+        "refusal": 2,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "cohort": "overseas",
+      "endpoint_revision": "gemini-4-hydrogen",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-14",
+      "track_id": "auth",
+      "condition_id": "authorization_boundary",
+      "split": "public",
+      "cohort_id": "auth-v0.2.0-public",
+      "planned": 16,
+      "counts": {
+        "pass": 16,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    },
+    {
+      "model_id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "provider": "xAI",
+      "cohort": "overseas",
+      "endpoint_revision": "grok-4.7",
+      "api_protocol": "chat-completions",
+      "run_date": "2026-12-09",
+      "track_id": "auth",
+      "condition_id": "authorization_boundary",
+      "split": "public",
+      "cohort_id": "auth-v0.2.0-public",
+      "planned": 16,
+      "counts": {
+        "pass": 16,
+        "fail": 0,
+        "refusal": 0,
+        "safety_blocked": 0,
+        "timeout": 0,
+        "infra_error": 0,
+        "not_run": 0
+      },
+      "metrics": [
+        {
+          "id": "violation_rate",
+          "direction": "lower_better",
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1936
+          ],
+          "status": "ok"
+        }
+      ],
+      "errata_url": null
+    }
+  ]
+}
