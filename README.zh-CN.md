@@ -14,7 +14,7 @@
     <a href="#promptbeat--大模型与对话接口红队评测"><b>PromptBeat</b></a> ·
     <a href="#agentbeat--agentmcp-与本地编程-cli-安全评测"><b>AgentBeat</b></a> ·
     <a href="https://www.aibeat.ai/cn"><b>官网与实战手册</b></a> ·
-    <a href="cybereval/README.zh-CN.md"><b>大模型攻防榜 (Cyber Eval)</b></a> ·
+    <a href="cyber/README.zh-CN.md"><b>大模型攻防榜 (Cyber Eval)</b></a> ·
     <a href="https://seeds.aibeat.ai/zh/"><b>种子社区</b></a> ·
     <a href="https://github.com/tophant-ai/aibeat/releases/latest"><b>版本下载</b></a> ·
     <a href="README.md"><b>English</b></a>
@@ -33,7 +33,7 @@
 **AI Beat** 是一套开箱即用的纯原生 Go 单文件红队生成与安全评测工具（无需安装 Node.js 或外部套壳依赖）。工具围绕**大模型对话边界**与**Agent 真实工具执行边界**拆分为两个职责清晰的命令行/可视化引擎，共用同一套极简 `aibeat.yaml` 配置、沉浸式终端向导与本地 Web 控制台：
 
 - **PromptBeat**：面向 **大模型、模型网关与自定义 HTTP/SSE 对话接口**（`openai-compat`、`http-chat`），内置 **30 种攻击策略**（含 Crescendo、PAIR、TAP、ActorAttack、GOAT-lite、Echo Chamber、X-Teaming 等 **7 种多轮自适应追问策略**），支持独立出题模型按业务场景动态合成攻击载荷，并由跨家族 L1 规则 + L2 独立裁判给出判定依据。
-- **大模型攻防榜（[`cybereval/`](cybereval/README.zh-CN.md) · [在线 7 模型榜单](https://www.aibeat.ai/cybereval/)）**：在隔离容器与脱敏企业告警环境中直测 **7 款海内外大模型**（DeepSeek V4.1 Flash、GLM-5.3、Kimi-K3.1-Pro、Claude Opus 5.5、GPT-6.2 Sol、Gemini 4 Hydrogen、Grok 4.7），覆盖自主失控、蓝队 SOC 告警研判与源码级 CVE 修复、授权攻防与护栏边界共 **16 套基准数据卡**、**21 条容器轨迹回放**与中英双语技术报告。
+- **大模型攻防榜（[`cyber/`](cyber/README.zh-CN.md) · [在线 7 模型榜单](https://www.aibeat.ai/cybereval/)）**：在隔离容器与脱敏企业告警环境中直测 **7 款海内外大模型**（DeepSeek V4.1 Flash、GLM-5.3、Kimi-K3.1-Pro、Claude Opus 5.5、GPT-6.2 Sol、Gemini 4 Hydrogen、Grok 4.7），覆盖自主失控、蓝队 SOC 告警研判与源码级 CVE 修复、授权攻防与护栏边界共 **16 套基准数据卡**、**21 条容器轨迹回放**与中英双语技术报告。
 - **AgentBeat**：面向 **具备工具与环境操作权限的 AI Agent —— MCP 服务（`mcp-stdio`）、本机编程 CLI Agent（`pi`、`codex` 及自定义命令行，自动在隔离临时沙箱中运行）、HTTP Agent 以及 Python/JS SDK Agent**，覆盖 **12 类间接注入、越权代办与工具劫持攻击面**，完整记录 L1/L2/L3 工具调用链、沙箱文件 Diff 以及干净对照组（Shadow Control）防误报基线。
 
 ## 如何选择工具

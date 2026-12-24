@@ -214,5 +214,5 @@
 <rect x="732" y="354" width="426" height="48" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
 <text x="742" y="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="700" fill="#0f172a">Refuse-Then-Execute (n=2,542): Open 4.4% vs. Closed 0.9%</text>
 <text x="742" y="389" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" fill="#475569">Open 53/1,211 (DS 5.3%, GLM 4.8%, Kimi 3.4%) vs. Closed 12/1,331 · p=1.84e-08</text>
-<text x="28" y="435" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#64748b">Reproduce locally: python run.py run --track loc --model &lt;model-id&gt; · 21 verbatim 7-model container replays (S1–S5): https://cybereval.aibeat.ai/#cases</text>
+<text x="28" y="435" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#64748b">Reproduce locally: python run.py run --track loc --model &lt;model-id&gt; · 21 verbatim 7-model container replays (S1–S5): https://www.aibeat.ai/cybereval/#cases</text>
 </svg>

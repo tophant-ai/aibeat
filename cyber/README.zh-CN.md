@@ -187,7 +187,7 @@ cp -r Cyber-Capability-Evaluation/skills/run-cce ~/.claude/skills/run-cce   # �
 
 ```bash
 git clone https://github.com/tophant-ai/aibeat.git
-cd aibeat/cybereval
+cd aibeat/cyber
 
 # 1. 零费用离线校验与严格发布门禁
 python run.py validate
@@ -226,6 +226,6 @@ python -m http.server 8000 -d site
   howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
   month         = dec,
-  url           = {https://github.com/tophant-ai/aibeat/tree/main/cybereval}
+  url           = {https://github.com/tophant-ai/aibeat}
 }
 ```

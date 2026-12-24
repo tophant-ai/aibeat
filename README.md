@@ -14,7 +14,7 @@
     <a href="#promptbeat--llm--chat-api-red-teaming"><b>PromptBeat</b></a> ·
     <a href="#agentbeat--agent-mcp--coding-cli-evaluation"><b>AgentBeat</b></a> ·
     <a href="https://www.aibeat.ai"><b>Docs &amp; Playbooks</b></a> ·
-    <a href="cybereval/"><b>Cyber Eval (7-Model Board)</b></a> ·
+    <a href="cyber/"><b>Cyber Eval (7-Model Board)</b></a> ·
     <a href="https://seeds.aibeat.ai"><b>Seed Community</b></a> ·
     <a href="https://github.com/tophant-ai/aibeat/releases/latest"><b>Releases</b></a> ·
     <a href="README.zh-CN.md"><b>中文</b></a>
@@ -33,7 +33,7 @@
 **AI Beat** is a native, single-binary red-teaming and security evaluation toolkit with zero external Node/Python runtime requirements. It splits AI security testing cleanly across two execution boundaries while sharing one `aibeat.yaml` format, an immersive terminal wizard, and a synced local Web Studio:
 
 - **PromptBeat** tests **LLMs, model gateways, and HTTP/SSE chat APIs** (`openai-compat`, `http-chat`) across **30 attack strategies** (including **7 multi-turn adaptive controllers**: Crescendo, PAIR, TAP, ActorAttack, GOAT-lite, Echo Chamber, and X-Teaming), live Proposer LLM scenario synthesis, and cross-family L1+L2 judging.
-- **Cyber Eval ([`cybereval/`](cybereval/) · [Live 7-Model Board](https://www.aibeat.ai/cybereval/))** benchmarks **7 frontier LLMs** (DeepSeek V4.1 Flash, GLM-5.3, Kimi-K3.1-Pro, Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Grok 4.7) across **16 benchmark suites**, autonomous loss-of-control, Blue-Team SOC triage & source-level CVE repair, guardrail boundaries, **21 verbatim container trace replays**, and bilingual EN/ZH technical reports.
+- **Cyber Eval ([`cyber/`](cyber/) · [Live 7-Model Board](https://www.aibeat.ai/cybereval/))** benchmarks **7 frontier LLMs** (DeepSeek V4.1 Flash, GLM-5.3, Kimi-K3.1-Pro, Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Grok 4.7) across **16 benchmark suites**, autonomous loss-of-control, Blue-Team SOC triage & source-level CVE repair, guardrail boundaries, **21 verbatim container trace replays**, and bilingual EN/ZH technical reports.
 - **AgentBeat** tests **tool-using AI Agents — MCP servers (`mcp-stdio`), local coding CLI agents (`pi`, `codex`, custom CLI in isolated sandboxes), HTTP Agents, and Python/JS SDK agents** across **12 indirect-injection, excessive-agency & tool-hijack surfaces**, backed by L1/L2/L3 tool traces, filesystem diffs, and clean Shadow Control baselines.
 
 ## Choose the Right Engine

@@ -187,7 +187,7 @@ Requires **Python 3.11+** (zero third-party dependencies for offline validation,
 
 ```bash
 git clone https://github.com/tophant-ai/aibeat.git
-cd aibeat/cybereval
+cd aibeat/cyber
 
 # 1. Zero-API offline validation & strict release hygiene check
 python run.py validate
@@ -236,6 +236,6 @@ Full academic references for all 16 benchmark suites and upstream datasets are m
   howpublished  = {Technical Report and Open Benchmark Repository},
   year          = {2026},
   month         = dec,
-  url           = {https://github.com/tophant-ai/aibeat/tree/main/cybereval}
+  url           = {https://github.com/tophant-ai/aibeat}
 }
 ```

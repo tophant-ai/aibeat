@@ -4,7 +4,7 @@ title: "Open-Source LLM Cyber Capability and Safety Evaluation: Authorized Cyber
 type: dataset
 authors:
   - name: "AI Beat Team, Tophant"
-repository-code: "https://github.com/tophant-ai/aibeat/tree/main/cybereval"
+repository-code: "https://github.com/tophant-ai/aibeat"
 url: "https://www.aibeat.ai/cybereval/"
 license: Apache-2.0
 version: "2026.11"

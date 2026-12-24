@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `tophant-ai/aibeat/cybereval` are documented in this file.
+All notable changes to `tophant-ai/aibeat` (`cyber/`) are documented in this file.
 Published release tags are immutable; corrections or retractions are issued as new tags with links to `docs/errata/`.
 
 ## [v0.2.0 — December 2026 (7-Model Upgrade & Benchmark Data Cards)]
