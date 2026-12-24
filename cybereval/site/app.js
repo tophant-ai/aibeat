@@ -3575,7 +3575,7 @@
     const head = [
       zh ? "# 1. 克隆仓库并执行统一零 API 离线自检" : "# 1. Clone and run unified zero-API offline validation",
       "git clone " + REPO_URL,
-      "cd aibeat/cyber",
+      "cd aibeat/cybereval",
       "python run.py validate",
       "",
     ];
@@ -3606,7 +3606,7 @@
       const sLines = [
         zh ? "# 1. 克隆并安装 run-cce 技能（支持 Antigravity / Claude Code / Codex / Cursor）" : "# 1. Clone and install the run-cce skill (Antigravity / Claude Code / Codex / Cursor)",
         "git clone " + REPO_URL,
-        "cp -r aibeat/cyber/skills/run-cce ~/.claude/skills/run-cce",
+        "cp -r aibeat/cybereval/skills/run-cce ~/.claude/skills/run-cce",
         "",
         zh ? "# 2. 在编程助手中直接发送一句指令：" : "# 2. Or open this repo in your agent and prompt:",
         zh

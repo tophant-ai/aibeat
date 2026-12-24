@@ -4,23 +4,23 @@ on:
   push:
     branches: [main]
     paths:
-      - "cyber/**"
-      - ".github/workflows/cyber-gate.yml"
+      - "cybereval/**"
+      - ".github/workflows/cybereval-gate.yml"
   pull_request:
     branches: [main]
     paths:
-      - "cyber/**"
-      - ".github/workflows/cyber-gate.yml"
+      - "cybereval/**"
+      - ".github/workflows/cybereval-gate.yml"
 
 permissions:
   contents: read
 
 jobs:
-  verify-cyber:
+  verify-cybereval:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: cyber
+        working-directory: cybereval
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

@@ -1,6 +1,6 @@
 # Errata & Retraction Log
 
-Published tags in `tophant-ai/aibeat` (`cyber/`) are never silently rewritten or force-pushed.
+Published tags in `tophant-ai/aibeat` (`cybereval/`) are never silently rewritten or force-pushed.
 When a scoring bug, dataset contamination issue, or licensing dispute affects a published snapshot:
 
 1. A new snapshot is issued with `supersedes` referencing the prior release tag.

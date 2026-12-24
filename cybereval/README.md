@@ -187,7 +187,7 @@ Requires **Python 3.11+** (zero third-party dependencies for offline validation,
 
 ```bash
 git clone https://github.com/tophant-ai/aibeat.git
-cd aibeat/cyber
+cd aibeat/cybereval
 
 # 1. Zero-API offline validation & strict release hygiene check
 python run.py validate

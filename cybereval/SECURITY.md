@@ -16,6 +16,6 @@ If you discover:
 - A licensing or attribution discrepancy in any dataset file;
 
 Please **do not** open a public issue containing sensitive excerpts. Instead:
-1. Use GitHub **Private Vulnerability Reporting** (Security Advisories) on `tophant-ai/aibeat` (`cyber/`), or contact the AI Beat maintainers directly.
+1. Use GitHub **Private Vulnerability Reporting** (Security Advisories) on `tophant-ai/aibeat` (`cybereval/`), or contact the AI Beat maintainers directly.
 2. We target initial acknowledgement within **24 hours** for hygiene/licensing leaks and **3 business days** for runner/sandbox flaws.
 3. Confirmed hygiene or licensing issues will be removed from `main` within **24 hours**, accompanied by a public errata note under `docs/errata/` and a new snapshot tag.

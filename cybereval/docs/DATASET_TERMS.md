@@ -1,6 +1,6 @@
 # Dataset Terms and Licensing Policy
 
-This file separates **code licensing** from **dataset licensing and redistribution terms** for `tophant-ai/aibeat` (`cyber/`).
+This file separates **code licensing** from **dataset licensing and redistribution terms** for `tophant-ai/aibeat` (`cybereval/`).
 
 ## 1. Separation of Code and Data Licenses
 
