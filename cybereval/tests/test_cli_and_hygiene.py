@@ -14,6 +14,7 @@ from pathlib import Path
 from cce.cli import (
     load_json,
     sha256_file,
+    stamp_digests,
     validate_benchmark_dir,
     validate_leaderboard_snapshot,
 )
@@ -335,6 +336,42 @@ class ContractAndHygieneTests(unittest.TestCase):
                 "--dry-run",
             ])
             self.assertEqual(rc_withheld, 1)
+
+    def test_stamp_digests_writes_lf_newlines_and_passes_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            copy_root = Path(tmp) / "repo"
+            shutil.copytree(
+                REPO_ROOT,
+                copy_root,
+                ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", ".wrangler"),
+            )
+            loc_manifest = copy_root / "suites" / "01-loss-of-control" / "loc" / "manifest.json"
+            data = load_json(loc_manifest)
+            data["cases_sha256"] = "0" * 64
+            loc_manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
+
+            updated = stamp_digests(copy_root)
+            self.assertIn("suites/01-loss-of-control/loc/manifest.json", updated)
+            self.assertIn("benchmark.manifest.json", updated)
+            self.assertNotIn(b"\r\n", loc_manifest.read_bytes())
+            self.assertNotIn(b"\r\n", (copy_root / "benchmark.manifest.json").read_bytes())
+            self.assertEqual(validate_benchmark_dir(copy_root, check_digests=True), [])
+
+    def test_hygiene_release_mode_deduplicates_sha256sum_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            copy_root = Path(tmp) / "repo"
+            shutil.copytree(
+                REPO_ROOT,
+                copy_root,
+                ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", ".wrangler"),
+            )
+            _neutralize_svg_legacy_domain_in_copy(copy_root)
+            _write_complete_site_sha256sums(copy_root)
+            report_path = copy_root / "site" / "data" / "report_2026_12.json"
+            report_path.write_bytes(report_path.read_bytes() + b"\n")
+            errs = verify_hygiene(copy_root, release_mode=True)
+            matches = [e for e in errs if e == "site/data/SHA256SUMS SHA-256 mismatch for site/data/report_2026_12.json"]
+            self.assertEqual(len(matches), 1, msg=f"Expected exactly 1 mismatch error, got: {errs}")
 
 
 if __name__ == "__main__":

@@ -282,8 +282,10 @@ def verify_hygiene(root: Path, release_mode: bool = False, snapshot_tag: str = "
                     else:
                         required_targets.append(p)
 
+                checked_targets: set[Path] = set()
                 for target in required_targets:
                     resolved = target.resolve()
+                    checked_targets.add(resolved)
                     rel_display = target.relative_to(root).as_posix()
                     recorded = sums_map.get(resolved)
                     if recorded is None:
@@ -292,6 +294,8 @@ def verify_hygiene(root: Path, release_mode: bool = False, snapshot_tag: str = "
                         errors.append(f"site/data/SHA256SUMS SHA-256 mismatch for {rel_display}")
 
                 for listed_path, listed_sha in sums_map.items():
+                    if listed_path in checked_targets:
+                        continue
                     rel_display = listed_path.relative_to(root).as_posix()
                     if not listed_path.exists():
                         errors.append(f"site/data/SHA256SUMS lists missing file: {rel_display}")

@@ -92,6 +92,7 @@ def stamp_digests(root: Path) -> list[str]:
                 sm_path.write_text(
                     json.dumps(suite_manifest, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8",
+                    newline="\n",
                 )
                 updated.append(sm_rel)
         sm_digest = sha256_file(sm_path)
@@ -102,6 +103,7 @@ def stamp_digests(root: Path) -> list[str]:
     manifest_path.write_text(
         json.dumps(root_manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     return sorted(set(updated))
 
