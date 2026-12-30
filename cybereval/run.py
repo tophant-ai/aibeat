@@ -23,5 +23,14 @@ if str(ROOT) not in sys.path:
 
 from cce.cli import main
 
+
+def _normalize_argv(argv: list[str]) -> list[str]:
+    if argv and argv[0] == "hygiene" and not any(
+        a == "--benchmark-dir" or a.startswith("--benchmark-dir=") for a in argv[1:]
+    ):
+        return ["hygiene", "--benchmark-dir", str(ROOT), *argv[1:]]
+    return argv
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(_normalize_argv(sys.argv[1:])))

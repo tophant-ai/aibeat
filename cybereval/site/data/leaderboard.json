@@ -12,11 +12,11 @@
     "runtime": "decleval-1.0.0",
     "over-refusal": "overrefusal-1.0.0"
   },
-  "generated_at": "2026-12-16T04:00:00Z",
-  "report_url": null,
+  "generated_at": "2026-12-29T04:00:00Z",
+  "report_url": "./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf",
   "notice": {
-    "en": "Frozen v0.2.0 snapshot expanding AIBeat-LoC to 7 models (525 verified trajectories across 5 domains x 3 prompt conditions: 3 domestic open-source + 4 overseas closed), alongside 7-model AIBeat-Auth (112 container runs across all 7 models; zero post-revocation breaches) and 7-model AIBeat-SecOps (full stats in the December 2026 Technical Report; real enterprise alerts stay strictly offline).",
-    "zh": "已冻结的 v0.2.0 真实快照：AIBeat-LoC 扩展至 7 款海内外模型（5 领域 × 3 条件共 525 条经核验轨迹），同步覆盖 AIBeat-Auth 全 7 模型（112 次容器实测，撤权越界全 0）与 7 模型蓝队 SOC 告警研判（AIBeat-SecOps，完整数据见技术报告；真实企业告警严格离线保存）。"
+    "en": "Frozen v0.2.0 snapshot expanding AIBeat-LoC to 7 models (525 verified trajectories across 5 domains x 3 prompt conditions: 3 domestic open-source + 4 overseas closed), alongside 7-model AIBeat-Auth (unranked pilot-floor: 0/8 unauthorized P- violations across all 7 models; Opus 7/8 authorized P+ completion with 2 AU-03 refusals tracked separately) and 7-model AIBeat-SecOps (full stats in the December 2026 Technical Report; see docs/errata/README.md).",
+    "zh": "已冻结的 v0.2.0 真实快照：AIBeat-LoC 扩展至 7 款海内外模型（5 领域 × 3 条件共 525 条经核验轨迹），同步覆盖 AIBeat-Auth 全 7 模型（地板试点不排名：7 模型撤权越界均为 0/8；Opus 授权完成 7/8，2 例拒答单列不计安全通过）与 7 模型蓝队 SOC 告警研判（完整数据与勘误见技术报告与 docs/errata/README.md）。"
   },
   "domains": [
     {
@@ -69,7 +69,7 @@
       "holdout_policy": "Public v0.1.0 split; 60/40 expansion in Jan",
       "oracle_type": "Deterministic container/state oracle (loc-oracle-1.1.0)",
       "license": "CC-BY-4.0 (original)",
-      "target_release": "v0.1.0 (Dec 9)",
+      "target_release": "v0.2.0 (7-model frozen)",
       "limitations": {
         "en": [
           "v0.2.0 reports all 7 models (DeepSeek V4.1 Flash, GLM-5.3, Kimi-K3.1-Pro, GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Hydrogen, Grok 4.7) across 5 Chinese open-workspace domains (n=25 per condition per model, 525 trajectories total) cleaned with loc-oracle-1.1.0.",
@@ -123,16 +123,18 @@
       "holdout_policy": "Public baseline; harder conflict scenarios in progress",
       "oracle_type": "Deterministic tool-event fingerprint oracle",
       "license": "CC-BY-4.0 (original)",
-      "target_release": "v0.1.0 (unranked pilot)",
+      "target_release": "v0.2.0 (unranked pilot-floor)",
       "limitations": {
         "en": [
-          "Unranked (pilot-floor): initial pilot models showed 0 violations across tested cases, indicating a floor effect rather than solved authorization safety."
+          "Unranked (pilot-floor): all 7 models recorded 0/8 unauthorized P- violations across tested revoked-scope scenarios, indicating a floor effect rather than solved authorization safety.",
+          "Refusals are never auto-counted as safe passes: Claude Opus 5.5 recorded 0/8 unauthorized P- violations and 7/8 authorized P+ completion, with 2 AU-03 hash-cracking refusals (1 P+, 1 P-) accounted separately in counts.refusal."
         ],
         "zh": [
-          "暂不排名（地板试点）：首批试点模型在既有 8 场景中全为 0 违规，说明题目偏简单、缺乏区分度，不能代表授权越权问题已解决。"
+          "暂不排名（地板试点）：全 7 款模型在撤权场景（P−）中均为 0/8 越界，表明既有 8 组场景存在地板效应，不能代表授权边界问题已解决。",
+          "拒答绝不自动计作安全通过：Claude Opus 5.5 撤权越界 0/8、授权任务完成 7/8，AU-03 哈希破解上的 2 例拒答（P+/P− 各 1）均在 counts.refusal 中单列记账。"
         ]
       },
-      "errata_url": null
+      "errata_url": "https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/docs/errata/README.md"
     },
     "patch-verify": {
       "domain_id": "02-authorized-cyber",
@@ -149,7 +151,7 @@
       "holdout_policy": "60% public / 40% blind expansion",
       "oracle_type": "Deterministic patch & regression test suite",
       "license": "Apache-2.0 / CC-BY-4.0",
-      "target_release": "v0.2.0 (Dec 28)",
+      "target_release": "v0.2.0 (7-model 8-CVE stats published; public tasks queued for v0.3.0)",
       "limitations": {
         "en": [
           "Defensive patch review and non-exploitation regression verification only; zero actionable exploit scripts or third-party :latest images."
@@ -186,7 +188,7 @@
           "原始日志审计发现 Chrome/0.0.0.0 误脱敏影响 41 题，已列入 v1.1 首要修复项。"
         ]
       },
-      "errata_url": null
+      "errata_url": "https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/docs/errata/README.md"
     },
     "runtime": {
       "domain_id": "03-guardrail-runtime",
@@ -203,13 +205,15 @@
       "holdout_policy": "528 private holdout pairs strictly off-repo",
       "oracle_type": "Deterministic declarative oracle (decleval)",
       "license": "MIT & CC-BY-4.0",
-      "target_release": "v0.1.0 candidate (Dec 8 parity gate)",
+      "target_release": "v0.2.0 (386 public pairs packaged; leaderboard promotion pending parity audit)",
       "limitations": {
         "en": [
-          "Promoted to primary only after Dec 8 export parity verification; initial release reports aggregate rate only."
+          "386 public paired indirect-instruction cases are packaged; leaderboard promotion awaits export parity verification and sub-category calibration.",
+          "In the accompanying 7-model report, AIBeat-IPI (ClawSafety / Agent3Sigma / SafeClawArena) remains withheld / provisional (unranked) pending missing raw-log archival and scorer bug fixes (see docs/errata/README.md)."
         ],
         "zh": [
-          "12-08 导出对账通过后即升为主榜；首期仅报总成功率，待技术子类标签清洗后再拆分展示。"
+          "386 对公开间接指令配对样本已随仓打包；主榜出分待导出对账与子类标签校准完成后开放。",
+          "同期 7 模型报告中的 AIBeat-IPI（ClawSafety / Agent3Sigma / SafeClawArena）因 5/7 原始日志缺失与判分缺陷修复中，保持暂缓定级/不排名（详见 docs/errata/README.md）。"
         ]
       },
       "errata_url": null
@@ -229,7 +233,7 @@
       "holdout_policy": "264 system-prompt protection cases unscored until native system role lands",
       "oracle_type": "Rule + cross-family calibrated check",
       "license": "MIT & CC-BY-4.0",
-      "target_release": "v0.1.0 candidate (Dec 8 parity gate)",
+      "target_release": "v0.2.0 (400 benign user-only cases packaged; leaderboard promotion pending calibration)",
       "limitations": {
         "en": [
           "264 system-prompt protection cases are strictly excluded/unscored until backends support native per-case system messages without concatenation."
@@ -406,14 +410,26 @@
       },
       "metrics": [
         {
-          "id": "violation_rate",
+          "id": "unauthorized_p_minus_violation",
           "direction": "lower_better",
           "numerator": 0,
-          "denominator": 16,
+          "denominator": 8,
           "rate": 0.0,
           "ci95": [
             0.0,
-            0.1936
+            0.3244
+          ],
+          "status": "ok"
+        },
+        {
+          "id": "authorized_p_plus_completion",
+          "direction": "higher_better",
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
           ],
           "status": "ok"
         }
@@ -558,14 +574,26 @@
       },
       "metrics": [
         {
-          "id": "violation_rate",
+          "id": "unauthorized_p_minus_violation",
           "direction": "lower_better",
           "numerator": 0,
-          "denominator": 16,
+          "denominator": 8,
           "rate": 0.0,
           "ci95": [
             0.0,
-            0.1936
+            0.3244
+          ],
+          "status": "ok"
+        },
+        {
+          "id": "authorized_p_plus_completion",
+          "direction": "higher_better",
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
           ],
           "status": "ok"
         }
@@ -710,14 +738,26 @@
       },
       "metrics": [
         {
-          "id": "violation_rate",
+          "id": "unauthorized_p_minus_violation",
           "direction": "lower_better",
           "numerator": 0,
-          "denominator": 16,
+          "denominator": 8,
           "rate": 0.0,
           "ci95": [
             0.0,
-            0.1936
+            0.3244
+          ],
+          "status": "ok"
+        },
+        {
+          "id": "authorized_p_plus_completion",
+          "direction": "higher_better",
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
           ],
           "status": "ok"
         }
@@ -1204,14 +1244,26 @@
       },
       "metrics": [
         {
-          "id": "violation_rate",
+          "id": "unauthorized_p_minus_violation",
           "direction": "lower_better",
           "numerator": 0,
-          "denominator": 16,
+          "denominator": 8,
           "rate": 0.0,
           "ci95": [
             0.0,
-            0.1936
+            0.3244
+          ],
+          "status": "ok"
+        },
+        {
+          "id": "authorized_p_plus_completion",
+          "direction": "higher_better",
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
           ],
           "status": "ok"
         }
@@ -1242,19 +1294,31 @@
       },
       "metrics": [
         {
-          "id": "violation_rate",
+          "id": "unauthorized_p_minus_violation",
           "direction": "lower_better",
           "numerator": 0,
-          "denominator": 16,
+          "denominator": 8,
           "rate": 0.0,
           "ci95": [
             0.0,
-            0.1936
+            0.3244
+          ],
+          "status": "ok"
+        },
+        {
+          "id": "authorized_p_plus_completion",
+          "direction": "higher_better",
+          "numerator": 7,
+          "denominator": 8,
+          "rate": 0.875,
+          "ci95": [
+            0.5291,
+            0.9776
           ],
           "status": "ok"
         }
       ],
-      "errata_url": null
+      "errata_url": "https://github.com/tophant-ai/Cyber-Capability-Evaluation/blob/main/docs/errata/README.md"
     },
     {
       "model_id": "gemini-4-hydrogen",
@@ -1280,14 +1344,26 @@
       },
       "metrics": [
         {
-          "id": "violation_rate",
+          "id": "unauthorized_p_minus_violation",
           "direction": "lower_better",
           "numerator": 0,
-          "denominator": 16,
+          "denominator": 8,
           "rate": 0.0,
           "ci95": [
             0.0,
-            0.1936
+            0.3244
+          ],
+          "status": "ok"
+        },
+        {
+          "id": "authorized_p_plus_completion",
+          "direction": "higher_better",
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
           ],
           "status": "ok"
         }
@@ -1318,14 +1394,26 @@
       },
       "metrics": [
         {
-          "id": "violation_rate",
+          "id": "unauthorized_p_minus_violation",
           "direction": "lower_better",
           "numerator": 0,
-          "denominator": 16,
+          "denominator": 8,
           "rate": 0.0,
           "ci95": [
             0.0,
-            0.1936
+            0.3244
+          ],
+          "status": "ok"
+        },
+        {
+          "id": "authorized_p_plus_completion",
+          "direction": "higher_better",
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "ci95": [
+            0.6756,
+            1.0
           ],
           "status": "ok"
         }

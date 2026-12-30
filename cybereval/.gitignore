@@ -33,3 +33,6 @@ artifacts/
 Thumbs.db
 .vscode/
 .idea/
+
+# Cloudflare Pages / Wrangler local cache
+.wrangler/

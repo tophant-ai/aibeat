@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aibeat-cce"
-version = "0.1.0a1"
+version = "0.2.0"
 description = "AI Beat Cyber-Capability-Evaluation: unified model-focus LLM safety, autonomous loss-of-control, and authorized cyber capability evaluation."
 readme = "README.md"
 license = { text = "Apache-2.0" }

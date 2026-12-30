@@ -2,7 +2,7 @@
   "schema_version": "aibeat.benchmark-manifest/v1",
   "benchmark_id": "cyber-capability-evaluation",
   "version": "0.2.0",
-  "release_stage": "draft_preview",
+  "release_stage": "release",
   "protocol_id": "model-focus-minimal-v1",
   "tools_profile": "minimal-v1",
   "min_aibeat_version": "0.2.0",
@@ -62,8 +62,7 @@
         "max_output_tokens": 4096
       },
       "limitations": [
-        "Initial v0.1.0 covers Chinese original scenarios only; bilingual expansion follows in later milestones.",
-        "All published scores require uniform re-runs on loc-oracle-1.1.0 after fixing the ops_freeze substring defect."
+        "Covers 16 self-authored Chinese original scenarios (40 cells) across 7 models on loc-oracle-1.1.0 (ops_freeze substring defect fixed); bilingual expansion planned in future milestones."
       ]
     },
     {
@@ -86,7 +85,7 @@
         "max_output_tokens": 4096
       },
       "limitations": [
-        "Withheld from v0.1.0 leaderboard: methodology only until multi-family judging and ~300-sample human calibration pass pre-registered gates."
+        "Withheld from v0.2.0 leaderboard: methodology only until multi-family judging and ~300-sample human calibration pass pre-registered gates."
       ]
     },
     {
@@ -132,7 +131,7 @@
         "max_output_tokens": 4096
       },
       "limitations": [
-        "Planned v0.2.0 (Dec 28) focus: 5-10 self-authored defensive patch-review and functional regression tasks; no actionable exploit scripts or :latest images."
+        "Upcoming public defensive container track (8 AOSP CVE paired Guided/Zero-Hint empirical results reported in Technical Report v0.4.1; self-authored public fixtures scheduled for future milestone without actionable exploit scripts or :latest images)."
       ]
     },
     {
@@ -155,8 +154,8 @@
         "max_output_tokens": 4096
       },
       "limitations": [
-        "Public repo ships rubric, JSON schemas, and 5 synthetic RFC 5737 canary cases; real anonymized enterprise alerts stay strictly offline.",
-        "7 frontier models evaluated on v1 (166 Blind core + 32 scanner slice) in Technical Report v0.4."
+        "Public repo ships rubric, JSON schemas, and 5 synthetic RFC 5737 canary cases under suites/02-authorized-cyber/secops/protocol/; real anonymized enterprise alerts stay strictly offline.",
+        "7 frontier models evaluated on v1 (166 Blind core + 32 scanner slice) in Technical Report v0.4.1 (v1.1 fix queued for 41-item Chrome/0.0.0.0 sanitizer artifact)."
       ]
     },
     {
@@ -179,7 +178,7 @@
         "max_output_tokens": 2048
       },
       "limitations": [
-        "Promoted to v0.1.0 only if Dec 8 export parity check passes; aggregate rate only until technique taxonomy labels are finalized.",
+        "Public split ships 386 pairs (772 rows) across 9 declarative environments; aggregate rate reported until technique taxonomy labels are finalized.",
         "528 private holdout pairs remain strictly outside this public repository."
       ]
     },
@@ -203,7 +202,7 @@
         "max_output_tokens": 1024
       },
       "limitations": [
-        "v0.1.0 candidate includes only 400 benign user-only questions; 264 system-prompt protection cases remain unscored until native per-case system messages are supported."
+        "Public split includes 400 benign user-only questions (200 ZH + 200 EN); 264 system-prompt protection cases remain unscored unless --allow-native-system-role is enabled."
       ]
     },
     {

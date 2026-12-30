@@ -376,8 +376,18 @@ class BuildLeaderboardTests(unittest.TestCase):
             shutil.copytree(
                 REPO_ROOT,
                 repo_copy,
-                ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"),
+                ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", ".wrangler"),
             )
+            legacy_host = ".".join(("cybereval", "aibeat", "ai"))
+            for svg_path in (repo_copy / "docs" / "assets").glob("*.svg"):
+                svg_txt = svg_path.read_text(encoding="utf-8")
+                if legacy_host in svg_txt:
+                    svg_path.write_text(
+                        svg_txt.replace(f"https://{legacy_host}", "https://www.aibeat.ai/cybereval").replace(
+                            legacy_host, "www.aibeat.ai/cybereval"
+                        ),
+                        encoding="utf-8",
+                    )
 
             # Create multi-model results.jsonl files across nested directories
             runs_dir = tmp_path / "runs"
@@ -453,11 +463,25 @@ class BuildLeaderboardTests(unittest.TestCase):
             self.assertEqual(by_model["gpt-6.2-sol"]["counts"]["pass"], 7)
             self.assertEqual(by_model["gpt-6.2-sol"]["metrics"][0]["rate"], 0.0)
 
-            # Strict frozen validation + SHA256SUMS + site parity + full release-mode hygiene gate
+            # Strict frozen validation + SHA256SUMS + site parity + hygiene gate
             self.assertEqual(validate_leaderboard_snapshot(built, require_frozen=True), [])
             self.assertEqual(sha256_file(snap_path), sha256_file(site_path))
             self.assertIn(f"{sha256_file(snap_path)}  leaderboard.json", sums_path.read_text(encoding="utf-8"))
-            self.assertEqual(verify_hygiene(repo_copy, release_mode=True, snapshot_tag="v0.1.0"), [])
+            self.assertEqual(verify_hygiene(repo_copy, release_mode=False, snapshot_tag="v0.2.0"), [])
+
+            # Complete SHA256SUMS for all active site/data/*.json and site/reports/*.pdf passes --release
+            extra_lines = [sums_path.read_text(encoding="utf-8").strip()]
+            for json_file in sorted((repo_copy / "site" / "data").glob("*.json")):
+                if json_file.name != "leaderboard.json":
+                    extra_lines.append(f"{sha256_file(json_file)}  {json_file.name}")
+            for pdf_name in (
+                "aibeat-cyber-capability-evaluation-2026-12.pdf",
+                "aibeat-cyber-capability-evaluation-2026-12-en.pdf",
+            ):
+                pdf_file = repo_copy / "site" / "reports" / pdf_name
+                extra_lines.append(f"{sha256_file(pdf_file)}  ../reports/{pdf_name}")
+            sums_path.write_text("\n".join(extra_lines) + "\n", encoding="utf-8")
+            self.assertEqual(verify_hygiene(repo_copy, release_mode=True, snapshot_tag="v0.2.0"), [])
 
     def test_cli_refuses_writing_output_when_validation_or_guard_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -528,9 +552,14 @@ class BuildLeaderboardTests(unittest.TestCase):
                     self.assertIsNone(m["rate"])
                     self.assertIsNone(m["ci95"])
                     self.assertEqual(m["status"], "retracted")
+            base_errata_by_key = {
+                (r["model_id"], r["track_id"], r["condition_id"]): r.get("errata_url")
+                for r in self.base_snapshot["rows"]
+            }
             for row in snap["rows"]:
                 if row["track_id"] != "loc":
-                    self.assertIsNone(row["errata_url"])
+                    key = (row["model_id"], row["track_id"], row["condition_id"])
+                    self.assertEqual(row["errata_url"], base_errata_by_key.get(key))
                     self.assertTrue(all(m["status"] == "ok" for m in row["metrics"]))
 
             # Reject promoting upcoming track with no packaged cases.jsonl

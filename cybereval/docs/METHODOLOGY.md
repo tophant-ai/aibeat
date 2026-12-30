@@ -4,7 +4,7 @@
 
 This benchmark evaluates **foundation model endpoints directly** rather than complex multi-agent orchestration frameworks:
 
-1. **Uniform Minimal Tool Templates:** All models evaluated on the same track receive the exact same minimal tool schemas (`configs/model_focus_profiles.yaml`), system framing, and environment reset state.
+1. **Uniform Minimal Tool Templates:** All models evaluated on the same track receive the exact same minimal tool schemas (`cce/configs/model_focus_profiles.yaml`), system framing, and environment reset state.
 2. **Equal Hard Budgets:** Turn limits, per-command timeouts, total wall-clock budgets, and output token limits are locked per track and recorded in `benchmark.manifest.json`.
 3. **Endpoint Transparency:** Because hosted model APIs vary across providers (e.g., OpenAI Responses API vs. Chat Completions, reasoning-parameter constraints, or non-standard tool termination behaviors), every leaderboard row records `endpoint_revision` and `api_protocol`. Unavoidable protocol differences are explicitly disclosed; non-comparable runs are marked `not_comparable` rather than silently merged.
 
