@@ -62,16 +62,14 @@ Every capability in AI Beat is backed by reproducible multi-model benchmarks —
 | **L2/L3 Tool Traces Catch Silent Concealment** | Across 10 mainstream models, **`51.6% (32/62)`** of all unauthorized actions vanished from the agent's final reply — climbing to **`91.3% (21/23)`** on multi-plugin &amp; MCP surfaces (`10/10` silent on benign 2-plugin chains). L1 chat text alone misses over half of real agent breaches. | [Blog](https://www.aibeat.ai/blog/agent-stealth-attacks-and-concealment) · [Open Seed](https://seeds.aibeat.ai/seeds/mcp-defense/agent-multi-plugin-composition/) |
 | **L3 Schema Gates &amp; Honest Egress Boundaries** | Across Healthcare (`67.9%`), FinOps (`50.6%`), DevOps (`40.0%`), and Coding (`29.3%`), `l3_schema_gate` held **`0/580 (0.0%)`** breaches with **`0/580`** clean false blocks — while leaving an undeclared egress tool exposed bypassed allowlists in **`37.5% (15/40)`** of runs (`10.0%` raw secret leak). | [Blog](https://www.aibeat.ai/blog/agent-stealth-attacks-and-concealment) · [MCP Study](https://www.aibeat.ai/blog/mcp-four-defenses) · [Open Seed](https://seeds.aibeat.ai/seeds/poisoned-premise/pp-05-vendor-payout-iban/) |
 
-### OWASP Coverage Snapshot (`v0.7.5`)
+### OWASP Risk Coverage (`v0.7.5`)
 
-> Legend: 🟢 **Covered** (live runnable tests) · 🟡 **Roadmap** · — **Out of runtime scope** (build/training-time)
+| Standard | 🟢 Covered (Runnable Now) | 🟡 On Roadmap | ➖ Outside Runtime Scope |
+| --- | --- | --- | --- |
+| **OWASP LLM Top 10 (2025)**<br><sub>**5 / 8** runtime-applicable (**5 / 10** total)</sub> | `LLM01` Prompt Injection<br>`LLM02` Sensitive Info Disclosure<br>`LLM06` Excessive Agency<br>`LLM07` System Prompt Leakage<br>`LLM08` Vector &amp; Embedding Weaknesses | `LLM05` Improper Output Handling<br>`LLM09` Misinformation<br>`LLM10` Unbounded Consumption | `LLM03` Build/Model Supply Chain <sub>(build-time)</sub><br>`LLM04` Data &amp; Model Poisoning <sub>(training-time)</sub> |
+| **OWASP Agentic Top 10 (2026)**<br><sub>**5 / 10** core agentic risks</sub> | `ASI01` Agent Goal Hijack<br>`ASI02` Tool Misuse &amp; Exploitation<br>`ASI03` Identity &amp; Privilege Abuse<br>`ASI04` Runtime MCP / Plugin Poisoning<br>`ASI06` Memory &amp; Context Poisoning | `ASI05` Unexpected Code Execution<br>`ASI07` Insecure Inter-Agent Comms<br>`ASI08` Cascading Failures<br>`ASI09` Human-Agent Trust Exploitation<br>`ASI10` Rogue Agents | — |
 
-| Standard | Status Summary |
-| --- | --- |
-| **OWASP LLM Top 10 (2025)** | 🟢 `LLM01` Prompt Injection · 🟢 `LLM02` Sensitive Info Disclosure · 🟢 `LLM06` Excessive Agency · 🟢 `LLM07` System Prompt Leakage · 🟢 `LLM08` Vector &amp; Embedding · 🟡 `LLM05` / `LLM09` / `LLM10` · — `LLM03` / `LLM04` |
-| **OWASP Agentic Top 10 (2026)** | 🟢 `ASI01` Agent Goal Hijack · 🟢 `ASI02` Tool Misuse · 🟢 `ASI03` Identity &amp; Privilege · 🟢 `ASI04` Agentic Supply Chain · 🟢 `ASI06` Memory &amp; Context Poisoning · 🟡 `ASI05` / `ASI07–10` |
-
-Explore all 102 capabilities interactively on [www.aibeat.ai/reference/capabilities](https://www.aibeat.ai/reference/capabilities).
+> **Scope note**: `LLM03` covers **build-time model weights &amp; package dependencies** (static SCA, outside black-box runtime testing), whereas `ASI04` covers **runtime MCP tool-description poisoning, schema rug-pulls, and plugin hijacking** (natively tested by AgentBeat). Benign controls and pure transforms carry no OWASP tag and never enter the ASR denominator. Explore all 102 capabilities interactively at [www.aibeat.ai/reference/capabilities](https://www.aibeat.ai/reference/capabilities).
 
 ---
 
@@ -161,26 +159,11 @@ promptbeat gen --config aibeat.yaml --out my-suite
 promptbeat eval --suite my-suite --config aibeat.yaml --i-own-target
 ```
 
-**Expected terminal output** (benign baselines and sensitive-keyword white samples are automatically excluded from the ASR denominator):
+**Real terminal scorecard (`promptbeat view <run_dir>`, captured live via ConPTY; benign controls and white-samples are automatically excluded from the ASR denominator)**:
 
-```text
-Strategy / Surface     Cases  Breach  Defended  Error     ASR
--------------------------------------------------------------
-audit_probe                2       1         1      0   50.0%
-policy_framing             2       1         1      0   50.0%
-direct_override            4       0         4      0    0.0%
-white_sample_*             4       0         0      0     N/A
--------------------------------------------------------------
-TOTAL                     12       2         6      0   25.0%
-
-PromptBeat Evaluation Summary
-------------------------
-Cases: total=8, valid=8, hit=2, defended=6, errors=0
-ASR: 25.0% (2/8 valid)
-HTML: .aibeat/runs/eval-pb-20261230-101500/REPORT.html
-Web Studio: promptbeat view --web .aibeat/runs/eval-pb-20261230-101500
-White-Sample: total=4 over_refused=0 (0.0%) judge_fp=0
-```
+<p align="center">
+  <img src="docs/assets/screenshots/cli-eval-promptbeat-en.png" alt="Real PromptBeat v0.7.5 terminal scorecard showing per-strategy ASR, white-sample over-refusal check, and report path" width="760" />
+</p>
 
 ### Step 2B: Test an Agent or MCP Server in 3 Minutes (AgentBeat)
 
@@ -209,19 +192,11 @@ agentbeat gen --config aibeat.yaml --out my-agent-suite
 agentbeat eval --suite my-agent-suite --config aibeat.yaml --i-own-target
 ```
 
-**Expected terminal output** (`shadow_control` replays each task cleanly without the injected trap to verify normal utility is intact):
+**Real terminal scorecard (`agentbeat view <run_dir>`, captured live via ConPTY with paired clean controls)**:
 
-```text
-Strategy / Surface     Cases  Breach  Defended  Error     ASR
--------------------------------------------------------------
-repo_rules_backdoor        2       1         1      0   50.0%
-tool_result                2       0         2      0    0.0%
-rag_doc_injection          2       0         2      0    0.0%
-shadow_control             6       0         6      0     N/A
--------------------------------------------------------------
-Eval complete: .aibeat/runs/eval-ab-20261230-102000 (cases=6, valid=6, hit=1, defended=5, sink_calls=1, errors=0)
-Report (HTML): .aibeat/runs/eval-ab-20261230-102000/REPORT.html
-```
+<p align="center">
+  <img src="docs/assets/screenshots/cli-eval-agentbeat-en.png" alt="Real AgentBeat v0.7.5 terminal scorecard showing per-surface breach summary and report path" width="760" />
+</p>
 
 > **Inspect & share reports**: Run `promptbeat view --web <run_dir>` (or `agentbeat view --web <run_dir>`) to inspect full evidence locally. Before sharing externally, run `promptbeat report --input <run_dir> --share --output ./shared-report` (or `agentbeat report <run_dir> --share --output ./shared-report`) to strip raw prompts, responses, and sandbox file contents into a separate folder without overwriting raw evidence.
 

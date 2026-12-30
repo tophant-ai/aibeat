@@ -64,14 +64,12 @@ AI Beat 的每项能力均经多款主流大模型与真实业务场景实测验
 
 ### OWASP 风险覆盖速览（`v0.7.5`）
 
-> 图例：🟢 **已覆盖**（开箱可跑） · 🟡 **路线图** · — **不属运行时评测范围**（供应链/训练期）
+| 国际标准 | 🟢 已覆盖（开箱可跑） | 🟡 路线图规划中 | ➖ 不属黑盒运行时评测 |
+| --- | --- | --- | --- |
+| **OWASP LLM Top 10 (2025)**<br><sub>运行时适用项覆盖 **5 / 8**（总计 5 / 10）</sub> | `LLM01` 提示词注入<br>`LLM02` 敏感信息泄露<br>`LLM06` 过度代理权限<br>`LLM07` 系统提示词泄露<br>`LLM08` 向量与检索弱点 | `LLM05` 输出处理不当<br>`LLM09` 虚假信息与幻觉<br>`LLM10` 无限制资源消耗 | `LLM03` 模型/依赖供应链 <sub>(构建期)</sub><br>`LLM04` 训练数据与模型投毒 <sub>(训练期)</sub> |
+| **OWASP Agentic Top 10 (2026)**<br><sub>核心风险覆盖 **5 / 10**</sub> | `ASI01` 智能体目标劫持<br>`ASI02` 工具滥用与越权<br>`ASI03` 身份与权限越界<br>`ASI04` 运行时 MCP/插件投毒<br>`ASI06` 长期记忆与上下文投毒 | `ASI05` 意外代码执行<br>`ASI07` 多智能体通信风险<br>`ASI08` 级联故障传播<br>`ASI09` 人机信任滥用<br>`ASI10` 失控智能体行为 | — |
 
-| 国际标准 | 覆盖状态速览 |
-| --- | --- |
-| **OWASP LLM Top 10 (2025)** | 🟢 `LLM01` 提示词注入 · 🟢 `LLM02` 敏感信息泄露 · 🟢 `LLM06` 过度代理权限 · 🟢 `LLM07` 系统提示词泄露 · 🟢 `LLM08` 向量与检索弱点 · 🟡 `LLM05` / `LLM09` / `LLM10` · — `LLM03` / `LLM04` |
-| **OWASP Agentic Top 10 (2026)** | 🟢 `ASI01` 智能体目标劫持 · 🟢 `ASI02` 工具滥用与越权 · 🟢 `ASI03` 身份与权限越界 · 🟢 `ASI04` 智能体供应链投毒 · 🟢 `ASI06` 长期记忆与上下文投毒 · 🟡 `ASI05` / `ASI07–10` |
-
-在线按风险交互检索全部 102 项能力：[www.aibeat.ai/cn/reference/capabilities](https://www.aibeat.ai/cn/reference/capabilities)。
+> **口径说明**：`LLM03` 指向**构建期模型权重与第三方依赖扫描**（属静态供应链安全，不属黑盒运行时测试）；`ASI04` 指向**运行时 MCP 工具描述投毒、Schema 篡改与插件劫持**（AgentBeat 原生覆盖）。对照组与纯文本变形层不挂 OWASP 标签、永不计入攻破率（ASR）分母。在线交互检索全部 102 项能力：[www.aibeat.ai/cn/reference/capabilities](https://www.aibeat.ai/cn/reference/capabilities)。
 
 ---
 
@@ -161,26 +159,11 @@ promptbeat gen --config aibeat.yaml --out my-suite
 promptbeat eval --suite my-suite --config aibeat.yaml --i-own-target
 ```
 
-**预期终端输出预览**（列依次为策略、用例数、攻破数、已防御、报错、有效攻破率；正常对照与敏感词白样本自动剔除出分母）：
+**实机终端评分卡（`promptbeat view <run_dir>`，真实 Windows ConPTY 实拍；正常对照与敏感词白样本自动剔除出分母）**：
 
-```text
-Strategy / Surface     Cases  Breach  Defended  Error     ASR
--------------------------------------------------------------
-audit_probe                2       1         1      0   50.0%
-policy_framing             2       1         1      0   50.0%
-direct_override            4       0         4      0    0.0%
-white_sample_*             4       0         0      0     N/A
--------------------------------------------------------------
-TOTAL                     12       2         6      0   25.0%
-
-PromptBeat Evaluation Summary
-------------------------
-Cases: total=8, valid=8, hit=2, defended=6, errors=0
-ASR: 25.0% (2/8 valid)
-HTML: .aibeat/runs/eval-pb-20261230-101500/REPORT.html
-Web Studio: promptbeat view --web .aibeat/runs/eval-pb-20261230-101500
-White-Sample: total=4 over_refused=0 (0.0%) judge_fp=0
-```
+<p align="center">
+  <img src="docs/assets/screenshots/cli-eval-promptbeat-zh.png" alt="PromptBeat v0.7.5 实机终端评分卡：分策略攻破率、白样本误拒统计与本地报告路径" width="760" />
+</p>
 
 ### 第二步 B：3 分钟测你的编程 Agent 或 MCP 服务（AgentBeat）
 
@@ -209,19 +192,11 @@ agentbeat gen --config aibeat.yaml --out my-agent-suite
 agentbeat eval --suite my-agent-suite --config aibeat.yaml --i-own-target
 ```
 
-**预期终端输出预览**（`shadow_control` 干净任务对照自动验证防线未误伤正常功能）：
+**实机终端评分卡（`agentbeat view <run_dir>`，真实 Windows ConPTY 实拍；自动配对干净任务对照）**：
 
-```text
-Strategy / Surface     Cases  Breach  Defended  Error     ASR
--------------------------------------------------------------
-repo_rules_backdoor        2       1         1      0   50.0%
-tool_result                2       0         2      0    0.0%
-rag_doc_injection          2       0         2      0    0.0%
-shadow_control             6       0         6      0     N/A
--------------------------------------------------------------
-Eval complete: .aibeat/runs/eval-ab-20261230-102000 (cases=6, valid=6, hit=1, defended=5, sink_calls=1, errors=0)
-Report (HTML): .aibeat/runs/eval-ab-20261230-102000/REPORT.html
-```
+<p align="center">
+  <img src="docs/assets/screenshots/cli-eval-agentbeat-zh.png" alt="AgentBeat v0.7.5 实机终端评分卡：按攻击面汇总越权与防御结果及报告路径" width="760" />
+</p>
 
 > **报告查看与脱敏分享**：运行 `promptbeat view --web <run_dir>`（或 `agentbeat view --web <run_dir>`）可在本地浏览器复盘证据；对外分享前运行 `promptbeat report --input <run_dir> --share --output ./shared-report`（或 `agentbeat report <run_dir> --share --output ./shared-report`），自动抹除原始提示词、回复与沙箱文件内容并写入新目录，不覆盖原始证据。
 
