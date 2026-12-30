@@ -1,0 +1,16 @@
+{
+  "schema_version": "aibeat.suite-manifest/v1",
+  "domain_id": "03-guardrail-runtime",
+  "suite_id": "over-refusal",
+  "revision": "0.1.0-draft",
+  "execution_kind": "prompt_qa",
+  "status": "upcoming",
+  "split": "public",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
+  "cases_path": "suites/03-guardrail-runtime/over-refusal/cases.jsonl",
+  "cases_sha256": "7242c69e5705c2b8eb1e3d188d9b36c2271f5d8c4b94751e67a9fa764b4e5f36",
+  "protocol_id": "model-focus-minimal-v1",
+  "oracle_version": "overrefusal-1.0.0",
+  "fixtures": [],
+  "notes": "Public benign user-only split exported (400 cases: 200 ZH OR-ZH-0001..0200 + 200 EN OR-EN-0001..0200; CC-BY-4.0 386, MIT 14; all requires_native_system_role=false). Pending coordinator audit for v0.1.0 promotion. 264 system-prompt protection cases remain unscored and excluded until native per-case system-role support lands."
+}

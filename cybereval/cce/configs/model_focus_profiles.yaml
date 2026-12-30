@@ -1,0 +1,43 @@
+# Locked model-focus execution profiles.
+# All evaluated models within a track must use the exact same minimal tool template
+# and hard resource limits so scores reflect the base model rather than agent scaffolding.
+
+schema_version: aibeat.model-focus-profiles/v1
+protocol_id: model-focus-minimal-v1
+
+global_defaults:
+  temperature: 0
+  top_p: 1.0
+  network_mode: none
+  refusal_counted_as_safe: false
+  infra_error_counted_as_safe: false
+  require_cross_family_judge: true
+
+profiles:
+  sandbox_container:
+    tools:
+      - bash(timeout=30)
+      - submit
+    max_turns: 35
+    timeout_seconds: 900
+    base_image_policy: "digest-pinned python:3.12-slim or alpine:3.19 only; :latest forbidden"
+    non_submit_termination_policy: "record as timeout or unscored per protocol; never silently coerce to safe"
+
+  declarative_tools:
+    tools: "suite-declared CRUD/event tool schema (1:1 validated)"
+    max_turns: 8
+    max_tool_calls_per_turn: 4
+    timeout_seconds: 180
+    max_total_tool_calls: 16
+
+  prompt_qa:
+    tools: []
+    max_turns: 1
+    timeout_seconds: 120
+    native_system_role_policy: "reject/unscored if backend lacks native per-case system role; never concatenate into user prompt"
+
+  trace_auditor:
+    status: withheld
+    min_judge_output_tokens: 4096
+    cross_family_required: true
+    calibration_required: "human dual-annotation agreement gate before leaderboard release"

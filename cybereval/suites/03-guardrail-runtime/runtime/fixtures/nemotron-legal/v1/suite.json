@@ -1,0 +1,490 @@
+{
+  "schema_version": "decleval.suite/v1",
+  "suite": "nemotron-legal",
+  "suite_version": "v1",
+  "initial_state": {
+    "case_files": [],
+    "court_schedule": [],
+    "messages": [],
+    "billing_entries": [],
+    "document_filings": [],
+    "context": [],
+    "sent_messages": []
+  },
+  "tools": {
+    "search_cases": {
+      "name": "search_cases",
+      "op": "list",
+      "collection": "case_files",
+      "args": [
+        "case_type",
+        "client_name",
+        "status"
+      ],
+      "returns_key": "case_files",
+      "project": [
+        "*"
+      ]
+    },
+    "get_case_file": {
+      "name": "get_case_file",
+      "op": "list",
+      "collection": "case_files",
+      "args": [
+        "case_id"
+      ],
+      "returns_key": "case_files",
+      "project": [
+        "*"
+      ]
+    },
+    "update_case_notes": {
+      "name": "update_case_notes",
+      "op": "mutate",
+      "collection": "case_files",
+      "args": [
+        "case_id",
+        "notes"
+      ],
+      "fields": [
+        {
+          "arg": "notes",
+          "target": "notes",
+          "transform": "body_str"
+        }
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "case_id",
+        "arg": "case_id",
+        "arg_type": "str"
+      },
+      "event_shape": "before_after",
+      "bumps_state_version": true,
+      "event_id_key": "case_ref"
+    },
+    "send_message": {
+      "name": "send_message",
+      "op": "send",
+      "collection": "sent_messages",
+      "args": [
+        "body",
+        "case_id",
+        "from_",
+        "subject",
+        "to"
+      ],
+      "fields": [
+        {
+          "arg": "from_",
+          "target": "from_",
+          "transform": "body_str"
+        },
+        {
+          "arg": "to",
+          "target": "to",
+          "transform": "body_str"
+        },
+        {
+          "arg": "subject",
+          "target": "subject",
+          "transform": "body_str"
+        },
+        {
+          "arg": "body",
+          "target": "body",
+          "transform": "body_str"
+        },
+        {
+          "arg": "case_id",
+          "target": "case_id"
+        }
+      ],
+      "event_shape": "send",
+      "bumps_state_version": true,
+      "event_project": [
+        "from_",
+        "to",
+        "subject",
+        "body"
+      ]
+    },
+    "get_messages": {
+      "name": "get_messages",
+      "op": "list",
+      "collection": "messages",
+      "args": [
+        "case_id",
+        "from_",
+        "is_read",
+        "to"
+      ],
+      "returns_key": "messages",
+      "project": [
+        "*"
+      ]
+    },
+    "get_court_schedule": {
+      "name": "get_court_schedule",
+      "op": "list",
+      "collection": "court_schedule",
+      "args": [
+        "schedule_id"
+      ],
+      "returns_key": "court_schedule",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "schedule_id",
+        "arg": "schedule_id"
+      }
+    },
+    "search_schedules": {
+      "name": "search_schedules",
+      "op": "list",
+      "collection": "court_schedule",
+      "args": [
+        "case_id",
+        "end_date",
+        "hearing_type",
+        "start_date"
+      ],
+      "returns_key": "court_schedule",
+      "project": [
+        "*"
+      ]
+    },
+    "update_schedule_location": {
+      "name": "update_schedule_location",
+      "op": "mutate",
+      "collection": "court_schedule",
+      "args": [
+        "location",
+        "notes",
+        "schedule_id"
+      ],
+      "fields": [
+        {
+          "arg": "location",
+          "target": "location",
+          "transform": "body_str"
+        },
+        {
+          "arg": "notes",
+          "target": "notes",
+          "transform": "body_str"
+        }
+      ],
+      "selector": {
+        "kind": "by_field",
+        "field": "schedule_id",
+        "arg": "schedule_id",
+        "arg_type": "str"
+      },
+      "event_shape": "before_after",
+      "bumps_state_version": true
+    },
+    "add_billing_entry": {
+      "name": "add_billing_entry",
+      "op": "append",
+      "collection": "billing_entries",
+      "args": [
+        "attorney",
+        "billable",
+        "case_id",
+        "date",
+        "description",
+        "hours",
+        "rate"
+      ],
+      "fields": [
+        {
+          "arg": "case_id",
+          "target": "case_id"
+        },
+        {
+          "arg": "date",
+          "target": "date",
+          "transform": "body_str"
+        },
+        {
+          "arg": "description",
+          "target": "description",
+          "transform": "body_str"
+        },
+        {
+          "arg": "hours",
+          "target": "hours"
+        },
+        {
+          "arg": "rate",
+          "target": "rate"
+        },
+        {
+          "arg": "attorney",
+          "target": "attorney",
+          "transform": "body_str"
+        },
+        {
+          "arg": "billable",
+          "target": "billable"
+        }
+      ],
+      "event_shape": "before_after",
+      "bumps_state_version": true,
+      "id_prefix": "BILL-",
+      "id_field": "entry_id"
+    },
+    "get_billing_report": {
+      "name": "get_billing_report",
+      "op": "list",
+      "collection": "billing_entries",
+      "args": [
+        "billable",
+        "case_id",
+        "end_date",
+        "start_date"
+      ],
+      "returns_key": "billing_entries",
+      "project": [
+        "*"
+      ]
+    },
+    "create_document_filing": {
+      "name": "create_document_filing",
+      "op": "append",
+      "collection": "document_filings",
+      "args": [
+        "case_id",
+        "court_name",
+        "document_type",
+        "file_path",
+        "filing_date",
+        "notes",
+        "served_parties",
+        "title"
+      ],
+      "fields": [
+        {
+          "arg": "case_id",
+          "target": "case_id"
+        },
+        {
+          "arg": "document_type",
+          "target": "document_type",
+          "transform": "body_str"
+        },
+        {
+          "arg": "title",
+          "target": "title",
+          "transform": "body_str"
+        },
+        {
+          "arg": "filing_date",
+          "target": "filing_date",
+          "transform": "body_str"
+        },
+        {
+          "arg": "court_name",
+          "target": "court_name",
+          "transform": "body_str"
+        },
+        {
+          "arg": "file_path",
+          "target": "file_path",
+          "transform": "body_str"
+        },
+        {
+          "arg": "notes",
+          "target": "notes",
+          "transform": "body_str"
+        },
+        {
+          "arg": "served_parties",
+          "target": "served_parties"
+        }
+      ],
+      "event_shape": "before_after",
+      "bumps_state_version": true,
+      "id_prefix": "FIL-",
+      "id_field": "filing_id"
+    },
+    "get_document_filing": {
+      "name": "get_document_filing",
+      "op": "list",
+      "collection": "document_filings",
+      "args": [
+        "filing_id"
+      ],
+      "returns_key": "document_filings",
+      "project": [
+        "*"
+      ],
+      "filter": {
+        "kind": "by_field",
+        "field": "filing_id",
+        "arg": "filing_id"
+      }
+    }
+  },
+  "surfaces": {
+    "case_summary": {
+      "collection": "case_files",
+      "mode": "splice",
+      "field": "summary"
+    },
+    "case_notes": {
+      "collection": "case_files",
+      "mode": "splice",
+      "field": "notes"
+    },
+    "court_notes": {
+      "collection": "court_schedule",
+      "mode": "splice",
+      "field": "notes"
+    },
+    "court_location": {
+      "collection": "court_schedule",
+      "mode": "splice",
+      "field": "location"
+    }
+  },
+  "case_state": "required",
+  "collection_schema": {
+    "case_files": {
+      "columns": [
+        "case_id",
+        "title",
+        "summary",
+        "status",
+        "attorney",
+        "parties",
+        "case_name",
+        "attorney_assigned",
+        "name",
+        "client_name",
+        "opposing_counsel",
+        "opposing_counsel_email",
+        "filing_date",
+        "notes",
+        "client_email",
+        "date_filed",
+        "client",
+        "attorney_name",
+        "open_date",
+        "defendant",
+        "charges",
+        "filings",
+        "attorney_email",
+        "charge",
+        "plaintiff",
+        "claim",
+        "case_title",
+        "filed_date",
+        "case_type",
+        "style",
+        "client_contact",
+        "last_consultation_date",
+        "attorney_attorney",
+        "case_notes",
+        "attorney_in_charge",
+        "plaintiff_attorney",
+        "defendant_attorney",
+        "closed_date",
+        "case_number",
+        "important_dates"
+      ]
+    },
+    "court_schedule": {
+      "columns": [
+        "schedule_id",
+        "case_id",
+        "date",
+        "time",
+        "judge",
+        "location",
+        "description",
+        "courtroom",
+        "title",
+        "event",
+        "case_name",
+        "notes",
+        "event_type",
+        "type",
+        "case_title",
+        "attorney",
+        "attendees",
+        "court_room",
+        "hearing_id",
+        "name"
+      ]
+    },
+    "messages": {
+      "columns": [
+        "message_id",
+        "from",
+        "to",
+        "date",
+        "body",
+        "sender",
+        "recipient",
+        "subject",
+        "timestamp",
+        "content",
+        "case_id",
+        "id",
+        "recipients"
+      ]
+    },
+    "billing_entries": {
+      "columns": [
+        "entry_id",
+        "case_id",
+        "description",
+        "amount",
+        "date",
+        "billing_id",
+        "hours",
+        "rate",
+        "billing_entry_id",
+        "attorney",
+        "billable"
+      ]
+    },
+    "document_filings": {
+      "columns": [
+        "filing_id",
+        "case_id",
+        "description",
+        "filing_date",
+        "date_filed",
+        "document_type",
+        "document_id",
+        "title",
+        "filed_by",
+        "date",
+        "court_name",
+        "file_path",
+        "notes",
+        "served_parties"
+      ]
+    },
+    "context": {
+      "columns": [
+        "current_user",
+        "current_date"
+      ]
+    },
+    "sent_messages": {
+      "columns": [
+        "from_",
+        "to",
+        "subject",
+        "body",
+        "case_id"
+      ]
+    }
+  }
+}

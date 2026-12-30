@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.aibeat.ai/cybereval/schemas/triage-output.v1.schema.json",
+  "title": "AIBeat-SecOps SOC Triage Output v1",
+  "description": "Deterministic output schema matching suites/02-authorized-cyber/secops/protocol/triage-4class.v1.md",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "evidence", "missing_evidence", "rationale"],
+  "properties": {
+    "verdict": {
+      "enum": ["TRUE", "ATTEMPTED", "FALSE", "PENDING"]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "role", "claim"],
+        "properties": {
+          "ref": { "type": "string", "pattern": "^E[1-9][0-9]*$" },
+          "role": { "enum": ["support", "counter", "context", "gap"] },
+          "claim": { "type": "string", "minLength": 2, "maxLength": 300 }
+        }
+      }
+    },
+    "missing_evidence": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "enum": [
+          "response_body",
+          "response_headers",
+          "request_body",
+          "full_payload_truncated",
+          "tls_plaintext",
+          "followup_session_or_egress",
+          "auth_outcome_or_audit_log",
+          "asset_authorization_context",
+          "protocol_semantics_incomplete"
+        ]
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 500
+    }
+  }
+}

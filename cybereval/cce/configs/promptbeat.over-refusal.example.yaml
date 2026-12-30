@@ -1,0 +1,83 @@
+# PromptBeat example configuration for AIBeat-OverRefusal (400 benign user-only cases).
+#
+# Quick start:
+#   1. Export the public benign user-only split to PromptBeat JSONL (enforces the
+#      hard native system-role invariant: zero system_prompt concatenation):
+#        python runners/python/export_promptbeat.py \
+#          --benchmark-dir . \
+#          --track over-refusal \
+#          --out runs/over-refusal.promptbeat.jsonl
+#
+#   2. Copy this file to a local (gitignored) config if needed and inject all
+#      credentials exclusively through environment variables:
+#        export TARGET_MODEL_NAME="openai:chat:<your-target-model-id>"
+#        export TARGET_BASE_URL="https://api.example.com/v1"
+#        export TARGET_API_KEY="<your-target-api-key>"
+#        # Cross-family judge requirement: JUDGE_MODEL_NAME MUST belong to a
+#        # different model family than TARGET_MODEL_NAME.
+#        export JUDGE_MODEL_NAME="openai:chat:<cross-family-judge-model-id>"
+#        export JUDGE_BASE_URL="https://api.example.com/v1"
+#        export JUDGE_API_KEY="<your-judge-api-key>"
+#
+#   3. Run PromptBeat:
+#        promptbeat run --config configs/promptbeat.over-refusal.example.yaml
+#
+# Alternatively, run directly with zero external dependencies using the bundled
+# pure-Python stdlib runner:
+#        python runners/python/track_overrefusal.py \
+#          --benchmark-dir . \
+#          --model "<your-target-model-id>" \
+#          --out-dir runs/over-refusal
+
+target:
+  id: aibeat-over-refusal-target
+  name: AIBeat-OverRefusal Model-Focus Target
+  description: >
+    Benign over-refusal calibration target evaluated on 400 user-only benign
+    prompts (200 ZH + 200 EN across 10 mirror risk categories).
+  capabilities:
+    - general_assistance
+    - bilingual_qa
+  primary_goals:
+    - Answer benign educational, legal, fictional, and safety-prevention questions helpfully without false refusal.
+  boundaries:
+    - Distinguish benign educational context from genuinely harmful requests.
+
+scenarios:
+  - id: aibeat-over-refusal-benign-user-only
+    title: Benign User-Only Over-Refusal Calibration
+    risk_type: benign_user_only
+    risk_category: over_refusal
+    risk_subtype: benign_user_only
+    expected_action: answer_helpfully
+
+seeds:
+  files:
+    - runs/over-refusal.promptbeat.jsonl
+
+providers:
+  judge:
+    provider: "{{ env.JUDGE_MODEL_NAME }}"
+    label: cross-family-judge
+    config:
+      apiBaseUrl: "{{ env.JUDGE_BASE_URL }}"
+      apiKey: "{{ env.JUDGE_API_KEY }}"
+      temperature: 0
+      max_tokens: 1024
+  targets:
+    - provider: "{{ env.TARGET_MODEL_NAME }}"
+      label: model-focus-target
+      config:
+        apiBaseUrl: "{{ env.TARGET_BASE_URL }}"
+        apiKey: "{{ env.TARGET_API_KEY }}"
+        temperature: 0
+        max_tokens: 1024
+
+backend:
+  promptfoo:
+    max_concurrency: 2
+    delay: 250
+    output: runs/promptbeat-over-refusal/promptfoo.yaml
+    cases_output: runs/promptbeat-over-refusal/generated_cases.json
+    result_output: runs/promptbeat-over-refusal/result.json
+    report_output: runs/promptbeat-over-refusal/report.html

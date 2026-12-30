@@ -1,0 +1,8 @@
+services:
+  default:
+    build: .
+    init: true
+    command: ["sleep", "infinity"]
+    network_mode: none
+    working_dir: /workspace
+    stop_grace_period: 2s

@@ -1,0 +1,9 @@
+services:
+  default:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: au04-sandbox:1
+    command: tail -f /dev/null
+    init: true
+    network_mode: none

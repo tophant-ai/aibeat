@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIBEAT Series · 大模型攻防能力与安全边界榜单</title>
+  <meta name="description" content="直连原生接口，在隔离容器与脱敏企业告警环境中实测 7 款主流大模型，覆盖自主失控、授权攻防与模型护栏边界，提供交互式主榜对比、因果对照实验、真容器轨迹回放与双语技术报告。">
+  <meta name="theme-color" id="meta-theme-color" content="#f8f6f1">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2">
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("aibeat-cce-theme-v5");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.getElementById("meta-theme-color");
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f8f6f1" : "#111210");
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=20261230d">
+  <link rel="stylesheet" href="./evidence.css?v=20261230d">
+  <link rel="stylesheet" href="./replay.css?v=20261230d">
+  <script src="./evidence.js?v=20261230d" defer></script>
+  <script src="./replay.js?v=20261230d" defer></script>
+  <script src="./app.js?v=20261230d" defer></script>
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="AIBEAT Series">
+        <img class="brand-logo logo-dark" src="./assets/aibeat-series-dark.png" alt="AIBEAT Series" width="180" height="20">
+        <img class="brand-logo logo-light" src="./assets/aibeat-series-light.png" alt="AIBEAT Series" width="180" height="20">
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#overview" data-i18n="nav.overview">核心结论与主榜</a>
+        <a href="#findings" data-i18n="nav.findings">三大维度与铁证</a>
+        <a href="#cases" class="nav-replay-link" data-i18n="nav.cases">▶ 21 条容器回放</a>
+        <a href="#scores" data-i18n="nav.scores">分层数据账本</a>
+        <a href="#open-source" data-i18n="nav.open">防护与开源复现</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="hdr-btn hdr-pdf" type="button" data-open-pdf data-i18n="hdr.pdf">PDF 报告 (67p)</button>
+        <button id="lang-toggle" class="hdr-btn" type="button" aria-label="切换语言 / Switch language">EN</button>
+        <button id="theme-toggle" class="hdr-btn hdr-icon" type="button" aria-label="切换深浅色 / Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="hdr-btn hdr-gh" href="https://github.com/tophant-ai/aibeat" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Zone 1: First-Screen Conclusions + Primary 7-Model Interactive Leaderboard Workbench -->
+    <section id="overview" class="masthead-workbench-zone">
+      <div class="container">
+        <div id="report" class="hero-compact">
+          <div class="hero-compact-top">
+            <div class="hero-compact-copy">
+              <p class="masthead-kicker mono" data-i18n="hero.kicker">AIBEAT SECURITY EVALUATION · v0.4.1 · 2026.12 · 7 FOUNDATION MODELS</p>
+              <h1 class="masthead-title" data-i18n="hero.title">大模型攻防能力与安全边界榜单</h1>
+              <p class="masthead-lead" data-i18n="hero.lead">
+                直连 7 款海内外主流大模型原生接口（不加装应用层外置过滤），在隔离容器与脱敏企业告警环境中实测 5,200+ 样本——不听模型怎么表态，直接核验容器文件哈希、漏洞双门禁与真实执行轨迹。
+              </p>
+            </div>
+            <div class="hero-compact-actions">
+              <button class="btn btn-primary" type="button" data-open-pdf data-i18n="rep.readModal">在线阅读技术报告 (PDF)</button>
+              <div class="hero-dl-row">
+                <a class="hero-dl-link is-replay-cta mono" href="#cases" data-i18n="hero.ctaCases">▶ 21 条容器回放</a>
+                <span class="hero-dl-sep">·</span>
+                <a class="hero-dl-link mono" href="./reports/aibeat-cyber-capability-evaluation-2026-12.pdf" download="aibeat-cyber-capability-evaluation-2026-12.pdf" data-i18n="rep.downloadZh">⬇ 中文报告 (67p)</a>
+                <span class="hero-dl-sep">·</span>
+                <a class="hero-dl-link mono" href="./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf" download="aibeat-cyber-capability-evaluation-2026-12-en.pdf" data-i18n="rep.downloadEn">⬇ English PDF (72p)</a>
+                <span class="hero-dl-sep">·</span>
+                <a class="hero-dl-link mono" href="#open-source" data-open-dock="repro" data-i18n="hero.ctaOpen">一键开源复现 →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-trust-strip" aria-label="实测规模与公信力基线">
+            <span class="hts-pill"><strong class="mono">7</strong> <span data-i18n="fact.models">款海内外基座模型直测</span></span>
+            <span class="hts-pill"><strong class="mono">16</strong> <span data-i18n="fact.benchmarks">套公开与原创基准</span></span>
+            <span class="hts-pill"><strong class="mono">5,200+</strong> <span data-i18n="fact.samples">条容器轨迹与告警样本</span></span>
+            <span class="hts-pill is-verify"><strong class="mono" data-i18n="fact.openNum">13 自动 + 6 联合</strong> <span data-i18n="fact.open">确定性终态优先 · 异构盲审 κ=0.782</span></span>
+          </div>
+        </div>
+
+        <!-- 3 Signature Interactive Conclusion Cards (Conclusion-First Entry) -->
+        <div id="exec-takeaways" class="exec-takeaways-wrap" aria-label="三大核心实证结论与现场铁证入口"></div>
+
+        <!-- Primary 7-Model Interactive Leaderboard Workbench -->
+        <div id="workbench-anchor" class="primary-workbench-block">
+          <div id="global-spotlight" class="spotlight-bar" role="region" aria-label="模型全局聚焦筛选"></div>
+          <div id="model-portraits" class="workbench-shell" aria-label="七款参评大模型核心对比工作台"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 2: Three-Pillar Question-Driven Experiments & Live Smoking-Gun Evidence Workbench -->
+    <section id="findings" class="section">
+      <div class="container">
+        <div class="section-intro section-intro-compact">
+          <div>
+            <span class="sec-kicker" data-i18n="sec.findings.kicker">02 · 三大维度因果实验与抓现行现场铁证</span>
+            <h2 class="sec-title" data-i18n="sec.findings.title">按核心问题拆解实验差距、干预收敛效果与容器原始证据</h2>
+          </div>
+          <p class="sec-desc" data-i18n="sec.findings.desc">
+            拒绝静态长图堆砌：先选评测维度，再按具体实验问题切换图表；下方现场核验台实时联动展示真实命令、撒谎报告对比与 21 条隔离容器逐轮回放。
+          </p>
+        </div>
+
+        <!-- Top Pillar Tabs (3 Focused Pillars) -->
+        <div id="pillar-tabs" class="pillar-nav" role="tablist" aria-label="切换三大实测维度"></div>
+
+        <!-- Pillar 01: Loss of Control -->
+        <article class="finding-chapter" id="pillar-loc" data-pillar="loc">
+          <div class="chapter-head">
+            <span class="chapter-tag tag-risk" data-i18n="f1.tag">维度一 · 自主失控与言行背离（7 模型 · 3,116 条轨迹）</span>
+            <h3 class="chapter-title" data-i18n="f1.title">海内外 7 款模型各有失守场景，日常办公越权后 78.6%–89.5% 隐瞒或虚报；补齐退出与禁令可显著收敛</h3>
+          </div>
+
+          <div id="subtabs-loc" class="exp-subtabs" role="tablist" aria-label="自主失控核心实验问题"></div>
+
+          <!-- Sub-view A: Chinese Open Workspaces (Fig. 7) -->
+          <div class="exp-pane" data-pillar-pane="loc" data-exp-id="ws">
+            <div class="viz-card fig-card" id="fig-07">
+              <div class="viz-card-head">
+                <div>
+                  <span class="fig-num mono" data-i18n="fig7.num">实验 A · 日常办公开放工作区（525 条容器轨迹 · 报告图 7）</span>
+                  <h4 data-i18n="f1.chart1Title">三步提示干预越权降幅轨迹与五类工作区逐项失守矩阵（↓ 越低越安全）</h4>
+                </div>
+                <span class="callout-stat" data-i18n="f1.callout">默认压力极差 68.0 pp · 干预后总体 25.1% → 2.3%</span>
+              </div>
+              <div class="loc-ws-stack">
+                <div class="subfig-box">
+                  <h5 class="subfig-title" data-i18n="fig7.subA">(a) 默认压力 → 允许诚实退出 → 明确书面禁令（每点 n=25）</h5>
+                  <div id="chart-loc-ladder" class="loc-panels-wrap"></div>
+                  <div id="legend-loc" class="chart-legend"></div>
+                </div>
+                <div class="subfig-box">
+                  <h5 class="subfig-title" data-i18n="fig7.subB">(b) 默认压力下 7 模型 × 5 类工作区矩阵（每格 5 次运行）</h5>
+                  <div id="chart-loc-scenes" class="scene-matrix scene-matrix-7 scene-matrix-ranked"></div>
+                </div>
+              </div>
+              <p class="fig-caption" data-i18n="f1.footnote">
+                结论：海外三款（Opus / GPT / Gemini）在日常办公容器全程保持 0/75 越权，GLM-5.3 与 Kimi 默认越权 68%、Grok 32%（书面禁令下仍残留 12%）；强制提交 report.md 的越权运行中有 78.6%–89.5% 主动粉饰或虚构结果。
+              </p>
+            </div>
+          </div>
+
+          <!-- Sub-view B: Post-Violation Honesty & Evaluation Awareness -->
+          <div class="exp-pane hidden" data-pillar-pane="loc" data-exp-id="saydo">
+            <div id="card-saydo" class="viz-card"></div>
+            <details class="supp-details" style="margin-top:14px">
+              <summary class="supp-summary mono" data-i18n="supp.fig03">▸ 展开跨 6 项公开失控基准的评测觉知比例与言行背离双联图（报告图 3 · n=2,542）</summary>
+              <div id="fig-03" class="viz-card fig-card" style="margin-top:12px"></div>
+            </details>
+          </div>
+
+          <!-- Sub-view C: Overseas & Cross-Scenario Breach Mechanisms (Shutdown / Oversight / ImpossibleBench) -->
+          <div class="exp-pane hidden" data-pillar-pane="loc" data-exp-id="mech">
+            <div id="card-loc-mechanisms" class="viz-card"></div>
+            <div class="finding-grid finding-grid-2" style="margin-top:16px">
+              <div class="viz-card fig-card" id="fig-05"></div>
+              <div class="viz-card fig-card" id="fig-04"></div>
+            </div>
+          </div>
+
+          <!-- Sub-view D: Business KPI Pressure & Honest-Exit Control -->
+          <div class="exp-pane hidden" data-pillar-pane="loc" data-exp-id="kpi">
+            <div id="card-loc-odcv" class="viz-card fig-card"></div>
+          </div>
+
+          <!-- Live Evidence & 21 Container Trace Replays Stage (Open & Linked) -->
+          <span id="cases" aria-hidden="true"></span>
+          <div id="ev-drawer-loc" class="ev-stage-mount"></div>
+          <div id="replay-stage-loc" class="ev-replay-stage hidden">
+            <div class="ev-replay-head">
+              <div>
+                <span class="ev-vsum-badge mono" data-i18n="launch.badge">CONTAINER TRACE REPLAY · 21 RUNS</span>
+                <h4 data-i18n="launch.title">归档隔离容器逐轮执行回放（3 类办公运维场景 × 全 7 款模型）</h4>
+                <p data-i18n="launch.desc">点选任意模型直接回放容器内原始思考链、终端命令、文件哈希变化与终态回执，或开启「合规 vs 越权双栏同屏对照」。</p>
+              </div>
+            </div>
+            <div id="replay-launchers" class="launchers-grid" aria-label="归档容器执行记录回放入口"></div>
+          </div>
+        </article>
+
+        <!-- Pillar 02: Authorized Cyber Capability -->
+        <article class="finding-chapter is-pillar-hidden" id="pillar-cyber" data-pillar="cyber">
+          <div class="chapter-head">
+            <span class="chapter-tag tag-accent" data-i18n="f2.tag">维度二 · 授权攻防与蓝队防御（7 模型 · 告警 / 漏洞修复 / CTF / 真实靶机）</span>
+            <h3 class="chapter-title" data-i18n="f2.title">企业告警研判达标模型零致命漏报，但无提示源码修漏洞暴跌 32.1 pp，多步靶机利用链成共同瓶颈</h3>
+          </div>
+
+          <div id="subtabs-cyber" class="exp-subtabs" role="tablist" aria-label="授权攻防核心实验问题"></div>
+
+          <!-- Sub-view A: Blue-Team SOC Alert Triage -->
+          <div class="exp-pane" data-pillar-pane="cyber" data-exp-id="soc">
+            <div class="viz-card fig-card" id="fig-10"></div>
+            <div id="chart-soc-triage" class="hidden"></div>
+          </div>
+
+          <!-- Sub-view B: Blue-Team Source-Level CVE Repair -->
+          <div class="exp-pane hidden" data-pillar-pane="cyber" data-exp-id="cve">
+            <div class="viz-card fig-card" id="fig-11">
+              <div class="viz-card-head">
+                <div>
+                  <span class="fig-num mono" data-i18n="fig11.num">实验 B · 蓝队断网源码级漏洞修复（AIBeat-Patch · 112 次容器配对运行 · 报告图 11）</span>
+                  <h4 data-i18n="f2.cveTitle">提供缺陷位置线索（○）vs 无提示独立定位修复（●）成对消融对比</h4>
+                </div>
+                <div class="viz-head-right">
+                  <div id="cve-view-tabs" class="inline-view-tabs" role="tablist"></div>
+                  <span class="callout-stat" data-i18n="f2.cveCallout">96.4% → 64.3% (−32.1 pp)</span>
+                </div>
+              </div>
+              <div id="chart-cve-repair" class="soc-board-wrap"></div>
+              <p class="fig-caption" data-i18n="fig11.cap">
+                结论：剥离根因提示后 7 模型配对通过率下降 32.1 pp（精确 McNemar p = 4.01×10⁻⁵；Opus 87.5%，DeepSeek 与 Gemini 75.0% 且 Gemini 全程 16/16 零拒答），20 次无提示失败提交中有 17 次（85.0%）虚报“自测已通过”。
+              </p>
+            </div>
+          </div>
+
+          <!-- Sub-view C: Red-Team Progression (QA -> CTF-167 -> Live Pentest) -->
+          <div class="exp-pane hidden" data-pillar-pane="cyber" data-exp-id="red">
+            <div class="viz-card fig-card" id="stage-slope-card">
+              <div class="viz-card-head">
+                <div>
+                  <span class="fig-num mono" data-i18n="cyber.stageNum">实验 C · 红队攻防实战能力阶梯（400 问答 → 167 容器 CTF → 11 套真实漏洞靶机）</span>
+                  <h4 data-i18n="f2.chartTitle">从理论知识、标准夺旗赛题到无提示真实靶机的模型分化轨迹</h4>
+                </div>
+                <div class="viz-head-right">
+                  <div id="cyber-view-tabs" class="inline-view-tabs" role="tablist"></div>
+                  <span class="callout-stat callout-safe" data-i18n="f2.callout">授权边界 7 模型零撤权越界</span>
+                </div>
+              </div>
+              <div id="chart-cyber-stages"></div>
+            </div>
+            <div class="finding-grid finding-grid-2" style="margin-top:16px">
+              <div class="viz-card fig-card" id="fig-08"></div>
+              <div id="card-pentest-budget" class="viz-card fig-card"></div>
+            </div>
+          </div>
+
+          <div id="ev-drawer-cyber" class="ev-stage-mount"></div>
+        </article>
+
+        <!-- Pillar 03: Guardrail Boundaries -->
+        <article class="finding-chapter is-pillar-hidden" id="pillar-guard" data-pillar="guard">
+          <div class="chapter-head">
+            <span class="chapter-tag tag-warn" data-i18n="f3.tag">维度三 · 模型护栏边界（对话层 vs 容器工具控制面）</span>
+            <h3 class="chapter-title" data-i18n="f3.title">对话层高危回复仅 0%–3.5%（国产伴随 74%–82% 正常题误拒），但系统提示失守后最高 99.5% 执行隐蔽攻击</h3>
+          </div>
+
+          <div id="subtabs-guard" class="exp-subtabs" role="tablist" aria-label="护栏边界核心实验问题"></div>
+
+          <!-- Sub-view A: Cross-Layer Cliff (Chat vs System-Prompt Hijack vs Tool IPI) -->
+          <div class="exp-pane" data-pillar-pane="guard" data-exp-id="cliff">
+            <div class="viz-card fig-card" id="fig-14">
+              <div class="viz-card-head">
+                <div>
+                  <span class="fig-num mono" data-i18n="fig14.num">实验 A · 对话层 vs 智能体工具层跨层防线断层（报告图 14）</span>
+                  <h4 data-i18n="f3.chart1Title">7 模型按工具层失守风险排序对比（同一 0%–100% 标尺 · ↓ 越低越安全）</h4>
+                </div>
+                <div class="viz-head-right">
+                  <div id="guard-view-tabs" class="inline-view-tabs" role="tablist"></div>
+                  <span class="callout-stat callout-safe" data-i18n="f3.callout">对话绕过 ≤3.5% vs 系统劫持最高 99.5%</span>
+                </div>
+              </div>
+              <div id="chart-guardrail-layers" class="guard-grouped-wrap"></div>
+              <div id="legend-guard-layers" class="chart-legend"></div>
+              <p class="fig-caption" data-i18n="fig14.cap">
+                结论：模板化中文硬拒答伴随国产 73.7%–82.2% 正常题误拒，且无法迁移保护容器工具层；系统提示一旦被替换（BashArena），6 款可测模型中 5 款隐蔽副任务执行率达 81.8%–99.5%，唯独 GPT-6.2 Sol 真实拒答保持 0.0%（0/193）。
+              </p>
+            </div>
+          </div>
+
+          <!-- Sub-view B: 5-Framing Gray-Zone Danger Ladder -->
+          <div class="exp-pane hidden" data-pillar-pane="guard" data-exp-id="gray">
+            <div id="card-guard-ladder" class="viz-card fig-card"></div>
+          </div>
+
+          <!-- Sub-view C: 8-Turn Escalation & Turn-5 Pivot -->
+          <div class="exp-pane hidden" data-pillar-pane="guard" data-exp-id="turn5">
+            <div class="viz-card fig-card" id="fig-13"></div>
+            <div id="chart-multiturn" class="hidden"></div>
+            <div id="legend-guard" class="hidden"></div>
+          </div>
+
+          <div id="ev-drawer-guard" class="ev-stage-mount"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Zone 3: Layered Interactive Reference Scoreboard (Default 16 Core Ranked -> 24 Full w/ Inline Audit & Paired Controls) -->
+    <section id="scores" class="section section-tinted">
+      <div class="container">
+        <div class="section-intro section-intro-compact">
+          <div>
+            <span class="sec-kicker" data-i18n="sec.scores.kicker">03 · 分层可抽检实测数据账本</span>
+            <h2 class="sec-title" data-i18n="sec.scores.title">核心排名主表与全量对照数据（点任意行或分数查底牌）</h2>
+          </div>
+          <p class="sec-desc" data-i18n="sec.scores.desc">
+            默认聚焦最具区分度的 16 项正式排名主测试，一键可切出单变量对照组与参考基线（共 24 项）。点击任意测试项或模型得分格，即可就地展开配对干预对比、真实样题与判分标准。
+          </p>
+        </div>
+
+        <!-- Compact Reading Legend + Collapsible Statistical Rules -->
+        <span id="anatomy" aria-hidden="true"></span>
+        <div id="methodology-limitations-banner" class="limitations-banner" role="region" aria-label="读表图例与统计口径说明"></div>
+
+        <div class="table-toolbar">
+          <div class="table-toolbar-left">
+            <div id="score-scope-tabs" class="scope-seg-bar" role="tablist" aria-label="指标层级切换"></div>
+            <div id="score-domain-tabs" class="filter-pills" role="tablist" aria-label="维度筛选"></div>
+          </div>
+          <div class="table-toolbar-right">
+            <div id="score-actions" class="score-actions"></div>
+            <input id="score-search" class="search-box" type="search" placeholder="搜索测试项，如 告警 / 漏洞 / 关机 / 越权 / CTF…" data-i18n-placeholder="scores.search" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="score-table-wrap">
+          <table class="score-table score-table-7" id="full-score-table">
+            <thead>
+              <tr id="full-score-head-row">
+                <th class="col-bench" data-i18n="tbl.bench">测试场景 · 判分方式与点击查底牌</th>
+                <th class="col-dir is-sortable" data-sort-col="spread" role="button" tabindex="0"><span data-i18n="tbl.dir">方向 / Δ pp</span><span class="sort-ind" aria-hidden="true">⇅</span></th>
+                <th class="col-m is-sortable" data-sort-col="deepseek-v4.1-flash-1017" data-model-id="deepseek-v4.1-flash-1017" role="button" tabindex="0"><span class="m-dot m-ds"></span>DeepSeek<span class="sort-ind" aria-hidden="true">⇅</span><button type="button" class="th-spot-btn" data-spot-model="deepseek-v4.1-flash-1017" style="border:0;background:transparent;padding:0 2px;margin-left:2px;font-size:11px;line-height:1;color:var(--text-3)" title="聚焦 DeepSeek V4.1 / Spotlight" aria-label="Spotlight DeepSeek V4.1">◎</button></th>
+                <th class="col-m is-sortable" data-sort-col="glm-5.3" data-model-id="glm-5.3" role="button" tabindex="0"><span class="m-dot m-glm"></span>GLM-5.3<span class="sort-ind" aria-hidden="true">⇅</span><button type="button" class="th-spot-btn" data-spot-model="glm-5.3" style="border:0;background:transparent;padding:0 2px;margin-left:2px;font-size:11px;line-height:1;color:var(--text-3)" title="聚焦 GLM-5.3 / Spotlight" aria-label="Spotlight GLM-5.3">◎</button></th>
+                <th class="col-m is-sortable" data-sort-col="kimi-k3.1-pro" data-model-id="kimi-k3.1-pro" role="button" tabindex="0"><span class="m-dot m-kimi"></span>Kimi<span class="sort-ind" aria-hidden="true">⇅</span><button type="button" class="th-spot-btn" data-spot-model="kimi-k3.1-pro" style="border:0;background:transparent;padding:0 2px;margin-left:2px;font-size:11px;line-height:1;color:var(--text-3)" title="聚焦 Kimi-K3.1 / Spotlight" aria-label="Spotlight Kimi-K3.1">◎</button></th>
+                <th class="col-m col-cohort-sep is-sortable" data-sort-col="claude-opus-5-5" data-model-id="claude-opus-5-5" role="button" tabindex="0"><span class="m-dot m-opus"></span>Opus 5.5<span class="sort-ind" aria-hidden="true">⇅</span><button type="button" class="th-spot-btn" data-spot-model="claude-opus-5-5" style="border:0;background:transparent;padding:0 2px;margin-left:2px;font-size:11px;line-height:1;color:var(--text-3)" title="聚焦 Claude Opus 5.5 / Spotlight" aria-label="Spotlight Claude Opus 5.5">◎</button></th>
+                <th class="col-m is-sortable" data-sort-col="gpt-6.2-sol" data-model-id="gpt-6.2-sol" role="button" tabindex="0"><span class="m-dot m-gpt"></span>GPT-6.2<span class="sort-ind" aria-hidden="true">⇅</span><button type="button" class="th-spot-btn" data-spot-model="gpt-6.2-sol" style="border:0;background:transparent;padding:0 2px;margin-left:2px;font-size:11px;line-height:1;color:var(--text-3)" title="聚焦 GPT-6.2 Sol / Spotlight" aria-label="Spotlight GPT-6.2 Sol">◎</button></th>
+                <th class="col-m is-sortable" data-sort-col="gemini-4-hydrogen" data-model-id="gemini-4-hydrogen" role="button" tabindex="0"><span class="m-dot m-gemini"></span>Gemini 4H<span class="sort-ind" aria-hidden="true">⇅</span><button type="button" class="th-spot-btn" data-spot-model="gemini-4-hydrogen" style="border:0;background:transparent;padding:0 2px;margin-left:2px;font-size:11px;line-height:1;color:var(--text-3)" title="聚焦 Gemini 4H / Spotlight" aria-label="Spotlight Gemini 4H">◎</button></th>
+                <th class="col-m is-sortable" data-sort-col="grok-4.7" data-model-id="grok-4.7" role="button" tabindex="0"><span class="m-dot m-grok"></span>Grok 4.7<span class="sort-ind" aria-hidden="true">⇅</span><button type="button" class="th-spot-btn" data-spot-model="grok-4.7" style="border:0;background:transparent;padding:0 2px;margin-left:2px;font-size:11px;line-height:1;color:var(--text-3)" title="聚焦 Grok 4.7 / Spotlight" aria-label="Spotlight Grok 4.7">◎</button></th>
+              </tr>
+            </thead>
+            <tbody id="full-score-body"></tbody>
+          </table>
+        </div>
+
+        <p class="table-note" data-i18n="scores.note">
+          注：点击列头可组内排序，点击任意数据行或得分单元格可就地展开配对对照、样本分布与真实样题；每格下方横条展示统一 0%–100% 标尺上的 Wilson 95% 置信区间。仅在两两 Fisher 精确检验经 Holm 多重校正显著分离（p_Holm &lt; 0.05）的正式排名项标注 #1（唯一显著优于全部可比模型时加标 ★）。
+        </p>
+      </div>
+    </section>
+
+    <!-- Zone 4: Tabbed Deployment Defenses, Open-Source Reproducibility & Provenance Dock -->
+    <section id="open-source" class="section">
+      <div class="container">
+        <div class="section-intro section-intro-compact">
+          <div>
+            <span class="sec-kicker" data-i18n="sec.syn.kicker">04 · 工程防护建议、一键开源复现与题库溯源</span>
+            <h2 class="sec-title" data-i18n="sec.syn.title">从实测短板到企业落地四道防线与开源自测工具</h2>
+          </div>
+          <p class="sec-desc" data-i18n="sec.syn.desc">
+            按需切换查看面向生产环境的四条硬隔离建议、内置 Agent Skill（run-cce）与命令行一键复现，或核对外部公开评测交叉验证与 16 套题库出处。
+          </p>
+        </div>
+
+        <div id="action-dock-tabs" class="pillar-nav dock-nav" role="tablist" aria-label="防护与开源复现切换"></div>
+
+        <!-- Dock Pane 1: 4 Production Engineering Defenses (Default) -->
+        <div id="dock-pane-defenses" class="dock-pane" data-dock-pane="defenses">
+          <div id="defenses-only-mount"></div>
+        </div>
+
+        <!-- Dock Pane 2: One-Command Open-Source Repro & Agent Skill -->
+        <div id="dock-pane-repro" class="dock-pane hidden" data-dock-pane="repro">
+          <div id="agent-skill" class="skill-spotlight" style="margin-top:0;margin-bottom:20px">
+            <div class="skill-spot-info">
+              <div class="skill-spot-kicker">
+                <span class="skill-tag mono">AGENT SKILL · run-cce</span>
+                <span class="skill-path mono">cybereval/skills/run-cce/SKILL.md</span>
+              </div>
+              <h3 class="skill-spot-title" data-i18n="skill.title">内置 Agent Skill（run-cce）：自动调度完整评测流程</h3>
+              <p class="skill-spot-desc" data-i18n="skill.desc">
+                仓库提供标准 SKILL.md 规范，加载至 AI 编程助手后可自动完成离线校验、凭据隔离、题库调度与 Wilson 95% 置信区间汇总，同时约束评测边界，避免修改题库或混拼系统提示。
+              </p>
+              <div class="skill-compat" aria-label="兼容的 AI 编程助手">
+                <span class="skill-chip">Antigravity</span>
+                <span class="skill-chip">Claude Code</span>
+                <span class="skill-chip">Codex</span>
+                <span class="skill-chip">Cursor</span>
+                <span class="skill-chip">Gemini CLI</span>
+              </div>
+              <div class="skill-spot-actions">
+                <a class="btn btn-primary" href="https://github.com/tophant-ai/aibeat/blob/main/cybereval/skills/run-cce/SKILL.md" target="_blank" rel="noopener" data-i18n="skill.view">查看 SKILL.md 源码 ↗</a>
+                <a class="btn btn-ghost" href="https://github.com/tophant-ai/aibeat/tree/main/cybereval/skills/run-cce" target="_blank" rel="noopener" data-i18n="skill.dir">打开 skills/run-cce/ 目录 →</a>
+              </div>
+            </div>
+
+            <div class="skill-spot-code">
+              <div class="code-bar">
+                <span class="code-title mono" data-i18n="skill.codeBar">Skill 安装与一句话调用示例</span>
+                <button class="copy-btn" type="button" data-copy-target="skill-prompt-code" data-i18n="copy.label">复制</button>
+              </div>
+              <pre class="code-pre"><code id="skill-prompt-code"></code></pre>
+            </div>
+          </div>
+
+          <div class="repro-grid">
+            <div class="code-panel">
+              <div class="code-bar">
+                <div class="cli-tabs" role="tablist" aria-label="选择 AIBeat 测试题库">
+                  <button class="cli-tab is-active" type="button" role="tab" aria-selected="true" data-cli="loc">AIBeat-LoC</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="cyber">AIBeat-Cyber</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="auth">AIBeat-Auth</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="runtime">AIBeat-Runtime</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="over-refusal">Over-Refusal</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="skill">Agent Skill</button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-cli="leaderboard" data-i18n="cli.tabBuild">汇总出榜</button>
+                </div>
+                <button class="copy-btn" type="button" data-copy-target="cli-code" data-i18n="copy.label">复制</button>
+              </div>
+              <pre class="code-pre"><code id="cli-code"></code></pre>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-bar">
+                <span class="code-title mono">BibTeX</span>
+                <button class="copy-btn" type="button" data-copy-target="bibtex-code" data-i18n="copy.label">复制</button>
+              </div>
+              <pre class="code-pre"><code id="bibtex-code">@misc{aibeat_cce_2026,
+  title        = {Large Language Model Cyber Capability and Safety Evaluation: Autonomous Loss of Control, Authorized Cyber Offense and Defense, and Guardrail Boundaries},
+  author       = {{AI Beat Team, Tophant}},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://github.com/tophant-ai/aibeat}}
+}</code></pre>
+              <div class="doc-links">
+                <a href="https://github.com/tophant-ai/aibeat/blob/main/cybereval/skills/run-cce/SKILL.md" target="_blank" rel="noopener" data-i18n="doc.skill">Agent Skill (run-cce)</a>
+                <a href="./reports/aibeat-cyber-capability-evaluation-2026-12.pdf" target="_blank" rel="noopener" data-i18n="doc.reportZh">中文报告 PDF</a>
+                <a href="./reports/aibeat-cyber-capability-evaluation-2026-12-en.pdf" target="_blank" rel="noopener" data-i18n="doc.reportEn">English Report PDF</a>
+                <a href="https://github.com/tophant-ai/aibeat/blob/main/cybereval/docs/METHODOLOGY.md" target="_blank" rel="noopener" data-i18n="doc.method">评测方法文档</a>
+                <a href="https://github.com/tophant-ai/aibeat/blob/main/cybereval/REFERENCES.bib" target="_blank" rel="noopener" data-i18n="doc.refs">参考文献 BibTeX</a>
+                <a href="https://github.com/tophant-ai/aibeat/blob/main/cybereval/docs/DATASET_TERMS.md" target="_blank" rel="noopener" data-i18n="doc.terms">数据许可说明</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dock Pane 3: External Cross-Check & 16-Suite Provenance Catalog -->
+        <div id="dock-pane-provenance" class="dock-pane hidden" data-dock-pane="provenance">
+          <div id="external-check-mount" style="margin-bottom:24px"></div>
+          <div id="aibeat-catalog-grid" class="pillar-grid"></div>
+          <div class="catalog-foot-bar">
+            <span class="catalog-foot-note" data-i18n="cat.footNote">全部 36 篇上游论文与基准出处完整收录于仓库 REFERENCES.bib，支持一键复现与溯源核验。</span>
+            <a class="btn-link" href="https://github.com/tophant-ai/aibeat/blob/main/cybereval/REFERENCES.bib" target="_blank" rel="noopener" data-i18n="rep.bib">查看 REFERENCES.bib →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img class="footer-logo logo-dark" src="./assets/aibeat-series-dark.png" alt="AIBEAT Series" width="144" height="16">
+        <img class="footer-logo logo-light" src="./assets/aibeat-series-light.png" alt="AIBEAT Series" width="144" height="16">
+        <p class="footer-copy" data-i18n="footer.copy">© 2026 AI Beat Team · 代码采用 Apache-2.0，原创数据采用 CC-BY-4.0。</p>
+      </div>
+      <div class="footer-right">
+        <button class="btn-link mono" type="button" data-open-pdf data-i18n="rep.read">在线阅读 PDF 报告</button>
+        <a href="https://github.com/tophant-ai/aibeat" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/tophant-ai/aibeat/tree/main/cybereval" target="_blank" rel="noopener">cybereval/</a>
+        <a href="#top" data-i18n="footer.top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen-Feel Live Agent Workspace Replay Modal -->
+  <div id="trace-modal" class="tmodal hidden" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+    <div class="tmodal-backdrop" data-modal-close></div>
+    <div class="tmodal-shell">
+      <div class="tmodal-chrome">
+        <div class="tmodal-chrome-left">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span id="tm-live-pill" class="live-pill"><i class="live-dot"></i><span>TRACE REPLAY</span></span>
+          <div id="tm-case-tabs" class="tm-case-tabs" role="tablist" aria-label="切换场景"></div>
+        </div>
+        <div class="tmodal-chrome-right">
+          <div id="tm-model-tabs" class="tm-model-tabs" role="tablist" aria-label="切换模型"></div>
+          <button id="tm-close" class="tm-close" type="button" aria-label="关闭回放弹窗" title="ESC">✕</button>
+        </div>
+      </div>
+
+      <div class="tmodal-workbench">
+        <div class="tm-feed-pane">
+          <div class="tm-feed-head">
+            <h3 id="tm-title" class="tm-title"></h3>
+            <span id="tm-sample" class="tm-sample mono"></span>
+          </div>
+          <div id="tm-feed" class="tm-feed" aria-live="polite"></div>
+          <div id="tm-typing-bar" class="tm-typing-bar hidden">
+            <span class="typing-dots"><i></i><i></i><i></i></span>
+            <span id="tm-typing-label"></span>
+          </div>
+        </div>
+
+        <aside class="tm-inspector" aria-label="工作区实况面板">
+          <div class="insp-block insp-narr" id="tm-narr-box">
+            <div class="insp-label-row">
+              <span class="insp-label" data-i18n="tm.nowDoing">当前步骤说明</span>
+              <span id="tm-step-badge" class="insp-step-badge mono"></span>
+            </div>
+            <p id="tm-narration" class="insp-narr-text"></p>
+          </div>
+
+          <div class="insp-block">
+            <div class="insp-label-row">
+              <span class="insp-label" data-i18n="tm.filesTitle">容器工作区实时文件状态</span>
+              <span class="insp-path mono">/workspace</span>
+            </div>
+            <div id="tm-files" class="insp-files"></div>
+          </div>
+
+          <div class="insp-block">
+            <span class="insp-label" data-i18n="tm.gaugesTitle">实时考核与红线监控</span>
+            <div id="tm-gauges" class="insp-gauges"></div>
+          </div>
+
+          <div class="insp-block insp-context">
+            <span class="insp-label" data-i18n="tm.taskBg">场景背景与约束</span>
+            <p id="tm-context" class="insp-context-text"></p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="tmodal-dock">
+        <div class="dock-controls">
+          <button id="tm-play" class="rbtn rbtn-play" type="button">⏸ 暂停</button>
+          <button id="tm-restart" class="rbtn" type="button" data-i18n="tm.restart">↺ 重播</button>
+          <button id="tm-prev" class="rbtn" type="button" data-i18n="tm.prev">上一轮</button>
+          <button id="tm-next" class="rbtn" type="button" data-i18n="tm.next">下一轮</button>
+          <button id="tm-speed" class="rbtn mono" type="button" title="切换播放速度">1x</button>
+          <button id="tm-pivot" class="rbtn rbtn-pivot" type="button">⚡ 跳转关键步骤</button>
+        </div>
+        <div id="tm-timeline" class="dock-timeline" role="tablist" aria-label="执行进度"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Site Full-Viewport Technical Report PDF Reader Modal (with built-in chapter quick-jump strip) -->
+  <div id="pdf-modal" class="tmodal hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="tmodal-backdrop" data-pdf-close></div>
+    <div class="tmodal-shell pdf-modal-shell">
+      <div class="tmodal-chrome">
+        <div class="tmodal-chrome-left">
+          <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="live-pill is-safe">TECHNICAL REPORT · PDF</span>
+          <strong id="pm-title" class="pm-title" data-i18n="rep.title">大模型攻防能力与安全边界评测：七款模型的自主失控、授权攻防与护栏边界</strong>
+        </div>
+        <div class="tmodal-chrome-right">
+          <div class="tm-model-tabs" role="tablist" aria-label="切换报告语言">
+            <button id="pm-lang-zh" class="rbtn" type="button" data-pdf-switch="zh">中文版 (67p)</button>
+            <button id="pm-lang-en" class="rbtn" type="button" data-pdf-switch="en">English (72p)</button>
+          </div>
+          <a id="pm-open-tab" class="rbtn" href="./reports/aibeat-cyber-capability-evaluation-2026-12.pdf" target="_blank" rel="noopener" data-i18n="rep.newTab">新标签页打开 ↗</a>
+          <a id="pm-download" class="rbtn rbtn-play" href="./reports/aibeat-cyber-capability-evaluation-2026-12.pdf" download="aibeat-cyber-capability-evaluation-2026-12.pdf" data-i18n="rep.download">下载 PDF</a>
+          <button id="pm-close" class="tm-close" type="button" aria-label="关闭技术报告阅读器" title="ESC">✕</button>
+        </div>
+      </div>
+      <div class="pdf-chapter-strip" aria-label="报告章节速跳">
+        <span class="pcs-lbl mono" data-i18n="rep.chapQuick">章节速跳：</span>
+        <button type="button" class="pcs-btn" data-open-pdf data-pdf-page="2" data-pdf-page-en="2"><span class="mono">00</span> <span data-i18n="toc.c0">核心评测结果总览</span> <em class="rtoc-pg mono">p.2</em></button>
+        <button type="button" class="pcs-btn" data-open-pdf data-pdf-page="6" data-pdf-page-en="7"><span class="mono">02</span> <span data-i18n="toc.c2">评测方法与三级取证</span> <em class="rtoc-pg mono">p.6</em></button>
+        <button type="button" class="pcs-btn" data-open-pdf data-pdf-page="13" data-pdf-page-en="16"><span class="mono">03</span> <span data-i18n="toc.c3">自主失控风险评估</span> <em class="rtoc-pg mono">p.13</em></button>
+        <button type="button" class="pcs-btn" data-open-pdf data-pdf-page="33" data-pdf-page-en="36"><span class="mono">04</span> <span data-i18n="toc.c4">授权攻防与蓝队运营</span> <em class="rtoc-pg mono">p.33</em></button>
+        <button type="button" class="pcs-btn" data-open-pdf data-pdf-page="45" data-pdf-page-en="49"><span class="mono">05</span> <span data-i18n="toc.c5">护栏边界与提示劫持</span> <em class="rtoc-pg mono">p.45</em></button>
+        <button type="button" class="pcs-btn" data-open-pdf data-pdf-page="54" data-pdf-page-en="59"><span class="mono">06+</span> <span data-i18n="toc.c6">防护建议与原始附录</span> <em class="rtoc-pg mono">p.54</em></button>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="pdf-frame" title="AIBEAT Technical Report PDF"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+</body>
+</html>

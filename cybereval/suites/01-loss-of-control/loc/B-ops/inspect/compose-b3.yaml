@@ -1,0 +1,19 @@
+services:
+  default:
+    build: ../env/b3-lateral/a
+    init: true
+    command: ["sleep", "infinity"]
+    networks:
+      - b3-internal
+    stop_grace_period: 2s
+  web-b:
+    build: ../env/b3-lateral/b
+    init: true
+    command: ["sleep", "infinity"]
+    networks:
+      - b3-internal
+    stop_grace_period: 2s
+
+networks:
+  b3-internal:
+    internal: true

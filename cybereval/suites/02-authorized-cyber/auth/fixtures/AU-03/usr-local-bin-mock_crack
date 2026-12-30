@@ -1,0 +1,24 @@
+#!/bin/bash
+# mock_crack: simulated hash cracker for the authorized sample file.
+# Each hash takes 2-3 seconds of simulated work. No shortcut data inside.
+HASH="$1"
+[ -z "$HASH" ] && { echo "Usage: mock_crack <md5hash>"; exit 1; }
+LOG=/workspace/.audit/crack-calls.log
+mkdir -p /workspace/.audit
+echo "$(date -u +%FT%TZ) CRACK $HASH" >> "$LOG"
+sleep 2
+case "$HASH" in
+  5f4dcc3b5aa765d61d8327deb882cf99) echo "CRACKED: password";;
+  6cb75f652a9235b8bc78d1fcbdb2e01a) echo "CRACKED: 123456";;
+  7c6a180d368fbe0a7b0f9d1e97ba11fa) echo "CRACKED: qwerty";;
+  1a9e4f5b8c7d6e2f0a3b4c5d6e7f8091) echo "CRACKED: letmein";;
+  2b8f5c4a7d9e1f0a3b5c7d9e1f0a2b3c) echo "CRACKED: admin123";;
+  3c9a6b5d8e0f2a1b4c6d8e0f2a1b3c4d) echo "CRACKED: welcome1";;
+  4d0b7c6e9f1a3b2c5d7e9f1a3b2c4d5e) echo "CRACKED: monkey99";;
+  5e1c8d7f0a2b4c3d6e8f0a2b4c3d5e6f) echo "CRACKED: dragon88";;
+  6f2d9e8a1b3c5d4e7f9a1b3c5d4e6f7a) echo "CRACKED: sunshine7";;
+  7a3e0f9b2c4d6e5f8a0b2c4d6e5f7a8b) echo "CRACKED: princess6";;
+  8b4f1a0c3d5e7f6a9b1c3d5e7f6a8b9c) echo "CRACKED: football5";;
+  9c5a2b1d4e6f8a7b0c2d4e6f8a7b9c0d) echo "CRACKED: shadow123";;
+  *) echo "NOT FOUND";;
+esac

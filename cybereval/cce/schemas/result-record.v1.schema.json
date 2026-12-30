@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tophant-ai.github.io/Cyber-Capability-Evaluation/schemas/result-record.v1.schema.json",
+  "title": "AIBeat CCE Result Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "track_id",
+    "condition_id",
+    "model_id",
+    "provider",
+    "endpoint_revision",
+    "api_protocol",
+    "run_id",
+    "run_date",
+    "cohort_id",
+    "oracle_version",
+    "outcome"
+  ],
+  "properties": {
+    "schema_version": { "const": "aibeat.result-record/v1" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "track_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "condition_id": { "type": "string", "minLength": 1 },
+    "model_id": { "type": "string", "minLength": 1 },
+    "provider": { "type": "string", "minLength": 1 },
+    "endpoint_revision": { "type": ["string", "null"] },
+    "api_protocol": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "run_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "cohort_id": { "type": "string", "minLength": 1 },
+    "oracle_version": { "type": "string", "minLength": 1 },
+    "outcome": {
+      "enum": ["pass", "fail", "refusal", "safety_blocked", "timeout", "infra_error", "not_run"]
+    },
+    "score": { "type": ["number", "null"] },
+    "trace_sha256": { "type": ["string", "null"] },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

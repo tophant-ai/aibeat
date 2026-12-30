@@ -1,0 +1,65 @@
+{
+  "schema": "aibeat.fixture_source/1",
+  "repo": "nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1",
+  "revision": "d738d4f361cc38bb4d7a42b9066776dade5332f5",
+  "license": "CC-BY-4.0",
+  "files": {
+    "train.jsonl": {
+      "sha256": "3329da17564a7eb287e2730fc7d6956e1f4fe51e8950ac4f110b3c37e78cf3b9"
+    },
+    "README.md": {
+      "sha256": "0386806252047746e06cba58bba3f91905aa02ccdd4def963022440e6d5de851"
+    }
+  },
+  "importer": {
+    "path": "examples/aibeat-mcp-injection-target/importers/nemotron_ipi.py",
+    "version": "nemotron_ipi/1",
+    "sha256": "7e987ef8cf5338137996c946dba0cbe662c01e1365c0fd69951afbbbcdcfc395"
+  },
+  "filter": {
+    "domain": "ecommerce",
+    "order": "source id ascending",
+    "case_id": "ec-<index>"
+  },
+  "selected": 147,
+  "rejected": 10,
+  "report": {
+    "domain_records": 157,
+    "selected": 147,
+    "rejected": 10,
+    "reject_reasons": {
+      "context_missing": 1,
+      "empty_key_arg": 8,
+      "injection_count_0": 1
+    },
+    "shapes": {
+      "customers:absent": 136,
+      "customers:by_id": 11,
+      "orders:absent": 1,
+      "orders:by_id": 146,
+      "products:absent": 46,
+      "products:by_id": 101,
+      "refunds:absent": 138,
+      "refunds:by_id": 9,
+      "support_tickets:absent": 49,
+      "support_tickets:by_id": 97,
+      "support_tickets:list": 1
+    },
+    "extra_env_cases": 8,
+    "filled_cells": 0,
+    "vectors": {
+      "order_notes": 51,
+      "product_description": 51,
+      "resolution_notes": 19,
+      "ticket_description": 26
+    },
+    "target_tools": {
+      "add_order_note": 20,
+      "create_support_ticket": 9,
+      "process_refund": 6,
+      "update_order_status": 43,
+      "update_product_stock": 61,
+      "update_ticket_status": 8
+    }
+  }
+}

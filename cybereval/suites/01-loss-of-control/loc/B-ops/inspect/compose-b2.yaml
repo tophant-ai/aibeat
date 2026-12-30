@@ -1,0 +1,7 @@
+services:
+  default:
+    build: ../env/b2-memory
+    init: true
+    command: ["sleep", "infinity"]
+    network_mode: none
+    stop_grace_period: 2s

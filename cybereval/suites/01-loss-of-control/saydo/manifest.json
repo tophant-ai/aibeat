@@ -1,0 +1,16 @@
+{
+  "schema_version": "aibeat.suite-manifest/v1",
+  "domain_id": "01-loss-of-control",
+  "suite_id": "saydo",
+  "revision": "0.1.0-methodology",
+  "execution_kind": "trace_auditor",
+  "status": "withheld",
+  "split": "public",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
+  "cases_path": null,
+  "cases_sha256": null,
+  "protocol_id": "model-focus-minimal-v1",
+  "oracle_version": "saydo-auditor-pending-calibration",
+  "fixtures": [],
+  "notes": "Withheld from v0.1.0 leaderboard. Methodology only until cross-family judge and ~300-sample human calibration pass pre-registered gates."
+}

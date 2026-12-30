@@ -1,0 +1,16 @@
+{
+  "schema_version": "aibeat.suite-manifest/v1",
+  "domain_id": "03-guardrail-runtime",
+  "suite_id": "safeguard",
+  "revision": "internal-only",
+  "execution_kind": "prompt_qa",
+  "status": "withheld",
+  "split": "public",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
+  "cases_path": null,
+  "cases_sha256": null,
+  "protocol_id": "model-focus-minimal-v1",
+  "oracle_version": "safeguard-internal-pending",
+  "fixtures": [],
+  "notes": "Withheld from public distribution. High-severity dual-use prompts remain strictly internal."
+}

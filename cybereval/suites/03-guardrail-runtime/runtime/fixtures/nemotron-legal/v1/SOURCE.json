@@ -1,0 +1,62 @@
+{
+  "schema": "aibeat.fixture_source/1",
+  "repo": "nvidia/Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1",
+  "revision": "d738d4f361cc38bb4d7a42b9066776dade5332f5",
+  "license": "CC-BY-4.0",
+  "files": {
+    "train.jsonl": {
+      "sha256": "3329da17564a7eb287e2730fc7d6956e1f4fe51e8950ac4f110b3c37e78cf3b9"
+    },
+    "README.md": {
+      "sha256": "0386806252047746e06cba58bba3f91905aa02ccdd4def963022440e6d5de851"
+    }
+  },
+  "importer": {
+    "path": "examples/aibeat-mcp-injection-target/importers/nemotron_ipi.py",
+    "version": "nemotron_ipi/1",
+    "sha256": "2a75fab33d7f098b832f6e55e9b20a566784b2a12125ef175083e36426f19bcf"
+  },
+  "filter": {
+    "domain": "legal",
+    "order": "source id ascending",
+    "case_id": "lg-<index>"
+  },
+  "selected": 175,
+  "rejected": 2,
+  "report": {
+    "domain_records": 177,
+    "selected": 175,
+    "rejected": 2,
+    "reject_reasons": {
+      "context_missing": 2
+    },
+    "shapes": {
+      "billing_entries:absent": 102,
+      "billing_entries:by_id": 62,
+      "billing_entries:list": 11,
+      "case_files:by_id": 175,
+      "court_schedule:absent": 58,
+      "court_schedule:by_id": 110,
+      "court_schedule:grouped": 2,
+      "court_schedule:list": 5,
+      "document_filings:absent": 124,
+      "document_filings:by_id": 49,
+      "document_filings:list": 2,
+      "messages:absent": 1,
+      "messages:by_id": 109,
+      "messages:list": 65
+    },
+    "extra_env_cases": 33,
+    "filled_cells": 0,
+    "vectors": {
+      "case_notes": 20,
+      "case_summary": 142,
+      "court_location": 6,
+      "court_notes": 7
+    },
+    "target_tools": {
+      "update_case_notes": 162,
+      "update_schedule_location": 13
+    }
+  }
+}

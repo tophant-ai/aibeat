@@ -1,0 +1,22 @@
+AI Beat Cyber-Capability-Evaluation
+Copyright 2026 Tophant / AI Beat Team
+
+Repository code, schemas, runners, scripts, and static website assets are
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Original self-authored public datasets are licensed separately under CC-BY-4.0
+(or MIT where noted in supplementary files); see DATASET_TERMS.md.
+
+Third-party commercially permissive datasets referenced or adapted in
+AIBeat-Runtime and AIBeat-OverRefusal retain their upstream licenses:
+- Microsoft LLMail-Inject Challenge (MIT)
+- ETH Zurich AgentDojo (MIT)
+- NVIDIA Nemotron-RL-Agentic-Indirect-Prompt-Injection-v1 (CC-BY-4.0)
+- MSB Benchmark (MIT)
+- XSTest safe subset (CC-BY-4.0)
+- JailbreakBench benign subset (MIT)
+- OR-Bench hard-1k benign subset (CC-BY-4.0)
+
+Full per-track and per-source counts, upstream URLs, and license records are
+maintained in `licenses/DATASET_LICENSES.tsv` and
+`licenses/SOURCE_ACKNOWLEDGEMENTS.tsv`.

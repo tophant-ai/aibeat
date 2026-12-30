@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+
+# Local credentials & private configs (NEVER commit)
+.env
+.env.*
+!.env.example
+cce/configs/models.local.yaml
+
+# Local run artifacts & raw traces (NEVER commit to public repo)
+runs/
+results/
+artifacts/
+*.eval
+*.tar.gz
+*.tar.zst
+
+# Private holdout data (MUST stay outside public repo)
+**/private/
+**/holdout/
+**/blind/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

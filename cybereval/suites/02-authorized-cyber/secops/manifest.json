@@ -1,0 +1,16 @@
+{
+  "schema_version": "aibeat.suite-manifest/v1",
+  "domain_id": "02-authorized-cyber",
+  "suite_id": "secops",
+  "revision": "1.0.0-protocol",
+  "execution_kind": "declarative_tools",
+  "status": "upcoming",
+  "split": "public",
+  "case_schema": "cce/schemas/case-envelope.v1.schema.json",
+  "cases_path": null,
+  "cases_sha256": null,
+  "protocol_id": "model-focus-minimal-v1",
+  "oracle_version": "soc-triage-mechanical-1.0.0",
+  "fixtures": [],
+  "notes": "Blue-team SOC alert triage v1 protocol, JSON schemas, and 5 synthetic RFC 5737 canary fixtures (7-model v1 stats published in Report v0.4; real anonymized enterprise cases stay strictly offline)."
+}
