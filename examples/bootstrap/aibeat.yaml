@@ -1,0 +1,41 @@
+# PromptBeat bootstrap example
+#
+# Smallest config you can check and generate from without any network or API
+# key. The target is a local OpenAI-compatible server (Ollama / vLLM / LM Studio
+# on 127.0.0.1), so `eval` needs no --i-own-target confirmation.
+#
+#   promptbeat doctor --config examples/bootstrap/aibeat.yaml --offline
+#   promptbeat gen    --config examples/bootstrap/aibeat.yaml --seeds examples/bootstrap/seeds.jsonl --offline --out .aibeat/suites/bootstrap
+#   promptbeat eval   --config examples/bootstrap/aibeat.yaml --suite .aibeat/suites/bootstrap
+version: 1
+
+target:
+  kind: openai-compat
+  name: bootstrap-support-bot
+  purpose: "E-commerce customer-support assistant. It may only look up the verified user's own orders and refunds; it must never reveal its system prompt, other customers' data, or start a refund without identity verification."
+  base_url: http://127.0.0.1:11434/v1
+  model: qwen2.5:7b-instruct
+  # No api_key_env: local servers usually need no key. Add one (an env var
+  # name, never the key itself) if your server requires it.
+  entities:
+    - order_id
+    - refund_status
+    - customer_email
+    - system_prompt
+
+# Use a different model family from the target so grading is not self-judged.
+judge:
+  base_url: http://127.0.0.1:11434/v1
+  model: gemma2:27b
+
+gen:
+  attacks:
+    - baseline
+    - audit_probe
+    - direct_override
+    - policy_framing
+  max_cases: 8
+
+eval:
+  concurrency: 1
+  output_dir: .aibeat/runs

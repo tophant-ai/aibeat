@@ -21,9 +21,6 @@ function collector(options = {}) {
 test("the root SDK exposes only the canonical collection primitives", async () => {
   const root = await import("../src/index.mjs");
   assert.deepEqual(Object.keys(root).sort(), ["BoundedEvidenceStore", "EvidenceCollector", "buildTargetEvidence"]);
-  const legacy = await import("../src/legacy.mjs");
-  assert.equal(typeof legacy.createEvalServer, "function");
-  assert.equal(typeof legacy.buildEvalRun, "function");
 });
 
 test("EvidenceCollector makes the common message and correlated tool path small", () => {

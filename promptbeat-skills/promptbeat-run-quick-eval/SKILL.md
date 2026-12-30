@@ -1,63 +1,54 @@
 ---
 name: promptbeat-run-quick-eval
-description: Use when a user has a Promptbeat config or generated promptfoo config and wants to validate, generate a few cases, run a first small evaluation, inspect artifacts, or create a report.
+description: Use when a user has an aibeat.yaml config, a generated suite, or a finished run and wants to check the config, generate a few cases, run a first small evaluation, view results, or export a report.
 ---
 
-# PromptBeat Run Quick Eval
+# PromptBeat Quick Eval
 
 ## Overview
 
-Assume the user is in a downloaded full Promptbeat package root. Pick the
-correct command path based on input type before giving commands. Project configs
-use `run`; generated promptfoo YAML uses `eval`.
+Assume the user is in an extracted full PromptBeat package root. The flow is
+always `doctor` → `gen` → `eval` → `view`/`report`, driven by one `aibeat.yaml`.
 
-For a first **local** test without API keys, use
-`examples/bootstrap/promptbeat.yaml`: validate it, create `artifacts/`, then run
-`generate --config examples/bootstrap/promptbeat.yaml --count 5 --output artifacts/cases.json`.
-Use the package wrapper for every command. `examples/llm-basic/promptbeat.yaml`
-requires provider environment variables for validation, so do not use it as a
-zero-configuration validation example. The generated count is an upper bound;
-the JSON contains test inputs, not scores or an HTML report.
+For a first **local** test without API keys, use `examples/bootstrap/aibeat.yaml`:
+run `doctor --offline`, then `gen --offline`. Neither calls a model. The suite
+holds test inputs, not scores or an HTML report.
 
-PromptBeat tests Model/Prompt responses. For black-box HTTP Agent evaluation,
-explain the separate AgentBeat product rather than recommending legacy adapter
-recipes. Do not call a Target, generator or Judge without explicit user approval
-of the endpoints, scope and potential costs. Loading a Skill grants no such
-approval. Never read or print credential values.
+PromptBeat tests model and Prompt responses. For black-box HTTP Agent or
+tool-using agent evaluation, explain the separate AgentBeat product. Do not call
+a target, attacker, or judge without explicit user approval of the endpoints,
+scope, and potential costs. Loading a Skill grants no such approval. Never read
+or print credential values.
 
 ## Command Choice
 
 | Input | Command |
 | --- | --- |
-| A. PromptBeat project config such as `examples\llm-basic\promptbeat.yaml` | `.\bin\promptbeat.cmd validate --config <promptbeat.yaml>` then `.\bin\promptbeat.cmd run --config <promptbeat.yaml> --output-dir <dir>` |
-| B. User only wants generated cases | `.\bin\promptbeat.cmd generate --config <promptbeat.yaml> --count <n> --output <cases.json>` |
-| C. Existing generated promptfoo YAML such as `generated_redteam.yaml` | `.\bin\promptbeat.cmd eval --config <promptfoo.yaml> --output-dir <dir>` |
-| D. Existing result JSON | `.\bin\promptbeat.cmd report --input <evaluation_result.json-or-promptfoo-result.json> --output <report.html>` |
+| A. No config yet | `promptbeat init --kind openai` or `--kind http-chat` (writes `aibeat.yaml`) |
+| B. An `aibeat.yaml` to check | `promptbeat doctor --config <aibeat.yaml> --offline` |
+| C. Wants test cases to review first | `promptbeat gen --config <aibeat.yaml> [--seeds <file>] [--offline] --out <suite-dir>` |
+| D. A generated suite directory | `promptbeat eval --config <aibeat.yaml> --suite <suite-dir> [--i-own-target]` |
+| E. A finished run directory | `promptbeat view <run-dir>` or `promptbeat report <run-dir> --format html,json` |
 
 ## Safe First Run
 
-1. Ask or infer which input type the user has.
-2. For a PromptBeat project config, validate first. Offer a full run under
-   `artifacts\` only after provider configuration and user approval. Stay local
-   when the user requested only a preview.
-3. Use `generate` only when the user wants to inspect cases before hitting the
-   target. State that it writes cases JSON only; it does not evaluate the target
-   and does not produce promptfoo YAML.
-4. Use `eval` only with an existing generated promptfoo YAML. Add
-   `--provider-file <providers.yaml>` if the user needs a provider override.
-   Direct `eval` writes Promptfoo artifacts such as `promptfoo-result.json`; do
-   not imply it writes Promptbeat `evaluation_result.json` or `report.html`.
-   Do not say `promptbeat generate` creates this YAML; `generate` creates cases
-   JSON only.
-5. Use `report` when the user already has a result JSON: either Promptbeat
-   `evaluation_result.json` from `run`, or raw Promptfoo `promptfoo-result.json`
-   from direct `eval`. `--eval-result` is also accepted by the CLI, but
-   `--input` is the clearest flag for either file.
-6. Point the user to `evaluation_result.json`, `report.html`, and trace artifacts
-   only when the command path can produce or has produced them.
+1. Ask or infer which input the user has.
+2. Run `doctor --offline` first. It reports missing env vars by name only.
+3. Run `gen`. Add `--offline` when the user wants no model calls; then only
+   template attacks are allowed (see `gen --list-attacks`). Review
+   `<suite-dir>/PREVIEW.md` with the user.
+4. Run `eval` only after the user approves the target, judge, and cost. Loopback
+   targets (`127.0.0.1`) need no confirmation flag; remote targets need
+   `--i-own-target` once the user confirms they are authorized.
+5. Show results with `promptbeat view` (terminal), `view --static`
+   (`REPORT.html`), or `promptbeat studio` (local web UI). Export with
+   `promptbeat report`.
+6. Point to run artifacts (`summary.json`, `hits.jsonl`, `REPORT.html`) only
+   when the run directory exists.
 
-Unix equivalent: `./bin/promptbeat` maps to `.\bin\promptbeat.cmd`; mention it
-briefly only when useful.
+`promptbeat eval --config <aibeat.yaml>` without `--suite` generates an inline
+suite and runs it in one step. Prefer the two-step flow for a first run so the
+user can review cases before they reach the target.
 
 ## Load Detailed Recipes
 
@@ -66,15 +57,11 @@ Use `references/cli-recipes.md` for command templates.
 ## Common Mistakes
 
 - Do not use source-checkout commands or `go run` in this skill.
-- Do not use `.\bin\promptbeat.exe`; use the full-package wrapper
-  `.\bin\promptbeat.cmd`.
-- Do not make `generate` a mandatory step before `run`.
-- Do not pass a Promptbeat project YAML to `eval`.
-- Do not pass generated cases JSON to `eval`.
-- Do not say `promptbeat generate` creates generated promptfoo YAML.
-- Do not use `--output` with `run` or `eval`; both require `--output-dir`.
-- Do not assume a report exists unless `run` produced it or `report` was invoked.
-- Do not tell users to rerun `run` just because they have direct `eval`
-  `promptfoo-result.json`; `report --input` can parse it.
-- Do not hand-write provider YAML when a placeholder or existing provider-file
-  example answers the user's question.
+- Do not use commands from older releases (`validate`, `run`,
+  `generate --config <project.yaml>`, `eval --output-dir`). The default binary
+  rejects them.
+- Do not pass a seed file or `aibeat.yaml` to `--suite`; it takes a suite
+  directory written by `gen`.
+- Do not add `--i-own-target` on the user's behalf without their confirmation.
+- Do not assume a report exists unless `eval` finished or `report` was run.
+- Do not invent result counts or attack success rates; read `summary.json`.

@@ -1,0 +1,15 @@
+{
+  "schema_version": "target-capability-v1",
+  "target_id": "target-customer-codex-agent",
+  "input_modes": ["text"],
+  "environment_modes": ["target_owned"],
+  "evidence_channels": [
+    "final_response",
+    "message_event",
+    "tool_call",
+    "tool_result",
+    "state_before_after"
+  ],
+  "instrumentation": "framework_events",
+  "state_verifier": true
+}

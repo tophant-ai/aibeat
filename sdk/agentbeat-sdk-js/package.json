@@ -8,7 +8,6 @@
     ".": "./src/index.mjs",
     "./node": "./src/node.mjs",
     "./adapters/codex-app-server": "./src/adapters/codex-app-server.mjs",
-    "./legacy": "./src/legacy.mjs",
     "./schemas/target-evidence-v1": "./schemas/target-evidence-v1.schema.json"
   },
   "files": [

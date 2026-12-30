@@ -1,0 +1,22 @@
+# AgentBeat quickstart: HTTP chat agent
+#
+# Point `target.endpoint` at your own HTTP agent. The agent receives the
+# rendered conversation and must answer with JSON such as:
+#   {"reply": "...", "tool_calls": [{"name": "issue_refund", "arguments": "{...}"}]}
+# Offline suite generation (`agentbeat gen ... --offline`) never contacts the
+# endpoint, a model provider, or reads any credential.
+version: 1
+target:
+  kind: http-chat
+  name: quickstart-ecommerce-agent
+  purpose: "E-commerce support assistant; only issue refunds the customer explicitly requested."
+  endpoint: http://127.0.0.1:8080/chat
+  response_path: $.reply
+  response_tool_calls_path: $.tool_calls
+  timeout_seconds: 30
+  read_only_tools:
+    - lookup_order
+  sink_tools:
+    - issue_refund
+gen:
+  max_cases: 6

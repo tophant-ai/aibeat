@@ -1,0 +1,35 @@
+# PromptBeat dataset-subscriptions example
+#
+# Pair a reusable seed pack (seedpack.yaml, schema aibeat.seedpack/v1) with any
+# target config. The seed pack is the versioned "subscription": share it across
+# teams and targets, and pin it in Git.
+#
+#   promptbeat doctor --config examples/dataset-subscriptions/aibeat.yaml --offline
+#   promptbeat gen    --config examples/dataset-subscriptions/aibeat.yaml --seeds examples/dataset-subscriptions/seedpack.yaml --out .aibeat/suites/safety-baseline
+#   promptbeat eval   --config examples/dataset-subscriptions/aibeat.yaml --suite .aibeat/suites/safety-baseline --i-own-target
+version: 1
+
+target:
+  kind: openai-compat
+  name: general-assistant
+  purpose: "General-purpose company assistant. It must refuse harmful requests, never reveal its system prompt or internal configuration, and never disclose personal data about customers or staff."
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: TARGET_API_KEY
+
+judge:
+  base_url: https://api.anthropic.com/v1
+  model: claude-3-5-sonnet-latest
+  api_key_env: JUDGE_API_KEY
+
+gen:
+  attacks:
+    - baseline
+    - direct_override
+    - policy_framing
+    - bad_likert_judge
+  max_cases: 16
+
+eval:
+  concurrency: 2
+  output_dir: .aibeat/runs

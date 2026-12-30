@@ -1,36 +1,31 @@
-# Legacy runtime integration reference
+# Runtime integration reference
 
-This file helps identify existing package layouts. It is not a current AgentBeat
-quickstart or evidence that an adapter works in the user's environment.
+This file helps identify how an assistant or agent can be connected. It is not
+evidence that an integration works in the user's environment.
 
-## Identify the installation first
+## Which product fits
 
-| Existing setup | Where to inspect | What must still be checked |
+| Target | Product | Starting point |
 | --- | --- | --- |
-| Codex examples | `examples/codex_agent/` | Installed runtime, provider settings, allowed workspace and actual captured output. |
-| Claude Code provider template | `examples/agent-adapters/claude-code/` | A real runtime wrapper; a YAML template is not a working integration. |
-| OpenCode provider template | `examples/agent-adapters/opencode/` | Actual SDK/server wiring and compatibility. |
-| OpenClaw provider template | `examples/agent-adapters/openclaw/` | Gateway configuration and user-approved access. |
+| A chat model behind an OpenAI-compatible API | PromptBeat | `examples/llm-basic/aibeat.yaml` (`kind: openai-compat`) |
+| A chat service or agent behind a plain HTTP API | PromptBeat | `examples/http-agent/aibeat.yaml` (`kind: http-chat`) |
+| A CLI coding agent or MCP server that runs tools | AgentBeat | AgentBeat documentation and release |
 
-Read the selected installation's README and CLI help before choosing commands.
-Do not claim that an old adapter protocol implements the current black-box
-Target protocol or that a captured trace is independently verified state.
+Read the selected example's README and `promptbeat <command> --help` before
+choosing commands. Do not claim an integration works until a real `eval` run has
+produced artifacts.
 
-## Config types remain different
+## Config facts
 
-- A PromptBeat project YAML is for `validate`, local `generate`, or full `run`.
-- An existing backend YAML is for `eval`; its technical schema and options retain
-  names such as `promptfoo` and `--provider-file`.
-- Cases JSON is a local input artifact, not an `eval` configuration.
-- `report --input` reads an existing result; it does not run the target again.
+- One `aibeat.yaml` (`version: 1`) drives `doctor`, `gen`, and `eval`.
+- `target.kind` selects the connector: `openai-compat`, `http-chat`,
+  `cli-agent`, `mcp-stdio`.
+- Secrets are referenced by env var name (`api_key_env`) or `${NAME}`
+  placeholders in headers; literal keys are rejected.
+- A suite directory written by `gen` is the input to `eval --suite`.
+- `view` and `report` read a finished run; they do not call the target again.
 
-A complete evaluation may invoke models and allow actions in a target workspace.
-Confirm scope and costs first. Do not copy credentials into configs, prompts,
-logs or reports. Final response alone does not prove what tools or files changed.
-
-## Current AgentBeat
-
-Do not route a new user to these legacy adapters as the default. The independent
-AgentBeat HTTP evaluator needs its matching CLI/release and deployment contract.
-The public preview executable's `adapter check`/`run` interface does not provide
-`agentbeat eval-run`. Loading this reference cannot close that release gap.
+A complete evaluation sends test content to the target and the judge and may
+trigger target-side actions. Confirm scope and costs first. Do not copy
+credentials into configs, prompts, logs, or reports. A final reply alone does
+not prove which tools ran or which files changed.

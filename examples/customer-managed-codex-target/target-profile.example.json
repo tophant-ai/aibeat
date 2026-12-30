@@ -1,0 +1,10 @@
+{
+  "schema_version": "target-profile-v1",
+  "target_id": "target-customer-codex-agent",
+  "connector_id": "business-http-json-v1",
+  "endpoint_ref": "endpoint/customer-codex-agent",
+  "auth_secret_ref": "secret/customer-codex-agent",
+  "environment_ownership": "target_owned",
+  "management_mode": "customer_managed",
+  "execution_route": "direct_target"
+}

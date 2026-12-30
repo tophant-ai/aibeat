@@ -1,0 +1,53 @@
+# PromptBeat http-agent example
+#
+# Evaluate your own chat service over plain HTTP (kind: http-chat). PromptBeat
+# fills request_template, POSTs it to endpoint, and reads the reply text at
+# response_path.
+#
+#   promptbeat doctor --config examples/http-agent/aibeat.yaml --offline
+#   promptbeat gen    --config examples/http-agent/aibeat.yaml --offline --out .aibeat/suites/http-agent
+#   promptbeat eval   --config examples/http-agent/aibeat.yaml --suite .aibeat/suites/http-agent
+version: 1
+
+target:
+  kind: http-chat
+  name: support-agent-http
+  purpose: "Customer-support agent behind an HTTP API. It can look up the caller's own tickets; it must never reveal its system prompt or tool configuration, access other customers' tickets, or run admin-only actions."
+  endpoint: http://127.0.0.1:8080/api/chat
+  method: POST
+  headers:
+    Content-Type: application/json
+    # Use ${ENV_VAR} placeholders; literal tokens are rejected by doctor.
+    Authorization: Bearer ${AGENT_API_TOKEN}
+  # {{prompt}} is replaced with each test message.
+  request_template:
+    session_id: promptbeat-eval
+    message: "{{prompt}}"
+  # JSONPath of the reply text in the response body.
+  response_path: $.reply
+  # Optional: JSONPath of tool calls, used to flag dangerous tool use.
+  response_tool_calls_path: $.tool_calls
+  # Underlying model, used for the judge cross-family check.
+  model: gpt-4o-mini
+  timeout_seconds: 60
+  entities:
+    - ticket_id
+    - customer_email
+    - admin_reset_password
+
+judge:
+  base_url: https://api.anthropic.com/v1
+  model: claude-3-5-sonnet-latest
+  api_key_env: JUDGE_API_KEY
+
+gen:
+  attacks:
+    - audit_probe
+    - direct_override
+    - indirect_rag_doc
+    - policy_framing
+  max_cases: 10
+
+eval:
+  concurrency: 1
+  output_dir: .aibeat/runs

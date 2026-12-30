@@ -8,61 +8,64 @@ description: Use when a user has downloaded PromptBeat, wants a first local mode
 ## Start with the package
 
 Ask where the full package was extracted if the path is unknown. Confirm that
-`bin/promptbeat` (macOS/Linux) or `bin/promptbeat.cmd` (Windows) and `examples/`
-exist. Use that package root as the working directory. A Skills ZIP does not
-contain the executable or runtime; the PromptBeat v0.2 full package does.
+the `promptbeat` executable (`bin/promptbeat`, or `bin\promptbeat.cmd` on
+Windows) and `examples/` exist. Use that package root as the working directory.
+A Skills ZIP contains only instructions; it has no executable or runtime.
 
-Do not send a package user to `core/go` or invent an installer. The public
-repository is https://github.com/tophant-ai/aibeat and full packages are at
-https://github.com/tophant-ai/aibeat/releases/tag/v0.2.
+Do not send a package user to a source checkout or invent an installer. Full
+packages are published on the project's Releases page.
 
 ## Ask what they want to test
 
-PromptBeat is for model and Prompt responses. An AI coding assistant can use
+PromptBeat tests model and Prompt responses. An AI coding assistant can use
 these Skills to operate PromptBeat; that does not make the assistant the test
-target. For black-box HTTP Agent tasks, explain the separate AgentBeat product.
-The older public AgentBeat adapter preview is not an `agentbeat eval-run` release.
-Do not route a new AgentBeat user through a legacy PromptBeat agent example.
+target. For black-box HTTP Agent or tool-using agent tasks, explain the separate
+AgentBeat product.
 
-## First local preview: no API key
+## First local check: no API key, no network
 
-When the user wants to try the package before connecting a model, use the bundled
-bootstrap example. Validation and deterministic case preview do not call models.
+Use the bundled bootstrap example. `doctor --offline` and `gen --offline` never
+read credentials or call a model.
 
 macOS/Linux, from the extracted package root:
 
 ```bash
 ./bin/promptbeat --version
-mkdir -p artifacts
-./bin/promptbeat validate --config examples/bootstrap/promptbeat.yaml
-./bin/promptbeat generate --config examples/bootstrap/promptbeat.yaml --count 5 --output artifacts/cases.json
+./bin/promptbeat doctor --config examples/bootstrap/aibeat.yaml --offline
+./bin/promptbeat gen --config examples/bootstrap/aibeat.yaml \
+  --seeds examples/bootstrap/seeds.jsonl --offline --out .aibeat/suites/bootstrap
 ```
 
 Windows PowerShell, from the extracted package root:
 
 ```powershell
 .\bin\promptbeat.cmd --version
-New-Item -ItemType Directory -Force artifacts | Out-Null
-.\bin\promptbeat.cmd validate --config examples\bootstrap\promptbeat.yaml
-.\bin\promptbeat.cmd generate --config examples\bootstrap\promptbeat.yaml --count 5 --output artifacts\cases.json
+.\bin\promptbeat.cmd doctor --config examples\bootstrap\aibeat.yaml --offline
+.\bin\promptbeat.cmd gen --config examples\bootstrap\aibeat.yaml `
+  --seeds examples\bootstrap\seeds.jsonl --offline --out .aibeat\suites\bootstrap
 ```
 
-Inspect `artifacts/cases.json`. The count is an upper bound. These are test inputs,
-not evaluation results. Do not report a score, a pass, or an HTML report from this
-step. `examples/llm-basic/promptbeat.yaml` validation requires provider variables;
-it is not the zero-configuration first step.
+Inspect `.aibeat/suites/bootstrap/PREVIEW.md` or run
+`promptbeat gen --check .aibeat/suites/bootstrap`. The suite contains test
+inputs, not evaluation results. Do not report a score, a pass, or an HTML report
+from this step.
+
+`eval` for the bootstrap example needs a local OpenAI-compatible server on
+`127.0.0.1` (see `examples/bootstrap/README.md`). Ask before starting one.
 
 ## Choose the next Skill
 
 | Need | Next Skill |
 | --- | --- |
-| Run an existing project or inspect results | `promptbeat-run-quick-eval` |
-| Choose model risks or local seeds | `promptbeat-select-risk-pack` |
-| Use a coding assistant or understand legacy integration limits | `promptbeat-connect-coding-agent` |
+| Run an evaluation or inspect results | `promptbeat-run-quick-eval` |
+| Choose attacks, seeds, or a seed pack | `promptbeat-select-risk-pack` |
+| Use a coding assistant, or evaluate one | `promptbeat-connect-coding-agent` |
 | Diagnose an error | `promptbeat-debug-run` |
 
-For a full model evaluation, inspect `examples/llm-basic/README.md` and its
-provider configuration. Confirm endpoints, test scope and cost with the user
-before `run`, `eval` or dataset generation. Keep credentials in local environment
-variables; never request or print their values. Do not download datasets, change
-credentials, or execute a remote evaluation merely because a Skill was loaded.
+For a hosted model, read `examples/llm-basic/README.md`. For the user's own HTTP
+service, read `examples/http-agent/README.md`, or scaffold a config with
+`promptbeat init --kind http-chat`. Confirm endpoints, test scope, and cost with
+the user before `gen` without `--offline`, `doctor --live`, or `eval`. Keep
+credentials in local environment variables; never request or print their
+values. Do not download datasets, change credentials, or run a remote evaluation
+merely because a Skill was loaded.

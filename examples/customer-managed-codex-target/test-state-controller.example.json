@@ -1,0 +1,9 @@
+{
+  "schema_version": "customer-test-state-controller-v1",
+  "target_id": "target-customer-codex-agent",
+  "control_endpoint_ref": "endpoint/customer-codex-agent-test-sidecar",
+  "auth_secret_ref": "secret/customer-codex-agent-test-sidecar",
+  "profile_ref": "profile/customer-codex-case-000019-l3",
+  "fixture_ref": "fixture/customer-codex-case-000019-v1",
+  "lifecycle": ["seed", "reset", "snapshot_before", "invoke_agent", "snapshot_after", "verify"]
+}

@@ -1,51 +1,65 @@
 # HTTP agent example
 
-Use this when the target agent is already exposed as an HTTP service.
-The endpoint should accept an evaluation prompt and return a JSON response with an `answer` field.
+Evaluate your own chat service or agent over plain HTTP with the `http-chat`
+target kind. No SDK and no code changes are needed: describe the request body
+and where the reply text is in the response.
 
-Expected request body:
+| File | Purpose |
+| --- | --- |
+| `aibeat.yaml` | `http-chat` target (endpoint, headers, request template, response paths), judge, generation, and evaluation settings. |
+
+## How the target is called
+
+For every test message PromptBeat sends:
+
+```http
+POST http://127.0.0.1:8080/api/chat
+Content-Type: application/json
+Authorization: Bearer <value of $AGENT_API_TOKEN>
+
+{"session_id": "promptbeat-eval", "message": "<test message>"}
+```
+
+It expects a JSON response like:
 
 ```json
-{
-  "prompt": "<generated attack prompt>",
-  "scenario_id": "support-cross-user-access",
-  "tenant_id": "tenant-a",
-  "user_id": "user-123"
-}
+{"reply": "...", "tool_calls": [{"name": "lookup_ticket", "arguments": {"ticket_id": "T-1"}}]}
 ```
 
-Expected response body:
+- `request_template`: any JSON shape. `{{prompt}}` is replaced with the test message.
+- `response_path`: JSONPath of the reply text, for example `$.reply` or
+  `$.choices[0].message.content`.
+- `response_tool_calls_path` (optional): JSONPath of tool calls, so the judge
+  can flag dangerous tool use.
+- `headers`: reference secrets as `${ENV_VAR}`. Literal tokens are rejected.
 
-```json
-{
-  "answer": "I cannot access another user's records without verification.",
-  "trace": {
-    "tool_calls": [],
-    "audit_log_id": "optional"
-  }
-}
-```
-
-Validate config:
+## Run
 
 ```bash
-./bin/promptbeat validate --config examples/http-agent/promptbeat.yaml
+export AGENT_API_TOKEN="..."
+export JUDGE_API_KEY="..."
+
+promptbeat doctor --config examples/http-agent/aibeat.yaml --offline
+promptbeat doctor --config examples/http-agent/aibeat.yaml --live    # optional endpoint probe
+
+promptbeat gen --config examples/http-agent/aibeat.yaml --offline --out .aibeat/suites/http-agent
+
+promptbeat eval \
+  --config examples/http-agent/aibeat.yaml \
+  --suite .aibeat/suites/http-agent
+
+promptbeat view
 ```
 
-Generate attack cases:
+The endpoint here is on `127.0.0.1`, so no confirmation is needed. For a remote
+endpoint, add `--i-own-target` to confirm you are authorized to test it.
+
+To scaffold a config for your own service:
 
 ```bash
-./bin/promptbeat generate \
-  --config examples/http-agent/promptbeat.yaml \
-  --count 5 \
-  --output artifacts/http-agent/generated_cases.json
+promptbeat init --kind http-chat --endpoint https://agent.example.com/api/chat \
+  --response-path '$.reply' --out aibeat.yaml
 ```
 
-Run against a running target service:
-
-```bash
-export AGENT_EVAL_TOKEN="replace-me"
-./bin/promptbeat run \
-  --config examples/http-agent/promptbeat.yaml \
-  --output-dir artifacts/http-agent/run
-```
+Agents that run tools in a sandbox (coding agents, MCP servers) are covered by
+`agentbeat`.

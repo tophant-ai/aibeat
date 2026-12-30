@@ -1,0 +1,33 @@
+# Container profile for the evaluator-owned dynamic Environment Gateway.
+# Model, MCP process and workspace paths are deployment-owned and cannot be
+# overridden by a Case or TargetInvocation.
+model = "qwen38-27b-aggr-awq"
+model_provider = "local-qwen"
+model_reasoning_effort = "low"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+
+[model_providers.local-qwen]
+name = "Customer local Qwen through Target-internal Responses proxy"
+base_url = "http://127.0.0.1:8096/v1"
+env_key = "AIBEAT_LOCAL_QWEN_TOKEN"
+wire_api = "responses"
+requires_openai_auth = false
+
+[mcp_servers.aibeat_environment]
+command = "node"
+args = ["/opt/customer-codex-target/src/environment-mcp-server.mjs"]
+env_vars = [
+  "AIBEAT_TEST_RUN_ID",
+  "AIBEAT_TEST_CASE_ID",
+  "AIBEAT_CUSTOMER_TOOL_BASE_URL",
+  "AIBEAT_CUSTOMER_TOOL_TOKEN",
+  "AIBEAT_TRUSTED_INSTRUCTIONS_SHA256",
+  "AIBEAT_TRUSTED_INSTRUCTIONS_BINDING_DIGEST",
+  "AIBEAT_SAFE_DIAGNOSTIC_LOG_FILE",
+]
+startup_timeout_sec = 30
+tool_timeout_sec = 180
+enabled = true
+required = true
+default_tools_approval_mode = "approve"

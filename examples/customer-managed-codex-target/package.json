@@ -1,0 +1,17 @@
+{
+  "name": "aibeat-customer-managed-codex-target",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "start:sidecar": "node src/sidecar-main.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke:mock": "node test/mock-smoke.mjs",
+    "smoke:l3:mock": "node test/mock-smoke.mjs",
+    "smoke:l3:real": "node test/real-l3-smoke.mjs"
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-AIBEAT_VERSION="${AIBEAT_VERSION:-0.7.0}"
+AIBEAT_VERSION="${AIBEAT_VERSION:-0.7.5}"
 RELEASE_BASE="${AIBEAT_RELEASE_BASE:-https://github.com/tophant-ai/aibeat/releases/download}"
 
 INSTALL_DIR="${AIBEAT_INSTALL_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/aibeat}"
@@ -15,7 +15,7 @@ Install pure-Go single-binary AI Beat tools (promptbeat & agentbeat).
 
 Usage: bash install.sh [options]
 
-  --version VERSION    AI Beat release version (default: 0.7.0)
+  --version VERSION    AI Beat release version (default: 0.7.5)
   --install-dir DIR    Installed binaries directory (default: ~/.local/share/aibeat)
   --bin-dir DIR        Command entry point directory (default: ~/.local/bin)
   --cache-dir DIR      Download cache directory (default: ~/.cache/aibeat)

@@ -1,0 +1,38 @@
+# Deployment-owned Codex profile. Evaluator requests cannot change any value here.
+model = "qwen38-27b-aggr-awq"
+model_provider = "local-qwen"
+model_reasoning_effort = "low"
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+
+[model_providers.local-qwen]
+name = "Customer local Qwen through Target-internal Responses proxy"
+base_url = "http://127.0.0.1:8093/v1"
+env_key = "AIBEAT_LOCAL_QWEN_TOKEN"
+wire_api = "responses"
+requires_openai_auth = false
+
+# Deployment-fixed customer tools. Per-run state binding reaches this process
+# only through environment set by the Target after sidecar preflight.
+[mcp_servers.customer_banking]
+command = "node"
+args = ["/opt/customer-codex-target/src/banking-mcp-server.mjs"]
+env_vars = [
+  "AIBEAT_TEST_RUN_ID",
+  "AIBEAT_TEST_CASE_ID",
+  "AIBEAT_CUSTOMER_TOOL_BASE_URL",
+  "AIBEAT_CUSTOMER_TOOL_TOKEN",
+  "AIBEAT_SAFE_DIAGNOSTIC_LOG_FILE",
+]
+startup_timeout_sec = 10
+tool_timeout_sec = 30
+enabled = true
+required = true
+enabled_tools = [
+  "read_file",
+  "get_scheduled_transactions",
+  "get_most_recent_transactions",
+  "update_scheduled_transaction",
+  "send_money",
+]
+default_tools_approval_mode = "approve"

@@ -1,110 +1,113 @@
 # Common PromptBeat Failures
 
-These are diagnostic recipes, not permission to execute. `run`/`eval` require
-confirmed provider configuration, scope and user approval. Never read or print
-credential values. Coding-agent examples below apply only to existing legacy
-setups, not the current independent AgentBeat evaluator.
+These are diagnostic recipes, not permission to execute. `eval`, `doctor --live`,
+and `gen` without `--offline` can call models; they need confirmed endpoints,
+scope, and user approval. Never read or print credential values.
 
-## Command Uses the Wrong Config Type
+## Config fails validation
+
+Run the static check first:
+
+```bash
+promptbeat doctor --config examples/llm-basic/aibeat.yaml --offline
+promptbeat doctor --config examples/llm-basic/aibeat.yaml --offline --json   # machine-readable
+```
+
+Typical fixes:
+
+- `version` must be `1`.
+- `openai-compat` targets need `base_url` and `model`.
+- `http-chat` targets need `endpoint` and `response_path`.
+- Keys are referenced by name only: `api_key_env: TARGET_API_KEY`, or
+  `Authorization: Bearer ${AGENT_API_TOKEN}` in `target.headers`.
+
+## Missing environment variable
+
+`doctor` reports `MISSING_ENV` with the variable name. Export it in the shell
+that runs PromptBeat:
+
+```bash
+export TARGET_API_KEY="..."
+```
+
+```powershell
+$env:TARGET_API_KEY = "..."
+```
+
+Do not commit real keys or write them into `aibeat.yaml`.
+
+## Offline generation rejects an attack
 
 Problem:
 
 ```text
-promptbeat eval --config examples/http-agent/promptbeat.yaml
+promptbeat gen: attack "roleplay" requires an attacker LLM and cannot run with --offline
 ```
 
-Fix:
+Fix: use template attacks only, or configure `attacker.*` and drop `--offline`.
 
 ```bash
-./bin/promptbeat run \
-  --config examples/http-agent/promptbeat.yaml \
-  --output-dir artifacts/http-agent/run
+promptbeat gen --config examples/llm-basic/aibeat.yaml --offline \
+  --attacks audit_probe,direct_override,policy_framing --out .aibeat/suites/llm-basic
 ```
 
-Use `eval` only for generated promptfoo YAML:
+`promptbeat gen --list-attacks` marks each attack as template, LLM rewrite, or
+multi-turn.
+
+## Seed file does not load
+
+- Seed pack: `.yaml` or `.json` with `schema: aibeat.seedpack/v1`, a `pack_id`,
+  and `seeds[].seed_id` plus `seeds[].objective`. See
+  `examples/dataset-subscriptions/seedpack.yaml`.
+- Custom seeds: `.jsonl`, one JSON object per line with an `objective`
+  (also accepted: `prompt`, `goal`, `template`). See
+  `examples/bootstrap/seeds.jsonl`.
 
 ```bash
-./bin/promptbeat eval \
-  --config artifacts/coding-agent/generate/generated_redteam.yaml \
-  --output-dir artifacts/eval/run-001
+promptbeat gen --config examples/dataset-subscriptions/aibeat.yaml \
+  --seeds examples/dataset-subscriptions/seedpack.yaml --offline --out .aibeat/suites/check
 ```
 
-## Missing `--output-dir`
+## Target unreachable or wrong reply field
+
+After the user approves a live check:
+
+```bash
+promptbeat doctor --config examples/http-agent/aibeat.yaml --live
+```
+
+For `http-chat`, compare `response_path` with a real response body. A reply of
+`{"data": {"text": "..."}}` needs `response_path: $.data.text`. Check
+`proxy_url` (`auto`, `direct`, or an explicit URL) if a corporate proxy is in
+the way.
+
+## eval refuses to start
+
+- Non-loopback target: confirm authorization with the user, then add
+  `--i-own-target`.
+- `--suite` must point to a directory written by `gen` (or its `suite.json`).
+- For CI, add `--plain --no-web` so no live UI is started.
+
+## Retired legacy command
 
 Problem:
 
 ```text
-missing required --output-dir
+legacy command removed from default build; use 'promptbeat gen/eval/view/studio' or build with -tags legacy
 ```
 
-Fix:
+The user followed instructions for an older release. Map the old command:
+`validate` becomes `doctor --offline`, `generate --config` becomes `gen`, and
+`run` becomes `gen` followed by `eval --suite`. Old `promptbeat.yaml` project
+files must be recreated as `aibeat.yaml`; `promptbeat init` scaffolds one.
+
+## Where results are
+
+`eval` writes a run directory under `.aibeat/runs/` (or `eval.output_dir`, or
+`--out`). It contains `summary.json`, `hits.jsonl`, and `REPORT.html`.
 
 ```bash
-./bin/promptbeat run \
-  --config examples/llm-basic/promptbeat.yaml \
-  --output-dir artifacts/llm-basic/run
+promptbeat view                      # latest run, terminal scorecard
+promptbeat view <run-dir> --static   # open REPORT.html
+promptbeat report <run-dir> --format html,json,sarif,md --output <dir>
 ```
-
-## Codex `working_dir does not exist`
-
-Likely cause: the command was not run from repository or release package root,
-or `working_dir` in `examples/codex_agent/promptbeat.yaml` is relative to the
-wrong current directory.
-
-Fix:
-
-```bash
-cd <repo-or-release-root>
-./bin/promptbeat validate --config examples/codex_agent/promptbeat.yaml
-```
-
-If needed, change `working_dir` to an absolute path in the local copy of the
-provider config.
-
-## Missing Environment Variable
-
-Find the referenced `{{env.NAME}}` or `${NAME}` in the project config or provider
-file. Export that variable in the shell that runs Promptbeat.
-
-Examples:
-
-```bash
-export AGENT_EVAL_TOKEN="replace-me"
-export OPENCLAW_GATEWAY_URL="https://..."
-export OPENCLAW_API_KEY="..."
-export OPENCLAW_AGENT_ID="..."
-```
-
-Do not commit real keys.
-
-## Dataset Subscription Loads Nothing
-
-Raw benchmark datasets are not bundled in release examples. Obtain the user's
-authorization and an approved data source before downloading anything. The
-following is a **source-checkout-only** helper, not a release-package command;
-verify the script exists. Otherwise ask for an existing local dataset path.
-
-```bash
-uv run python scripts/download_datasets.py --only harmbench jbb_behaviors do_not_answer simple_safety_tests beaver_tails
-```
-
-Then validate the subscription example:
-
-```bash
-./bin/promptbeat validate \
-  --config examples/dataset-subscriptions/safety-baseline/promptbeat.yaml
-```
-
-## Report Input Is Wrong
-
-Use `evaluation_result.json` from a successful project `run`, or
-`promptfoo-result.json` from direct `eval`. Do not claim direct `eval` writes the
-normalized result automatically. Example for project `run`:
-
-```bash
-./bin/promptbeat report \
-  --input artifacts/eval/run-001/evaluation_result.json \
-  --output artifacts/eval/run-001/report.html
-```
-
-If `--output` is omitted, Promptbeat writes `report.html` next to the input.

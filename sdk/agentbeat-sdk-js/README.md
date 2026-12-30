@@ -11,7 +11,7 @@ state is produced independently by the registered State Controller.
 
 ## Use the bundled 1.0.0 source
 
-AIBeat CLI 0.5.0 bundles this SDK as source; this release does **not** claim an
+AI Beat releases bundle this SDK as source; this release does **not** claim an
 npm registry publication. Node 18+ is required for your Target, not the evaluator.
 From this repository root (`examples/agentbeat-sdk-target/target.mjs`) or an
 extracted AgentBeat release archive (`examples/sdk-target/target.mjs`), the
@@ -105,9 +105,7 @@ logic. The complete thin wrapper is in
 - `agentbeat-sdk`: `EvidenceCollector`, `BoundedEvidenceStore`,
   `buildTargetEvidence`;
 - `agentbeat-sdk/node`: canonical Node Target server and bearer-token helper;
-- `agentbeat-sdk/adapters/codex-app-server`: Codex notification projection;
-- `agentbeat-sdk/legacy`: explicit compatibility exports for the old
-  SDK-hosted EvalRun/Judge flow. New integrations must not use this subpath.
+- `agentbeat-sdk/adapters/codex-app-server`: Codex notification projection.
 
 ## Verification
 

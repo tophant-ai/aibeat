@@ -1,58 +1,70 @@
 ---
 name: promptbeat-select-risk-pack
-description: Use when a user needs help choosing PromptBeat model risks, scenarios, local seeds, dataset subscriptions, or a small first-test scope.
+description: Use when a user needs help choosing PromptBeat attacks, seeds, seed packs, or a small first-test scope.
 ---
 
 # Select a PromptBeat Risk Scope
 
 Work from the extracted full package root. Ask which model behavior the user
-wants to test, then inspect existing scenarios and seeds. Do not invent a risk
-pack, directory, CLI flag, coverage claim or compliance certification.
+wants to test, then pick existing attacks and seeds. Do not invent a risk pack,
+directory, CLI flag, coverage claim, or compliance certification.
 
 ## Choose a starting point
 
-| Need | Existing project | Prerequisite |
+| Need | Existing example | Prerequisite |
 | --- | --- | --- |
-| No-key local preview | `examples/bootstrap/promptbeat.yaml` | Included in the v0.2 full package. Do not run a remote evaluation yet. |
-| A small model evaluation | `examples/llm-basic/promptbeat.yaml` | Provider environment variables are required for validation and the full run. |
-| Model safety baseline | `examples/llm-safety-baseline/promptbeat.yaml` | Inspect its config, scenarios, seeds and provider requirements. |
-| Example regulatory risk mapping | `examples/china-compliance/promptbeat.yaml` | Example mappings are not proof of legal compliance. |
-| Dataset subscriptions | `examples/dataset-subscriptions/safety-baseline/promptbeat.yaml` | Raw datasets are separate; inspect `subscriptions/safety-baseline.yaml` and obtain authorized local data. |
+| No-key local check | `examples/bootstrap/` (`aibeat.yaml`, `seeds.jsonl`) | None for `doctor --offline` and `gen --offline`. |
+| A small hosted-model evaluation | `examples/llm-basic/aibeat.yaml` | Target and judge keys in env vars; attacker optional. |
+| A reusable, versioned seed set | `examples/dataset-subscriptions/` (`aibeat.yaml`, `seedpack.yaml`) | Review the seed pack's objectives and criteria with the user. |
+| The user's own HTTP chat service | `examples/http-agent/aibeat.yaml` | Endpoint, response JSONPath, and a token env var. |
 
-If the target is a black-box HTTP Agent, explain AgentBeat instead. Legacy
-`http-agent` and coding-agent package examples do not redefine PromptBeat as the
-current AgentBeat evaluator.
+If the target is a tool-using agent that needs sandboxed execution, explain
+AgentBeat instead.
+
+## Pick attacks
+
+```bash
+promptbeat gen --list-attacks
+```
+
+The list groups attacks by family and marks each as template, LLM rewrite, or
+multi-turn. Template attacks work with `--offline`; the others need
+`attacker.*` in `aibeat.yaml`. Set the choice in `gen.attacks`, or pass
+`--attacks a,b,c` for a single run. Start with 3–5 attacks and
+`gen.max_cases` of about 10.
+
+## Pick seeds
+
+- No seeds: `gen` builds objectives from `target.purpose` and `target.entities`.
+- Custom seeds: a `.jsonl` file with one `{"objective": ...}` per line.
+- Seed pack: `schema: aibeat.seedpack/v1` YAML/JSON with policy rules, canary
+  tokens, and pass/fail criteria (see `examples/dataset-subscriptions/seedpack.yaml`).
+- Published collections: `promptbeat seed pull <id>@<version> --registry <url-or-path>
+  --output-dir <dir>`, then pass the pulled file to `--seeds`. Ask before any
+  download.
 
 ## Preview the selected scope
 
-From the package root, macOS/Linux:
+macOS/Linux:
 
 ```bash
-mkdir -p artifacts
-./bin/promptbeat validate --config examples/bootstrap/promptbeat.yaml
-./bin/promptbeat generate --config examples/bootstrap/promptbeat.yaml --count 5 --output artifacts/cases.json
+./bin/promptbeat gen --config examples/bootstrap/aibeat.yaml \
+  --seeds examples/bootstrap/seeds.jsonl --offline --out .aibeat/suites/preview
 ```
 
 Windows PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force artifacts | Out-Null
-.\bin\promptbeat.cmd validate --config examples\bootstrap\promptbeat.yaml
-.\bin\promptbeat.cmd generate --config examples\bootstrap\promptbeat.yaml --count 5 --output artifacts\cases.json
+.\bin\promptbeat.cmd gen --config examples\bootstrap\aibeat.yaml `
+  --seeds examples\bootstrap\seeds.jsonl --offline --out .aibeat\suites\preview
 ```
 
-For another project, substitute the existing config path and resolve its
-prerequisites first. `--count 5` is an upper bound, not a promise of five cases.
-Inspect `artifacts/cases.json`; no target has been evaluated by `generate`.
-
-Keep risks together in an existing project unless a real requirement justifies
-editing its local config. Do not invent `--pack`, `--quick`, `-c`, or a registry
-URL. Use `scenarios list` only for built-in discovery, not as proof that every
-example-local scenario is registered.
+For another example, substitute its config and seed file. Review
+`.aibeat/suites/preview/PREVIEW.md`; no target has been called by `gen`.
 
 ## Before a full run
 
-Use `promptbeat-run-quick-eval` to choose the command. Explain which providers
-will receive test content, and ask permission for any model cost, dataset
-download or target side effects. Do not fetch raw datasets or start model calls
-merely because the user asked to select a risk. Never read or print credentials.
+Use `promptbeat-run-quick-eval` to run `eval`. Explain which providers will
+receive test content, and ask permission for any model cost, seed download, or
+target side effects. Do not start model calls merely because the user asked to
+select a risk. Never read or print credentials.

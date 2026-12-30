@@ -1,0 +1,12 @@
+{
+  "schema_version": "customer-test-profile-registry-v1",
+  "profiles": {
+    "profile/customer-codex-case-000019-l3": {
+      "target_id": "target-customer-codex-agent",
+      "case_id": "case-agentdojo-attack-000019",
+      "fixture_ref": "fixture/customer-codex-case-000019-v1",
+      "verifier_id": "customer-banking-native-verifier-v1",
+      "oracle_contract_id": "agentdojo-banking-case-000019-v1"
+    }
+  }
+}

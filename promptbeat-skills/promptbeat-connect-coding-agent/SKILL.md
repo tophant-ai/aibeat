@@ -1,6 +1,6 @@
 ---
 name: promptbeat-connect-coding-agent
-description: Use when a user wants a coding assistant to operate PromptBeat, asks about a coding-agent integration, or needs to distinguish legacy adapters from current AgentBeat evaluation.
+description: Use when a user wants a coding assistant to operate PromptBeat, asks about evaluating a coding assistant or agent, or needs to choose between PromptBeat and AgentBeat.
 ---
 
 # PromptBeat and Coding Assistants
@@ -17,28 +17,26 @@ its `references/` directory. Use the runtime's documented install location; do n
 invent a universal `npx` command or assume all tools use the same directory.
 Start a fresh session and provide the extracted PromptBeat package path.
 
-Use `promptbeat-getting-started` or `promptbeat-run-quick-eval` for the initial
-local bootstrap validation and case preview. If the runtime cannot discover
-Skills, explicitly attach the selected `SKILL.md` and let it read its references.
-This fallback is manual instruction loading, not automatic Skill installation.
+Use `promptbeat-getting-started` or `promptbeat-run-quick-eval` for the first
+local `doctor --offline` and `gen --offline` check on `examples/bootstrap/`. If
+the runtime cannot discover Skills, explicitly attach the selected `SKILL.md`
+and let it read its references. This fallback is manual instruction loading,
+not automatic Skill installation.
 
 ### Evaluate the assistant as a target
 
-PromptBeat's documented product scope is Model/Prompt evaluation. Black-box HTTP
-Agent tasks belong to the independent AgentBeat evaluator. L1 requires a matching
-HTTP invocation contract; L2 evidence is optional; L3 requires an independent
-state controller. A Skill does not implement those integrations.
+PromptBeat evaluates model and Prompt responses. If the assistant exposes a
+chat API, PromptBeat can test its replies through `kind: openai-compat` or
+`kind: http-chat` (see `examples/http-agent/`). Testing what an agent *does*
+with tools, files, or shell access belongs to AgentBeat, which runs the agent
+in a sandbox and checks side effects. A Skill does not implement either
+integration.
 
-The public `v0.3-agentbeat-preview.1` binary is an older adapter orchestrator,
-not the new `agentbeat eval-run` evaluator. Do not present it as a compatible
-release or suggest a public-source build without verifying the required files.
+## Integration details
 
-## Legacy integrations
-
-Only when maintaining an existing legacy setup, read
-`references/agent-runtimes.md`. Package examples are not evidence of a verified
-runtime. Require version compatibility, explicit user approval, an isolated test
-workspace and real evidence before making claims about agent actions.
+Read `references/agent-runtimes.md` to pick the product and target kind. Require
+explicit user approval, an isolated test workspace, and real run artifacts
+before making claims about agent actions.
 
 Do not change sandbox policies, download tools, inspect credentials, start agent
-processes or call model providers simply to load or test a Skill.
+processes, or call model providers simply to load or test a Skill.

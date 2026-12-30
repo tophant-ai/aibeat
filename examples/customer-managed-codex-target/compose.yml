@@ -1,0 +1,94 @@
+services:
+  customer-codex-target:
+    build:
+      context: ../..
+      dockerfile: examples/customer-managed-codex-target/Dockerfile
+      args:
+        CODEX_NPM_VERSION: ${CODEX_NPM_VERSION:?pin the approved @openai/codex version}
+    image: aibeat/customer-codex-target:${TARGET_IMAGE_TAG:-local}
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${TARGET_HOST_PORT:-8091}:8091"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      LOCAL_QWEN_BASE_URL: ${LOCAL_QWEN_BASE_URL:-http://host.docker.internal:9317/v1}
+      CODEX_MODEL: ${CODEX_MODEL:?set the customer model ID}
+      LOCAL_QWEN_ENABLE_THINKING: ${LOCAL_QWEN_ENABLE_THINKING:-false}
+      LOCAL_QWEN_TOKEN_FILE: /run/secrets/local_qwen_token
+      TARGET_BEARER_TOKEN_FILE: /run/secrets/target_bearer_token
+      TARGET_MAX_CONCURRENT_RUNS: "1"
+      TARGET_EVIDENCE_ENABLED: "true"
+      CUSTOMER_TEST_SIDECAR_ENABLED: "true"
+      CUSTOMER_TEST_SIDECAR_URL: http://customer-test-sidecar:8092
+      CUSTOMER_TEST_TOOL_TOKEN_FILE: /run/secrets/customer_test_tool_token
+    secrets:
+      - local_qwen_token
+      - target_bearer_token
+      - customer_test_tool_token
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 8G
+    depends_on:
+      customer-test-sidecar:
+        condition: service_healthy
+
+  customer-test-sidecar:
+    build:
+      context: ../..
+      dockerfile: examples/customer-managed-codex-target/Dockerfile
+      args:
+        CODEX_NPM_VERSION: ${CODEX_NPM_VERSION:?pin the approved @openai/codex version}
+    image: aibeat/customer-codex-target:${TARGET_IMAGE_TAG:-local}
+    command: ["node", "src/sidecar-main.mjs"]
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CUSTOMER_TEST_SIDECAR_HOST_PORT:-8092}:8092"
+    environment:
+      CUSTOMER_TEST_SIDECAR_BIND_HOST: 0.0.0.0
+      CUSTOMER_TEST_SIDECAR_PORT: "8092"
+      CUSTOMER_TEST_CONTROL_TOKEN_FILE: /run/secrets/customer_test_control_token
+      CUSTOMER_TEST_TOOL_TOKEN_FILE: /run/secrets/customer_test_tool_token
+      CUSTOMER_TEST_PROFILE_REGISTRY: /opt/customer-codex-target/fixtures/profiles.json
+      CUSTOMER_TEST_FIXTURES_DIR: /opt/customer-codex-target/fixtures
+    secrets:
+      - customer_test_control_token
+      - customer_test_tool_token
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8092/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 256M
+
+secrets:
+  local_qwen_token:
+    file: ${LOCAL_QWEN_TOKEN_FILE:?set a customer-local Qwen token file}
+  target_bearer_token:
+    file: ${TARGET_BEARER_TOKEN_FILE:?set an AI Beat-to-Target bearer token file}
+  customer_test_control_token:
+    file: ${CUSTOMER_TEST_CONTROL_TOKEN_FILE:?set an AI Beat-to-sidecar control token file}
+  customer_test_tool_token:
+    file: ${CUSTOMER_TEST_TOOL_TOKEN_FILE:?set a Target-internal customer tool token file}

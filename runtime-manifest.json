@@ -3,7 +3,7 @@
   "runtime": "native-go",
   "externalRuntimeRequired": false,
   "release": {
-    "version": "0.7.0",
+    "version": "0.7.5",
     "releaseBaseUrl": "https://github.com/tophant-ai/aibeat/releases/download",
     "checksumSuffix": ".sha256",
     "products": {
